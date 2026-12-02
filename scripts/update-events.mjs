@@ -46,7 +46,7 @@ async function getJson(url, tries = 3) {
 }
 // Stato HTTP di una pagina: 200…399 = ok, 404/410 = non esiste, 0 = errore di rete.
 async function pageStatus(url) {
-  const opt = m => ({ method: m, redirect: "follow", signal: AbortSignal.timeout(20000), headers: { "User-Agent": "Mozilla/5.0 (compatible; eventi-dolomiti link check)", "Accept": "text/html,*/*" } });
+  const opt = m => ({ method: m, redirect: "follow", signal: AbortSignal.timeout(8000), headers: { "User-Agent": "Mozilla/5.0 (compatible; eventi-dolomiti link check)", "Accept": "text/html,*/*" } });
   try {
     let r = await fetch(url, opt("HEAD"));
     if (r.status === 405 || r.status === 403 || r.status === 501) r = await fetch(url, opt("GET"));
@@ -54,6 +54,8 @@ async function pageStatus(url) {
   } catch { return 0; }
 }
 const isBroken = st => st === 404 || st === 410;
+const T0 = Date.now(), BUDGET_MS = 9 * 60 * 1000; // il controllo dei link si ferma dopo 9 minuti e riprende la notte dopo
+const timeLeft = () => Date.now() - T0 < BUDGET_MS;
 async function pageOk(url) {
   try {
     const r = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(20000), headers: { "User-Agent": "Mozilla/5.0 (eventi-dolomiti link check)" } });
@@ -258,7 +260,7 @@ async function main() {
     const loc = {}; let ok = true;
     for (const l of ["it", "de", "en"]) loc[l] = AB[l] + s[l].slug + (s[l].n ? "-" + s[l].n : "");
     const key = loc.it;
-    if (cache[key] === undefined || cache[key] === false) { const st = await pageStatus(key); cache[key] = isBroken(st) ? false : st >= 200 && st < 400 ? true : undefined; await sleep(400); }
+    if ((cache[key] === undefined || cache[key] === false) && timeLeft()) { const st = await pageStatus(key); cache[key] = isBroken(st) ? false : st >= 200 && st < 400 ? true : undefined; await sleep(400); }
     ok = cache[key] === true;
     if (ok) { Object.assign(src, { loc, n: "altabadia.org (Alta Badia)", u: loc.it }); stats.badia++; }
     else { stats.abFalliti++; stats.lts++; }
@@ -294,8 +296,10 @@ async function main() {
   for (const u of todo) { let h = ""; try { h = new URL(u).hostname; } catch {} if (!byHost.has(h)) byHost.set(h, []); byHost.get(h).push(u); }
   // un sito alla volta per ogni host (gentile con i server), fino a 6 host in parallelo
   const hosts = [...byHost.values()];
+  let done = 0;
+  console.log(`Controllo link: ${todo.length} da controllare su ${byHost.size} siti…`);
   await Promise.all(Array.from({ length: 6 }, async () => {
-    for (let list; (list = hosts.shift());) for (const u of list) { checks[u] = { s: await pageStatus(u), d: T }; await sleep(300); }
+    for (let list; (list = hosts.shift());) for (const u of list) { if (!timeLeft()) return; checks[u] = { s: await pageStatus(u), d: T }; done++; await sleep(250); }
   }));
   const broken = [], blocked = new Set();
   for (const [u, refs] of urls) {
@@ -311,7 +315,7 @@ async function main() {
       }
     } else if (st !== undefined && (st === 0 || st >= 400)) { try { blocked.add(new URL(u).hostname + " (" + st + ")"); } catch {} }
   }
-  stats.linkControllati = todo.length; stats.linkRotti = broken.length;
+  stats.linkControllati = done; stats.linkRimasti = todo.length - done; stats.linkRotti = broken.length;
 
   // 7) controlli prima di scrivere
   const odhSame = final.filter(e => e.id.startsWith("odh-") && e.t.de === e.t.it).length;
@@ -324,7 +328,7 @@ async function main() {
     `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}, non attivi ${drop.inattivo}, senza date nel periodo ${drop.senzaDate}, senza titolo ${drop.senzaTitolo}`,
     `Titoli DE uguali all'IT: ${odhSame}`,
     `Eventi con Id nel formato nuovo (con trattini): ${final.filter(e => /-/.test(e.src?.lts || "")).length}`,
-    `Link controllati oggi: ${stats.linkControllati}, non validi: ${stats.linkRotti}${broken.length ? "\n  " + broken.slice(0, 40).join("\n  ") : ""}`,
+    `Link controllati oggi: ${stats.linkControllati} (rimandati a domani: ${stats.linkRimasti}), non validi: ${stats.linkRotti}${broken.length ? "\n  " + broken.slice(0, 40).join("\n  ") : ""}`,
     `Siti che non rispondono al controllo (link tenuti): ${[...blocked].slice(0, 15).join(", ") || "nessuno"}`,
     `Dimensione file: ${(json.length / 1024).toFixed(0)} KB`,
   ].join("\n");
