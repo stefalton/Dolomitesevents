@@ -44,6 +44,16 @@ async function getJson(url, tries = 3) {
     } catch (e) { if (i === tries) throw e; await sleep(2000 * i); }
   }
 }
+// Stato HTTP di una pagina: 200…399 = ok, 404/410 = non esiste, 0 = errore di rete.
+async function pageStatus(url) {
+  const opt = m => ({ method: m, redirect: "follow", signal: AbortSignal.timeout(20000), headers: { "User-Agent": "Mozilla/5.0 (compatible; eventi-dolomiti link check)", "Accept": "text/html,*/*" } });
+  try {
+    let r = await fetch(url, opt("HEAD"));
+    if (r.status === 405 || r.status === 403 || r.status === 501) r = await fetch(url, opt("GET"));
+    return r.status;
+  } catch { return 0; }
+}
+const isBroken = st => st === 404 || st === 410;
 async function pageOk(url) {
   try {
     const r = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(20000), headers: { "User-Agent": "Mozilla/5.0 (eventi-dolomiti link check)" } });
@@ -231,7 +241,7 @@ async function main() {
     const loc = {}; let ok = true;
     for (const l of ["it", "de", "en"]) loc[l] = AB[l] + s[l].slug + (s[l].n ? "-" + s[l].n : "");
     const key = loc.it;
-    if (cache[key] === undefined) { cache[key] = await pageOk(key); await sleep(400); }
+    if (cache[key] === undefined || cache[key] === false) { const st = await pageStatus(key); cache[key] = isBroken(st) ? false : st >= 200 && st < 400 ? true : undefined; await sleep(400); }
     ok = cache[key] === true;
     if (ok) { Object.assign(src, { loc, n: "altabadia.org (Alta Badia)", u: loc.it }); stats.badia++; }
     else { stats.abFalliti++; stats.lts++; }
@@ -254,6 +264,38 @@ async function main() {
   }
   final.sort((a, b) => km(CORVARA[0], CORVARA[1], a.lat, a.lon) - km(CORVARA[0], CORVARA[1], b.lat, b.lon));
 
+  // 6b) controllo di tutti i link che NON sono suedtirol.info (ogni link ricontrollato ogni 7 giorni)
+  const checks = await readJson("data/link-check.json", {});
+  const recheck = u => { const c = checks[u]; return !c || c.d < addDays(T, -7) || (c.s !== 200 && c.d < addDays(T, -1)); };
+  const urls = new Map(); // url -> [{e, lang}]
+  for (const e of final) {
+    const L = e.src?.loc ? Object.entries(e.src.loc) : (e.src?.u && !/suedtirol\.info/.test(e.src.u) ? [["u", e.src.u]] : []);
+    for (const [l, u] of L) { if (!urls.has(u)) urls.set(u, []); urls.get(u).push({ e, l }); }
+  }
+  const todo = [...urls.keys()].filter(recheck);
+  const byHost = new Map();
+  for (const u of todo) { let h = ""; try { h = new URL(u).hostname; } catch {} if (!byHost.has(h)) byHost.set(h, []); byHost.get(h).push(u); }
+  // un sito alla volta per ogni host (gentile con i server), fino a 6 host in parallelo
+  const hosts = [...byHost.values()];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let list; (list = hosts.shift());) for (const u of list) { checks[u] = { s: await pageStatus(u), d: T }; await sleep(300); }
+  }));
+  const broken = [], blocked = new Set();
+  for (const [u, refs] of urls) {
+    const st = checks[u]?.s;
+    if (isBroken(st)) {
+      for (const { e, l } of refs) {
+        broken.push(`${e.id} [${l}] ${st} ${u}`);
+        if (e.src.loc && e.src.lts) { // torna a suedtirol.info per quella lingua
+          delete e.src.loc[l];
+          if (!Object.keys(e.src.loc).length) { delete e.src.loc; e.src.n = "suedtirol.info (Alto Adige ufficiale)"; e.src.u = ltsIt(e.src.lts); }
+          else if (l === "it") e.src.u = Object.values(e.src.loc)[0];
+        } else if (!e.note) e.note = "Link info non più valido: da verificare";
+      }
+    } else if (st !== undefined && (st === 0 || st >= 400)) { try { blocked.add(new URL(u).hostname + " (" + st + ")"); } catch {} }
+  }
+  stats.linkControllati = todo.length; stats.linkRotti = broken.length;
+
   // 7) controlli prima di scrivere
   const odhSame = final.filter(e => e.id.startsWith("odh-") && e.t.de === e.t.it).length;
   const json = JSON.stringify(final);
@@ -264,6 +306,8 @@ async function main() {
     `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, suedtirol.info ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
     `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}`,
     `Titoli DE uguali all'IT: ${odhSame}`,
+    `Link controllati oggi: ${stats.linkControllati}, non validi: ${stats.linkRotti}${broken.length ? "\n  " + broken.slice(0, 40).join("\n  ") : ""}`,
+    `Siti che non rispondono al controllo (link tenuti): ${[...blocked].slice(0, 15).join(", ") || "nessuno"}`,
     `Dimensione file: ${(json.length / 1024).toFixed(0)} KB`,
   ].join("\n");
   console.log("\n" + report);
@@ -274,6 +318,7 @@ async function main() {
   if (DRY) return;
   await writeFile(P("docs/events.json"), json);
   await writeFile(P("data/link-cache.json"), JSON.stringify(cache, null, 1));
+  await writeFile(P("data/link-check.json"), JSON.stringify(checks, null, 1));
 }
 
 main().catch(e => { console.error("ERRORE:", e.message); process.exit(1); });
