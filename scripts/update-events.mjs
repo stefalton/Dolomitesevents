@@ -104,7 +104,7 @@ const BAD_HOST = /(^|\.)(facebook\.com|instagram\.com|forms\.gle|docs\.google\.c
 function specificUrl(u) {
   try {
     const url = new URL(u);
-    if (!/^https?:$/.test(url.protocol) || BAD_HOST.test(url.hostname)) return false;
+    if (!/^https?:$/.test(url.protocol) || BAD_HOST.test(url.hostname) || !url.hostname.includes(".")) return false;
     if (/opendatahub/i.test(url.hostname)) return false;
     const seg = url.pathname.split("/").filter(Boolean).filter(s => !/^(it|de|en|ita|deu|eng|it-it|de-de|en-gb)$/i.test(s));
     if (!seg.length) return false;

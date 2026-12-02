@@ -32,5 +32,6 @@ jobs:
             echo "Nessuna novità"
           else
             git commit -m "Eventi aggiornati $(date -u +%Y-%m-%d)"
+            git pull --rebase -X ours origin main || git pull --rebase origin main
             git push
           fi
