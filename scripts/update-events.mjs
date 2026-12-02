@@ -1,0 +1,281 @@
+// Aggiorna docs/events.json leggendo direttamente l'API di Open Data Hub (Alto Adige).
+// Gira ogni notte su GitHub Actions (vedi .github/workflows/update-events.yml).
+// Non usa AI: titoli, date, coordinate e link arrivano dall'API.
+//
+// Fonti:
+//   - Open Data Hub (CC0)                     → eventi "odh-…"
+//   - data/extra.json   (altre fonti, Trentino, Bellunese, locali)  → copiati se non ancora passati
+//   - data/manual.json  (eventi inseriti a mano)                     → copiati sempre, hanno la precedenza
+//   - data/overrides.json  {"odh-XXXXXXXX": {"hidden": true} | {"st": "annullato"}}
+//
+// Uso: node scripts/update-events.mjs            (scrive docs/events.json)
+//      node scripts/update-events.mjs --dry      (non scrive, mostra solo il riepilogo)
+
+import { readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const P = f => path.join(ROOT, f);
+const DRY = process.argv.includes("--dry");
+const DAYS = 30;
+const ODH = "https://tourism.opendatahub.com/v1/Event";
+
+const REG_GARDENA = "D2633A1EC24E11D18F1B006097B8970B";
+const REG_BADIA = "D2633A26C24E11D18F1B006097B8970B";
+const CORVARA = [46.5497, 11.8735];
+const BBOX = { s: 45.66, n: 47.10, w: 10.37, e: 12.75 };
+
+// ---------- utilità ----------
+const readJson = async (f, def) => { try { return JSON.parse(await readFile(P(f), "utf8")); } catch { return def; } };
+const today = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Rome" })).toISOString().slice(0, 10);
+const addDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const km = (a, b, c, d) => { const R = 6371, r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.hypot(x, y) * R; };
+const strip = h => String(h || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, " ").trim();
+const hhmm = t => (t && /^\d{1,2}:\d{2}/.test(t) && !/^00:00(:00)?$/.test(t)) ? t.slice(0, 5).padStart(5, "0") : "";
+
+async function getJson(url, tries = 3) {
+  for (let i = 1; i <= tries; i++) {
+    try {
+      const r = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(60000) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return await r.json();
+    } catch (e) { if (i === tries) throw e; await sleep(2000 * i); }
+  }
+}
+async function pageOk(url) {
+  try {
+    const r = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(20000), headers: { "User-Agent": "Mozilla/5.0 (eventi-dolomiti link check)" } });
+    return r.ok;
+  } catch { return false; }
+}
+
+// ---------- link ----------
+const ltsIt = id => "https://www.suedtirol.info/it/it/esperienze-eventi/eventi-alto-adige/pdp-evento." + id;
+const gardena = id => ({
+  it: `https://www.valgardena.it/it/dettaglio/base/events/evento/${id}/`,
+  de: `https://www.valgardena.it/de/detail/base/events/event/${id}/`,
+  en: `https://www.valgardena.it/en/detail/base/events/event/${id}/`,
+});
+const AB = {
+  it: "https://www.altabadia.org/it/eventi-alta-badia/dettaglio/event/",
+  de: "https://www.altabadia.org/de/events/veranstaltungen-alta-badia/detail/event/",
+  en: "https://www.altabadia.org/en/alta-badia-events/detail/event/",
+};
+function abSlug(t) {
+  let s = String(t || "").toLowerCase().replace(/®/g, "r");
+  for (const [a, b] of [["ä", "ae"], ["ö", "oe"], ["ü", "ue"], ["ß", "ss"]]) s = s.split(a).join(b);
+  s = s.replace(/['’`]/g, "");
+  s = s.replace(/[^\p{L}\p{N}]+/gu, "-");
+  return s.replace(/-+/g, "-").replace(/^-|-$/g, "");
+}
+// Il link dell'organizzatore vale solo se porta a una pagina dedicata all'evento.
+const GENERIC = /^(events?|eventi|veranstaltungen|manifestazioni|news|home|index\.html?|programm[ae]?|wochenprogramm|programma-settimanale.*|highlights?|top-events|tutte-le-manifestazioni|alle-veranstaltungen|all-events|eventi-e-esperienze|events-erlebnisse|events-experiences|calendario|kalender|calendar|agenda)$/i;
+const BAD_HOST = /(^|\.)(facebook\.com|instagram\.com|forms\.gle|docs\.google\.com|feverup\.com|wa\.me|linktr\.ee|youtube\.com|tiktok\.com)$/i;
+function specificUrl(u) {
+  try {
+    const url = new URL(u);
+    if (!/^https?:$/.test(url.protocol) || BAD_HOST.test(url.hostname)) return false;
+    if (/opendatahub/i.test(url.hostname)) return false;
+    const seg = url.pathname.split("/").filter(Boolean).filter(s => !/^(it|de|en|ita|deu|eng|it-it|de-de|en-gb)$/i.test(s));
+    if (!seg.length) return false;
+    const last = decodeURIComponent(seg[seg.length - 1]).replace(/\.(html?|php|aspx)$/i, "");
+    if (GENERIC.test(last)) return false;
+    // nome dell'evento (parole con trattino) oppure un numero/id
+    return /[a-z]{3,}[-_][a-z0-9]{2,}/i.test(last) || /\d{2,}/.test(last);
+  } catch { return false; }
+}
+
+// ---------- categorie per gli eventi nuovi (quelli già noti tengono le loro) ----------
+const CAT_RULES = [
+  ["musica", /konzert|concert|musik|music|band|chor|coro|choir|jazz|gospel|orchest|dj\b|party|disco|sound|live/i],
+  ["tradizione", /krampus|nikolaus|nicol|tuifl|advent|avvento|krippe|presep|fackel|fiaccol|brauch|tradiz|weihnacht|natale|christkind|kirchtag|sagra/i],
+  ["sport", /hockey|ski|sci\b|slalom|weltcup|world cup|coppa|rodel|slitt|langlauf|fondo|lauf|corsa|race|gara|biathlon|snowboard|eislauf|pattin|sprint|tour\b/i],
+  ["gusto", /markt|mercat|market|wein|vino|wine|käse|formagg|degust|verkost|kuchl|cucina|kochen|brunch|frühstück|colazione|cena|dinner|aperitiv|glühwein|food|gourmet|gusto|bäck/i],
+  ["famiglie", /kinder|bambin|kids|famil|children|kasperl|puppen|burattin|zauber|magic|bastel|laborator/i],
+  ["natura", /wander|escurs|hike|schneeschuh|ciaspol|snowshoe|natur|alm\b|malga|sentier|wald|bosco|sunrise|alba|stern|stelle|vollmond/i],
+  ["cultura", /theater|teatro|ausstell|mostra|exhib|museum|museo|führung|visita|lesung|lettura|kabarett|cabaret|film|kino|cinema|vortrag|art\b|kunst|arte/i],
+];
+function cats(text) {
+  const out = [];
+  for (const [c, re] of CAT_RULES) if (re.test(text) && out.length < 3) out.push(c);
+  return out.length ? out : ["cultura"];
+}
+
+// ---------- valle: quella del punto noto più vicino ----------
+let VREF = [];
+function valley(lat, lon) {
+  let best = null, bd = 1e9;
+  for (const [a, b, v] of VREF) { const d = km(lat, lon, a, b); if (d < bd) { bd = d; best = v; } }
+  return best || "bolzano";
+}
+
+// ---------- date ----------
+function datesOf(ev, from, to) {
+  const list = (ev.EventDate || []).map(x => ({
+    from: String(x.From || x.from || "").slice(0, 10),
+    to: String(x.To || x.to || x.From || "").slice(0, 10),
+    s: hhmm(x.Begin || x.begin || ""), e: hhmm(x.End || x.end || ""),
+  })).filter(x => x.from);
+  const days = [];
+  for (const x of list) {
+    for (let d = x.from; d <= x.to && days.length < 400; d = addDays(d, 1)) {
+      if (d >= from && d <= to) days.push({ d, s: x.s, e: x.e });
+      if (x.to.slice(0, 4) - x.from.slice(0, 4) > 1) break;
+    }
+  }
+  const uniq = [...new Map(days.map(x => [x.d + x.s, x])).values()].sort((a, b) => (a.d + a.s).localeCompare(b.d + b.s));
+  // Periodo lungo (es. mercatino tutti i giorni): un intervallo invece di 30 date
+  const span = list.length ? [list.map(x => x.from).sort()[0], list.map(x => x.to).sort().at(-1)] : null;
+  if (uniq.length > 10 && span) return { per: { from: span[0] < from ? from : span[0], to: span[1] } };
+  return uniq.length ? { dates: uniq.map(x => { const o = { d: x.d }; if (x.s) o.s = x.s; if (x.e) o.e = x.e; return o; }) } : null;
+}
+
+// ---------- main ----------
+async function main() {
+  const T = today(), END = addDays(T, DAYS);
+  const prev = await readJson("docs/events.json", []);
+  const extra = await readJson("data/extra.json", []);
+  const manual = await readJson("data/manual.json", []);
+  const ovr = await readJson("data/overrides.json", {});
+  const cache = await readJson("data/link-cache.json", {});
+  VREF = await readJson("data/valli-ref.json", []);
+  const prevById = new Map(prev.map(e => [e.id, e]));
+
+  // 1) scarica tutte le pagine
+  const fields = ["Id", "Detail.it.Title", "Detail.de.Title", "Detail.en.Title", "Detail.it.BaseText", "Detail.de.BaseText", "Detail.en.BaseText",
+    "EventDate", "Latitude", "Longitude", "GpsInfo", "LocationInfo.MunicipalityInfo.Name.it", "LocationInfo.RegionInfo.Id",
+    "ContactInfos.it.Url", "ContactInfos.de.Url", "ContactInfos.en.Url", "LicenseInfo.License", "Active"].join(",");
+  const items = [];
+  for (let page = 1, pages = 1; page <= pages; page++) {
+    const url = `${ODH}?pagesize=200&pagenumber=${page}&begindate=${T}&enddate=${END}&removenullvalues=true&origin=eventi-dolomiti&fields=${fields}`;
+    const j = await getJson(url);
+    pages = j.TotalPages || 1;
+    items.push(...(j.Items || []));
+    console.log(`ODH pagina ${page}/${pages}: ${(j.Items || []).length} eventi`);
+  }
+
+  // 2) duplicati di titolo Alta Badia (stesso slug nella stessa lingua → -1, -2 …), nell'ordine dell'API
+  const abCount = { it: {}, de: {}, en: {} }, abSuffix = new Map();
+  for (const it of items) {
+    if (it?.LocationInfo?.RegionInfo?.Id !== REG_BADIA) continue;
+    const id = String(it.Id).replace(/_REDUCED$/, "").toUpperCase(), s = {};
+    for (const l of ["it", "de", "en"]) {
+      const sl = abSlug(it.Detail?.[l]?.Title || it.Detail?.de?.Title || it.Detail?.it?.Title);
+      const n = abCount[l][sl] || 0; abCount[l][sl] = n + 1;
+      s[l] = { slug: sl, n };
+    }
+    abSuffix.set(id, s);
+  }
+
+  // 3) costruisci gli eventi
+  const out = [], stats = { odh: 0, nuovi: 0, badia: 0, gardena: 0, org: 0, lts: 0, senzaCoord: 0, nonCC0: 0, abFalliti: 0 };
+  const abChecks = [];
+  for (const it of items) {
+    if (it.Active === false) continue;
+    const lic = it.LicenseInfo?.License;
+    if (lic && lic !== "CC0") { stats.nonCC0++; continue; }
+    const ID = String(it.Id).replace(/_REDUCED$/, "").toUpperCase();
+    const id = "odh-" + ID.slice(0, 8);
+    const lat = +(it.Latitude || it.GpsInfo?.[0]?.Latitude || 0), lon = +(it.Longitude || it.GpsInfo?.[0]?.Longitude || 0);
+    if (!lat || !lon || lat < BBOX.s || lat > BBOX.n || lon < BBOX.w || lon > BBOX.e) { stats.senzaCoord++; continue; }
+    const when = datesOf(it, T, END);
+    if (!when) continue;
+
+    const old = prevById.get(id);
+    const D = it.Detail || {};
+    const tIt = (D.it?.Title || D.de?.Title || D.en?.Title || "").trim();
+    if (!tIt) continue;
+    const tDe = (D.de?.Title || tIt).trim(), tEn = (D.en?.Title || D.de?.Title || tIt).trim();
+    const short = (h, max = 160) => { const s = strip(h); if (!s) return ""; const cut = s.match(/^.{20,}?[.!?](\s|$)/); const r = (cut ? cut[0] : s).trim(); return r.length > max ? r.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : r; };
+
+    const e = {
+      id,
+      t: { it: tIt, de: tDe, en: tEn },
+      v: old?.v || valley(lat, lon),
+      p: old?.p || it.LocationInfo?.MunicipalityInfo?.Name?.it || "",
+      lat: +lat.toFixed(4), lon: +lon.toFixed(4),
+      c: old?.c || cats(`${tIt} ${tDe} ${tEn}`),
+      prec: "esatta",
+      st: "ok",
+      x: old?.x || { it: short(D.it?.BaseText), de: short(D.de?.BaseText), en: short(D.en?.BaseText || D.de?.BaseText) },
+      ...when,
+    };
+    // link
+    const src = { n: "suedtirol.info (Alto Adige ufficiale)", u: ltsIt(ID), lts: ID };
+    const reg = it.LocationInfo?.RegionInfo?.Id;
+    if (old?.src?.loc && reg !== REG_GARDENA) {
+      // link già verificati (a mano o in passato): si tengono
+      Object.assign(src, { loc: old.src.loc, n: old.src.n, u: old.src.u });
+      if (reg === REG_BADIA) stats.badia++; else stats.org++;
+    } else if (reg === REG_GARDENA) {
+      src.loc = gardena(ID); src.n = "valgardena.it (Val Gardena)"; src.u = src.loc.it; stats.gardena++;
+    } else if (reg === REG_BADIA) {
+      abChecks.push({ e, src, s: abSuffix.get(ID) });
+    } else {
+      const C = it.ContactInfos || {}, loc = {};
+      for (const l of ["it", "de", "en"]) { const u = (C[l]?.Url || "").trim().replace(/^http:\/\//i, "https://"); if (u && specificUrl(u)) loc[l] = u; }
+      if (Object.keys(loc).length) {
+        src.loc = loc; src.n = new URL(Object.values(loc)[0]).hostname.replace(/^www\./, ""); src.u = loc.it || Object.values(loc)[0]; stats.org++;
+      } else stats.lts++;
+    }
+    e.src = src;
+    if (!old) stats.nuovi++;
+    out.push(e);
+  }
+
+  // 4) Alta Badia: verifica i link nuovi (pagina esistente) e salva in cache
+  for (const { e, src, s } of abChecks) {
+    if (!s) { stats.lts++; continue; }
+    const loc = {}; let ok = true;
+    for (const l of ["it", "de", "en"]) loc[l] = AB[l] + s[l].slug + (s[l].n ? "-" + s[l].n : "");
+    const key = loc.it;
+    if (cache[key] === undefined) { cache[key] = await pageOk(key); await sleep(400); }
+    ok = cache[key] === true;
+    if (ok) { Object.assign(src, { loc, n: "altabadia.org (Alta Badia)", u: loc.it }); stats.badia++; }
+    else { stats.abFalliti++; stats.lts++; }
+  }
+  stats.odh = out.length;
+
+  // 5) altre fonti e inseriti a mano (solo se hanno ancora date future)
+  const future = e => e.per ? e.per.to >= T : (e.dates || []).some(d => d.d >= T);
+  const keepDates = e => e.per ? e : { ...e, dates: (e.dates || []).filter(d => d.d >= T) };
+  const byId = new Map(out.map(e => [e.id, e]));
+  for (const e of extra) if (future(e) && !byId.has(e.id)) byId.set(e.id, keepDates(e));
+  for (const e of manual) if (future(e)) byId.set(e.id, keepDates(e)); // il manuale vince
+  // 6) annullamenti / nascosti
+  const final = [];
+  for (const e of byId.values()) {
+    const o = ovr[e.id];
+    if (o?.hidden) continue;
+    if (o?.st) e.st = o.st;
+    final.push(e);
+  }
+  final.sort((a, b) => km(CORVARA[0], CORVARA[1], a.lat, a.lon) - km(CORVARA[0], CORVARA[1], b.lat, b.lon));
+
+  // 7) controlli prima di scrivere
+  const odhSame = final.filter(e => e.id.startsWith("odh-") && e.t.de === e.t.it).length;
+  const json = JSON.stringify(final);
+  const report = [
+    `Data: ${T} (+${DAYS} giorni)`,
+    `Eventi totali: ${final.length} (Open Data Hub ${stats.odh}, altre fonti/manuali ${final.length - stats.odh})`,
+    `Nuovi da Open Data Hub: ${stats.nuovi}`,
+    `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, suedtirol.info ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
+    `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}`,
+    `Titoli DE uguali all'IT: ${odhSame}`,
+    `Dimensione file: ${(json.length / 1024).toFixed(0)} KB`,
+  ].join("\n");
+  console.log("\n" + report);
+  if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, "### Aggiornamento eventi\n```\n" + report + "\n```\n", { flag: "a" });
+
+  if (stats.odh < 100 && prev.length > 300) throw new Error("Troppi pochi eventi da Open Data Hub: il file non viene sovrascritto.");
+  if (json.length > 3_000_000) throw new Error("File troppo grande: controlla i filtri.");
+  if (DRY) return;
+  await writeFile(P("docs/events.json"), json);
+  await writeFile(P("data/link-cache.json"), JSON.stringify(cache, null, 1));
+}
+
+main().catch(e => { console.error("ERRORE:", e.message); process.exit(1); });
+
+export { abSlug, specificUrl, datesOf, cats };

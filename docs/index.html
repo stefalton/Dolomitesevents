@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13283f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Attorno al Sella – eventi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly local guide, quick to scan on a phone in the cold
+   IDEA: a ski-area trail map — the Sella ring with four valleys around it
+   PICTURE: illustrated map of the Sellaronda with pie-slice event pins
+   COLOUR and TYPE: snow white, slate ink, enrosadira coral accent; Archivo + Inter
+   LAYOUT: filters on top, map (or list) as the hero, bottom sheet for details */
+:root,html{color-scheme:light!important;
+--bg:#f3f7fb;--card:#ffffff;--ink:#13283f;--mut:#5a6b80;
+--line:#d8e2ec;--acc:#d23a2f;--acc2:#fbe6e4;--land:#f7f2e8;
+--rockA:#ffffff;--rockB:#c4ae8e;--edge:#9d9993;--snow:#ffffff;
+--road:#d6c6a8;--road1:#c2ab85;--h1:#d6d4d0;--h2:#bebbb6;--h3:#a3a09a;--ring:#d23a2f;--out:#e7e2d8;--border:#9c8d74;--lake:#c3dcee;--lake2:#93b9d6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px)}
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.brand h1{font-size:clamp(19px,4.5vw,24px);font-weight:800;letter-spacing:-.01em}
+.brand small{display:block;font:500 12px Inter;color:var(--mut)}
+.logo{width:34px;height:34px;flex:none}
+.sel{height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px}
+.btn{height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.row{display:flex;gap:8px;overflow-x:auto;padding:0 max(3vw,12px) 10px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.tools{display:flex;gap:8px;align-items:center;padding:0 max(3vw,12px) 10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;height:38px;padding:0 14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.count{color:var(--mut);font-size:14px;margin-left:auto}
+main{padding:12px max(3vw,12px) 40px;max-width:1240px;margin:0 auto}
+.mapwrap{position:relative;height:min(68vh,760px);min-height:380px;border-radius:16px;overflow:hidden;background:var(--land);border:1px solid var(--line);touch-action:none}
+.mapwrap>svg{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:600}
+.legend{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px;color:var(--mut);max-width:70%}
+.pin{cursor:pointer}
+.vlab{font:800 15px Archivo;fill:var(--ink);opacity:.38;letter-spacing:.02em}
+.tlab{font:500 10px Inter;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.plab{font:600 9px Inter;fill:var(--mut);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.lklab{font:italic 600 10px Inter;fill:#3f7fae;paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.ski{font:700 12px Inter;fill:#1f5fbf;paint-order:stroke;stroke:var(--land);stroke-width:3px;letter-spacing:.01em}
+.klab{fill:#4f4b46;stroke:#d6d4d0}
+.list{display:grid;gap:18px}
+.day h3{font-size:18px;margin:6px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.card{display:flex;gap:12px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;align-items:flex-start}
+.card .time{font:700 17px Archivo;min-width:52px;white-space:nowrap}
+.card .time.dt{font-size:14px;min-width:82px}
+.card .time.pr{font-size:13px;line-height:1.25;width:82px;min-width:82px;white-space:normal}
+.card b{display:block;font-size:16px;line-height:1.3}
+.card .meta{font-size:13px;color:var(--mut);margin-top:3px}
+.off{opacity:.6}.off .when,.strike{text-decoration:line-through;text-decoration-color:var(--acc)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--acc2);color:var(--acc)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mut)}
+.scrim{position:fixed;inset:0;background:rgba(10,14,20,.45);z-index:40;display:none}
+.scrim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-radius:20px 20px 0 0;max-height:86vh;overflow:auto;transform:translateY(105%);transition:transform .25s ease;padding:8px 18px 28px;max-width:720px;margin:0 auto;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.sheet.on{transform:none}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.sheet h2{font-size:clamp(22px,5vw,28px);margin:6px 0 10px}
+.kv{display:grid;grid-template-columns:22px 1fr;gap:8px 10px;margin:14px 0;font-size:15px}
+.kv svg{width:20px;height:20px;color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acts a,.acts button{text-decoration:none}
+.note{font-size:13px;color:var(--mut);background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:10px}
+.x{position:absolute;right:12px;top:10px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mut)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.cal span{font-size:12px;color:var(--mut);text-align:center}
+.cal button{height:44px;border-radius:10px;border:1px solid transparent;background:none;font-weight:500;position:relative}
+.cal button.has::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--acc);transform:translateX(-50%)}
+.cal button.today{border-color:var(--line)}
+.cal button.sel{background:var(--ink);color:var(--bg)}
+.cal button:disabled{opacity:.3}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adm{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;display:none}
+.adm.on{display:block}
+.adm .in{max-width:980px;margin:0 auto;padding:16px max(3vw,14px) 60px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px;font-weight:400}
+.f textarea{height:84px;padding:10px 12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cks{display:flex;flex-wrap:wrap;gap:8px}
+.cks label{display:inline-flex;align-items:center;gap:6px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.msg{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.msg.err{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+pre.post{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14px;font:14px/1.5 Inter;max-height:50vh;overflow:auto}
+.foot{color:var(--mut);font-size:13px;margin-top:22px}
+.foot a{color:inherit}
+.rail{--b:clamp(34px,calc((100vh - var(--hh) - 150px)/7 - 6px),46px);position:fixed;right:10px;top:calc(var(--hh) + (100vh - var(--hh))/2);transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--card) 50%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid color-mix(in srgb,var(--line) 60%,transparent);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+@supports (height:100dvh){.rail{--b:clamp(34px,calc((100dvh - var(--hh) - 150px)/7 - 6px),46px);top:calc(var(--hh) + (100dvh - var(--hh))/2)}}
+.rail.abs{position:absolute;top:50%;--b:44px}
+.rail button{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:var(--b);height:var(--b);flex:none;margin:0;padding:0;border-radius:50%;border:2px solid var(--c);background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;line-height:0;font-size:0}
+.rail button svg{display:block;position:static;width:calc(var(--b) * .52);height:calc(var(--b) * .52);flex:none;margin:0;pointer-events:none}
+.rail.one button{background:var(--card);color:var(--c);opacity:.6}
+.rail.one button[aria-pressed=true]{background:var(--c);color:#fff;opacity:1;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--c)}
+.toast{position:fixed;right:76px;z-index:26;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;display:none}
+.toast.on{display:block}
+.fromchip select{border:0;background:none;font:inherit;font-weight:600;padding:0 2px;height:34px}
+.lcount{margin:0;color:var(--mut);font-size:14px}
+.dist{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));z-index:30;display:none;align-items:center;gap:2px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+.dist button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font-size:24px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center}
+.dist button:disabled{opacity:.35}
+.dist span{min-width:78px;text-align:center;font:700 17px Archivo,Inter,sans-serif;white-space:nowrap}
+.dist small{display:block;font:500 11px Inter;color:var(--mut)}
+.dist.abs{position:absolute;bottom:14px;display:flex}
+.fbtn .n{background:var(--acc);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px}
+.fbtn{display:none}
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:none;align-items:center;background:var(--ink);color:var(--bg);border-radius:999px;padding:4px;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.dock button{border:0;background:none;color:inherit;height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px}
+.dock button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.dock .c{padding:0 12px 0 8px;font-size:13px;opacity:.75;white-space:nowrap}
+.fsec{margin:16px 0 8px;font:700 15px Archivo}
+.fwrap{display:flex;flex-wrap:wrap;gap:8px}
+.sheet .apply{position:sticky;bottom:-28px;background:var(--card);padding:14px 0 4px;margin-top:16px}
+@media(max-width:699px){
+ .bar{padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+ .logo{width:28px;height:28px}.brand small{display:none}
+ .rail{gap:6px;padding:6px}
+ .row{padding:0 12px 8px}
+ .chip{height:36px;font-size:14px;padding:0 12px}
+ main{padding:0}
+ .mapwrap{height:calc(100dvh - var(--hh));min-height:320px;border-radius:0;border:0}
+ #listView{padding:12px 12px 100px}
+ .foot{padding:0 12px 96px;margin-top:8px}
+ .dock{display:flex}
+ .dist{display:flex}
+ .zoom{top:auto;right:auto;left:10px;bottom:calc(84px + env(safe-area-inset-bottom))}
+ #listView{padding-right:72px}
+ .zoom button{width:46px;height:46px}
+ .sheet{padding-bottom:calc(28px + env(safe-area-inset-bottom));max-height:88dvh}
+ .card{padding:14px}
+}
+@media(min-width:1000px){
+ main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:16px;align-items:start}
+ #listView{display:grid!important;order:1;max-height:calc(100vh - var(--hh) - 28px);overflow:auto;padding-right:6px;align-content:start}
+ #mapView{display:block!important;order:2;position:sticky;top:calc(var(--hh) + 12px)}
+ .mapwrap{height:calc(100vh - var(--hh) - 28px)}
+ .cards{grid-template-columns:1fr}
+ .foot{grid-column:1/-1;order:3}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#d9483b" stroke-width="3" stroke-dasharray="5 3"/><path d="M9 27 L16 15 L20 21 L24 12 L31 27 Z" fill="currentColor"/></svg>
+      <div><h1 id="t-brand">Attorno al Sella</h1><small id="t-sub">Eventi in Val Badia, Gardena, Fassa e Arabba</small></div>
+    </div>
+    <select id="lang" class="sel" aria-label="Lingua"><option value="it">IT</option><option value="de">DE</option><option value="en">EN</option></select>
+    <button id="admBtn" class="btn" hidden>Gestione</button>
+  </div>
+  <div class="row" id="timeRow" role="group" aria-label="Quando"></div>
+</header>
+<div class="rail" id="rail" role="group" aria-label="Categorie"></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+<div class="dist" id="dist" role="group" aria-label="Raggio di ricerca"><button id="rMinus" aria-label="Riduci raggio">−</button><span id="rVal">10 km</span><button id="rPlus" aria-label="Aumenta raggio">+</button></div>
+
+<main>
+  <section id="mapView">
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" aria-label="Mappa degli eventi attorno al Sella"></svg>
+      <div class="zoom"><button id="zIn" aria-label="Zoom avanti">+</button><button id="zOut" aria-label="Zoom indietro">−</button><button id="zReset" aria-label="Mostra tutto" style="font-size:15px">⤢</button></div>
+      
+      <div id="mapEmpty" hidden style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,360px)"></div>
+    </div>
+  </section>
+  <section id="listView" class="list" hidden></section>
+  <p class="foot"><span id="foot"></span> Strade e confini © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Rilievo: Terrain Tiles (Mapzen, AWS Open Data).</p>
+</main>
+<div class="dock" id="dock" role="group" aria-label="Vista"><button id="dMap" aria-pressed="true">Mappa</button><button id="dList" aria-pressed="false">Lista</button><span class="c" id="dCount"></span></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><button class="x" id="sheetX" aria-label="Chiudi">×</button><div class="grab"></div><div id="sheetBody"></div></div>
+
+<div class="adm" id="adm" role="dialog" aria-label="Gestione">
+  <div class="in">
+    <div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1;font-size:26px">Gestione</h2><button class="btn" id="admX">Chiudi</button></div>
+    <div class="tabs" id="admTabs"></div>
+    <div id="admBody"></div>
+  </div>
+</div>
+
+<script>
+{
+const CATS={
+ musica:{c:"#7b4fd0",it:"Musica e feste",de:"Musik & Feste",en:"Music & parties"},
+ sport:{c:"#d9483b",it:"Sport e gare",de:"Sport & Rennen",en:"Sport & races"},
+ tradizione:{c:"#8a5a35",it:"Tradizione",de:"Brauchtum",en:"Tradition"},
+ gusto:{c:"#e6992b",it:"Gusto",de:"Genuss",en:"Food & drink"},
+ cultura:{c:"#2f78c4",it:"Cultura e mostre",de:"Kultur",en:"Culture"},
+ famiglie:{c:"#e0609f",it:"Famiglie",de:"Familien",en:"Families"},
+ natura:{c:"#1c9a6c",it:"Natura ed escursioni",de:"Natur & Touren",en:"Nature & tours"}};
+const ICO={musica:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+ sport:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+ tradizione:'<path d="M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5"/>',
+ gusto:'<path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2M18 22V2c-2.5 1-4 4-4 8s1.5 4 4 4"/>',
+ cultura:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',
+ famiglie:'<circle cx="9" cy="7" r="3"/><path d="M3 21v-2a5 5 0 0 1 10 0v2"/><circle cx="17" cy="10" r="2.5"/><path d="M15 21v-1.5a3.5 3.5 0 0 1 6 0V21"/>',
+ natura:'<path d="M12 3l7 11h-4l3 5H6l3-5H5z"/><path d="M12 19v2"/>'};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||""}</svg>`;
+const VALS={badia:{it:"Val Badia",de:"Gadertal",en:"Val Badia"},gardena:{it:"Val Gardena",de:"Gröden",en:"Val Gardena"},fassa:{it:"Val di Fassa",de:"Fassatal",en:"Val di Fassa"},arabba:{it:"Arabba – Fodom",de:"Arabba – Buchenstein",en:"Arabba – Fodom"},pusteria:{it:"Val Pusteria",de:"Pustertal",en:"Puster Valley"},isarco:{it:"Valle Isarco",de:"Eisacktal",en:"Isarco Valley"},bolzano:{it:"Bolzano",de:"Bozen",en:"Bolzano"},cortina:{it:"Ampezzo",de:"Ampezzo",en:"Ampezzo"},siusi:{it:"Alpe di Siusi – Sciliar",de:"Seiser Alm – Schlern",en:"Alpe di Siusi – Sciliar"},ega:{it:"Val d'Ega",de:"Eggental",en:"Val d'Ega"},fiemme:{it:"Val di Fiemme",de:"Fleimstal",en:"Val di Fiemme"},primiero:{it:"Primiero – San Martino",de:"Primiero – San Martino",en:"Primiero – San Martino"},agordino:{it:"Agordino",de:"Agordino",en:"Agordino"},zoldo:{it:"Val di Zoldo",de:"Zoldotal",en:"Val di Zoldo"},cadore:{it:"Cadore",de:"Cadore",en:"Cadore"},belluno:{it:"Bellunese",de:"Belluno",en:"Belluno area"},venosta:{it:"Val Venosta",de:"Vinschgau",en:"Val Venosta"},merano:{it:"Merano e dintorni",de:"Meran und Umgebung",en:"Merano area"},vipiteno:{it:"Alta Valle Isarco",de:"Wipptal",en:"Wipptal"},aurina:{it:"Valle Aurina – Tures",de:"Ahrntal – Taufers",en:"Valle Aurina"},oltradige:{it:"Oltradige – Bassa Atesina",de:"Überetsch – Unterland",en:"South Tyrol wine country"},trento:{it:"Trento e Valle dell'Adige",de:"Trient und Etschtal",en:"Trento area"},paganella:{it:"Paganella – Molveno",de:"Paganella – Molveno",en:"Paganella – Molveno"},nonsole:{it:"Val di Non e Val di Sole",de:"Nonsberg und Sulzberg",en:"Val di Non and Val di Sole"},giudicarie:{it:"Campiglio – Giudicarie",de:"Campiglio – Judikarien",en:"Campiglio – Giudicarie"},valsugana:{it:"Valsugana",de:"Valsugana",en:"Valsugana"},garda:{it:"Garda trentino",de:"Trentiner Gardasee",en:"Lake Garda Trentino"},vallagarina:{it:"Rovereto – Vallagarina",de:"Rovereto – Lagertal",en:"Rovereto – Vallagarina"},comelico:{it:"Comelico",de:"Comelico",en:"Comelico"}};
+const TOWNS=[
+ ["Corvara","badia",46.5497,11.8740,"e"],["Colfosco","badia",46.5544,11.8553,"n"],["La Villa","badia",46.5845,11.8995,"w"],["San Cassiano","badia",46.5708,11.9326,"e"],["Badia","badia",46.6106,11.9001,"e"],["La Val","badia",46.6576,11.9250,"e"],
+ ["Ortisei","gardena",46.5747,11.6712,"n"],["Santa Cristina","gardena",46.5583,11.7207,"s"],["Selva","gardena",46.5557,11.7567,"n"],
+ ["Canazei","fassa",46.4767,11.7700,"e"],["Campitello","fassa",46.4754,11.7395,"w"],["Vigo di Fassa","fassa",46.4194,11.6735,"e"],["Moena","fassa",46.3767,11.6608,"e"],
+ ["Arabba","arabba",46.4969,11.8744,"e"],["Pieve di Livinallongo","arabba",46.4818,11.9459,"s"],
+ ["Brunico","pusteria",46.7966,11.9366,"e"],["Bressanone","isarco",46.7150,11.6570,"w"],["Chiusa","isarco",46.6403,11.5662,"w"],["Bolzano","bolzano",46.4983,11.3548,"s"],["Cortina d'Ampezzo","cortina",46.5405,12.1357,"s"],["San Vigilio","badia",46.6988,11.9330,"e"],
+ ["Valdaora","pusteria",46.7425,12.0219,"s"],["Monguelfo","pusteria",46.7578,12.1063,"n"],["Dobbiaco","pusteria",46.7353,12.2216,"n"],["San Candido","pusteria",46.7326,12.2808,"e"],["Sesto","pusteria",46.7027,12.3489,"e"],
+ ["Castelrotto","siusi",46.5667,11.5603,"w"],["Siusi","siusi",46.5428,11.5672,"w"],["Nova Levante","ega",46.4314,11.5394,"w"],["Nova Ponente","ega",46.4153,11.4247,"w"],
+ ["Pozza di Fassa","fassa",46.4300,11.6880,"w"],["Cavalese","fiemme",46.2908,11.4603,"w"],["Tesero","fiemme",46.2914,11.5100,"n"],["Predazzo","fiemme",46.3108,11.6012,"e"],
+ ["San Martino di Castrozza","primiero",46.2622,11.8017,"e"],["Fiera di Primiero","primiero",46.1764,11.8297,"e"],
+ ["Falcade","agordino",46.3567,11.8722,"e"],["Malga Ciapela","agordino",46.4224,11.9089,"s"],["Alleghe","agordino",46.4072,12.0219,"w"],["Agordo","agordino",46.2826,12.0333,"e"],
+ ["Val di Zoldo","zoldo",46.3483,12.1844,"e"],["San Vito di Cadore","cadore",46.4569,12.2069,"e"],["Pieve di Cadore","cadore",46.4271,12.3713,"e"],["Auronzo","cadore",46.5553,12.4422,"s"],["Misurina","cadore",46.5818,12.2537,"e"],
+ ["Belluno","belluno",46.1386,12.2167,"e"],["Feltre","belluno",46.0185,11.9081,"e"],["Longarone","belluno",46.2669,12.2989,"e"],["Santo Stefano di Cadore","comelico",46.5600,12.5492,"e"],
+ ["Merano","merano",46.6713,11.1594,"e"],["Lana","merano",46.6111,11.1567,"w"],["San Leonardo in Passiria","merano",46.8106,11.2461,"e"],["Silandro","venosta",46.6286,10.7717,"s"],["Malles","venosta",46.6870,10.5470,"e"],["Solda","venosta",46.5156,10.5947,"e"],["Vipiteno","vipiteno",46.8975,11.4297,"e"],["Campo Tures","aurina",46.9200,11.9536,"e"],["Caldaro","oltradige",46.4136,11.2433,"w"],["Egna","oltradige",46.3178,11.2732,"e"],
+ ["Trento","trento",46.0679,11.1211,"e"],["Rovereto","vallagarina",45.8907,11.0400,"e"],["Ala","vallagarina",45.7600,11.0019,"e"],["Riva del Garda","garda",45.8854,10.8411,"w"],["Arco","garda",45.9179,10.8857,"e"],["Madonna di Campiglio","giudicarie",46.2296,10.8269,"e"],["Pinzolo","giudicarie",46.1606,10.7647,"w"],["Tione","giudicarie",46.0360,10.7262,"e"],["Andalo","paganella",46.1656,11.0039,"e"],["Molveno","paganella",46.1428,10.9636,"s"],["Cles","nonsole",46.3633,11.0347,"e"],["Malè","nonsole",46.3530,10.9128,"n"],["Pejo","nonsole",46.3650,10.6731,"e"],["Pergine","valsugana",46.0617,11.2386,"n"],["Levico","valsugana",46.0119,11.3014,"s"],["Borgo Valsugana","valsugana",46.0518,11.4544,"e"],["Folgaria","vallagarina",45.9150,11.1714,"e"]];
+const PASSES=[["Passo Gardena",46.5497,11.8075],["Passo Sella",46.5085,11.7578],["Passo Pordoi",46.4876,11.8125],["Passo Campolongo",46.5208,11.8728],["Passo San Pellegrino",46.3786,11.7861],["Passo Falzarego",46.5193,12.0089],["Passo Costalunga",46.4040,11.6130],["Passo Giau",46.4828,12.0536],["Passo Fedaia",46.4598,11.8601],["Passo Rolle",46.2975,11.7867],["Passo Valles",46.3389,11.7994],["Passo Tre Croci",46.5561,12.2033],["Passo Duran",46.3553,12.1033],["Passo Staulanza",46.4222,12.1047],["Passo delle Erbe",46.6719,11.8183],["Passo Lavazè",46.3586,11.4933],["Passo Monte Croce",46.6519,12.4222],["Passo dello Stelvio",46.5286,10.4533],["Passo del Tonale",46.2611,10.5817],["Passo Giovo",46.8394,11.2869],["Passo Pennes",46.8167,11.4417],["Passo del Brennero",47.0022,11.5058],["Campo Carlo Magno",46.2425,10.8336],["Passo delle Palade",46.5167,11.1167],["Passo della Mendola",46.4220,11.2017],["Passo del Rombo",46.9031,11.0583],["Passo Manghen",46.1783,11.4400],["Passo di Resia",46.8333,10.5167]];
+const L={
+ it:{sub:"Eventi in Alto Adige, Trentino e Bellunese",today:"Oggi",tom:"Domani",wk:"Weekend",d7:"Prossimi 7 giorni",pick:"Scegli data",all:"Tutte le valli",map:"Mappa",list:"Lista",from:"Distanze da",none:"—",n:"eventi",empty:"Nessun evento con questi filtri.",try7:"Guarda i prossimi 7 giorni",ongoing:"In corso nel periodo",canc:"Annullato",where:"Dove",when:"Quando",src:"Fonte",dir:"Indicazioni",info:"Info complete",share:"Copia e condividi",copied:"Copiato",approx:"Posizione indicativa (centro del paese)",more:"Altre date",period:"Periodo",until:"Fino al",verify:"Verifica sempre orari e dettagli presso l'organizzatore.",events:"eventi qui",km:"km",cal:"Scegli un giorno",wider:"Prova ad aumentare la distanza con il +.",allCats:"Tutte le categorie",fromShort:"da",filters:"Filtri",show:"Mostra",reset:"Azzera",valley:"Valle",cats:"Categorie",close:"Chiudi",foot:"Prototipo. Dati Alto Adige: Open Data Hub (CC0). Trentino: open data dei Comuni e siti turistici ufficiali. Bellunese: siti turistici ufficiali. Informazioni riscritte con link alla fonte. Mappa illustrativa, posizioni dei paesi reali."},
+ de:{sub:"Veranstaltungen in Südtirol, Trentino und Belluno",today:"Heute",tom:"Morgen",wk:"Wochenende",d7:"Nächste 7 Tage",pick:"Datum wählen",all:"Alle Täler",map:"Karte",list:"Liste",from:"Entfernung ab",none:"—",n:"Veranstaltungen",empty:"Keine Veranstaltungen mit diesen Filtern.",try7:"Nächste 7 Tage anzeigen",ongoing:"Laufend im Zeitraum",canc:"Abgesagt",where:"Wo",when:"Wann",src:"Quelle",dir:"Route",info:"Alle Infos",share:"Kopieren & teilen",copied:"Kopiert",approx:"Ungefähre Lage (Ortszentrum)",more:"Weitere Termine",period:"Zeitraum",until:"bis",verify:"Zeiten und Details bitte beim Veranstalter prüfen.",events:"Veranstaltungen hier",km:"km",cal:"Tag wählen",wider:"Vergrößere die Entfernung mit +.",allCats:"Alle Kategorien",fromShort:"ab",filters:"Filter",show:"Zeigen",reset:"Zurücksetzen",valley:"Tal",cats:"Kategorien",close:"Schließen",foot:"Prototyp. Daten Südtirol: Open Data Hub (CC0). Trentino: Open Data der Gemeinden und offizielle Tourismusseiten. Belluno: offizielle Tourismusseiten. Infos umformuliert mit Link zur Quelle. Illustrierte Karte, Orte an echter Position."},
+ en:{sub:"Events in South Tyrol, Trentino and Belluno",today:"Today",tom:"Tomorrow",wk:"Weekend",d7:"Next 7 days",pick:"Pick a date",all:"All valleys",map:"Map",list:"List",from:"Distances from",none:"—",n:"events",empty:"No events match these filters.",try7:"See the next 7 days",ongoing:"Running in this period",canc:"Cancelled",where:"Where",when:"When",src:"Source",dir:"Directions",info:"Full details",share:"Copy and share",copied:"Copied",approx:"Approximate location (village centre)",more:"Other dates",period:"Period",until:"until",verify:"Always check times and details with the organiser.",events:"events here",km:"km",cal:"Pick a day",wider:"Try a larger distance with +.",allCats:"All categories",fromShort:"from",filters:"Filters",show:"Show",reset:"Reset",valley:"Valley",cats:"Categories",close:"Close",foot:"Prototype. South Tyrol data: Open Data Hub (CC0). Trentino: municipal open data and official tourism sites. Belluno: official tourism sites. Rewritten with a link to the source. Illustrated map, villages at their real positions."}};
+const DOW={it:["lun","mar","mer","gio","ven","sab","dom"],de:["Mo","Di","Mi","Do","Fr","Sa","So"],en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]};
+const LOC={it:"it-IT",de:"de-DE",en:"en-GB"};
+
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||""))?String(u):"";
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const TODAY=iso(new Date());
+
+const RADII=[1,2,3,4,5,10,20,30,40,50];
+const S={lang:ls.get("lang","it"),time:"d7",date:null,cat:null,radius:ls.get("radius",10),view:ls.get("view","map"),from:ls.get("from","Corvara"),open:null};
+let BASE=[],MANUAL=[],OVR={},DB=null,USER=null,SAMPLE=null,IS_ADMIN=false;
+const dev=ls.get("dev",null)||(()=>{const v=Math.random().toString(36).slice(2,10);ls.set("dev",v);return v})();
+
+const t=k=>(L[S.lang]||L.it)[k]||L.it[k]||k;
+const tx=o=>o&&typeof o==="object"?(o[S.lang]||o.it||""):String(o||"");
+function allEvents(){
+  const m=new Map();
+  for(const e of BASE)m.set(e.id,{...e});
+  for(const e of MANUAL)m.set(e.id,{...e,manual:true});
+  for(const[id,o]of Object.entries(OVR)){const e=m.get(id);if(e){if(o.st)e.st=o.st;if(o.hidden)e.hidden=true}}
+  return[...m.values()].filter(e=>!e.hidden);
+}
+function range(){
+  if(S.time==="date"&&S.date)return[S.date,S.date];
+  if(S.time==="today")return[TODAY,TODAY];
+  if(S.time==="tom"){const d=addD(TODAY,1);return[d,d]}
+  if(S.time==="wk"){const w=(parse(TODAY).getDay()+6)%7;if(w>=4)return[TODAY,addD(TODAY,6-w)];return[addD(TODAY,4-w),addD(TODAY,6-w)]}
+  return[TODAY,addD(TODAY,6)];
+}
+function occ(e,a,b){
+  if(e.per){const f=e.per.from>a?e.per.from:a,tt=e.per.to<b?e.per.to:b;return f<=tt?[{d:f,per:true}]:[]}
+  return(e.dates||[]).filter(x=>x.d>=a&&x.d<=b);
+}
+function filtered(){
+  const[a,b]=range();
+  return allEvents().filter(e=>(!S.cat||e.c.includes(S.cat))&&(km(e)==null||km(e)<=S.radius)&&occ(e,a,b).length);
+}
+function hasEventsOn(day){return allEvents().some(e=>occ(e,day,day).length)}
+function km(e){const r=TOWNS.find(x=>x[0]===S.from);if(!r)return null;const R=6371,toR=x=>x*Math.PI/180,dLa=toR(e.lat-r[2]),dLo=toR(e.lon-r[3]);const h=Math.sin(dLa/2)**2+Math.cos(toR(r[2]))*Math.cos(toR(e.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const fmtDay=s=>parse(s).toLocaleDateString(LOC[S.lang],{weekday:"long",day:"numeric",month:"long"});
+const fmtShort=s=>parse(s).toLocaleDateString(LOC[S.lang],{weekday:"short",day:"numeric",month:"short"});
+const hrs=x=>x.per?"":(x.s?(x.s+(x.e?"–"+x.e:"")):"");
+
+function pieSvg(cx,cy,r,cats,off){
+  const cs=off?["#9aa3ad"]:cats.slice(0,3).map(c=>(CATS[c]||{c:"#888"}).c);
+  if(cs.length===1)return`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${cs[0]}"/>`;
+  let s="",a0=-Math.PI/2;const st=2*Math.PI/cs.length;
+  cs.forEach(c=>{const a1=a0+st,x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);s+=`<path d="M${cx} ${cy}L${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${c}"/>`;a0=a1});
+  return s;
+}
+const dotHtml=(cats,off,size=14)=>`<svg width="${size}" height="${size}" viewBox="0 0 20 20" style="flex:none">${pieSvg(10,10,9,cats,off)}<circle cx="10" cy="10" r="9" fill="none" stroke="#fff" stroke-width="1.5"/></svg>`;
+
+function renderChips(){
+  const tr=[["today",t("today")],["tom",t("tom")],["wk",t("wk")],["d7",t("d7")]];
+  let h=tr.map(([k,v])=>`<button class="chip" data-time="${k}" aria-pressed="${S.time===k}">${esc(v)}</button>`).join("");
+  const dl=S.time==="date"&&S.date?fmtShort(S.date):t("pick");
+  h+=`<button class="chip" id="pickBtn" aria-pressed="${S.time==="date"}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(dl)}</button>`;
+  h+=`<label class="chip fromchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg><span>${esc(t("fromShort"))}</span><select id="from" aria-label="${esc(t("from"))}">${TOWNS.map(r=>[r[0],nm(r[0])]).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${esc(k)}" ${k===S.from?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`;
+  $("timeRow").innerHTML=h;
+  const rail=$("rail");rail.classList.toggle("one",!!S.cat);
+  rail.innerHTML=Object.entries(CATS).map(([k,c])=>`<button data-cat="${k}" style="--c:${c.c}" aria-pressed="${!S.cat||S.cat===k}" aria-label="${esc(c[S.lang]||c.it)}">${icon(k)}</button>`).join("");
+  $("t-sub").textContent=t("sub");$("foot").textContent=t("foot");
+  $("lang").value=S.lang;document.documentElement.lang=S.lang;
+}
+
+/* ---------- map ---------- */
+const LAT0=47.10,LON0=10.37,KX=1000*Math.cos(46.5*Math.PI/180),KY=1000;
+const P=(lat,lon)=>[(lon-LON0)*KX,(LAT0-lat)*KY];
+const FULL={x:0,y:0,w:(12.75-LON0)*KX,h:(LAT0-45.66)*KY};
+const HOME=(()=>{const a=P(46.82,11.30),b=P(46.33,12.27);return{x:a[0],y:a[1],w:b[0]-a[0],h:b[1]-a[1]}})();
+let vbInit=false,userMoved=false;const MAJOR=new Set(["Merano","Silandro","Vipiteno","Trento","Rovereto","Riva del Garda","Madonna di Campiglio","Cles","Malè","Levico","Borgo Valsugana","Campo Tures","Bolzano","Bressanone","Brunico","Cortina d'Ampezzo","Ortisei","Selva","Corvara","Canazei","Moena","Arabba","La Villa","San Candido","Cavalese","Predazzo","San Martino di Castrozza","Agordo","Alleghe","Belluno","Feltre","Pieve di Cadore","Auronzo","Castelrotto"]);
+let VB={...HOME};
+function initVB(){const svg=$("map"),W=svg.clientWidth||600,H=svg.clientHeight||500,asp=W/H;const c=P(46.53,11.80);if(asp<.75){const w=300,h=w/asp;VB={x:c[0]-w*.46,y:c[1]-h*.48,w,h}}else VB={...HOME}}
+function curve(pts){let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d}
+function blob(lat,lon,rx,ry,seed){const c=P(lat,lon),pts=[];for(let i=0;i<9;i++){const a=i/9*2*Math.PI,k=1+.22*Math.sin(i*seed+seed);pts.push([c[0]+Math.cos(a)*rx*k,c[1]+Math.sin(a)*ry*k])}pts.push(pts[0],pts[1]);return curve(pts)+"Z"}
+const T_=n=>{const r=TOWNS.find(x=>x[0]===n);return P(r[2],r[3])};
+const Pp=n=>{const r=PASSES.find(x=>x[0]===n);return P(r[1],r[2])};
+let baseSvg="";
+let MAPD=null;
+let BANDS=[],ROADS=[],PERIM=null,LAKES=[];
+function loadMap(md){const o=md.origine||[46,11],k=md.scala||1000;const pt=q=>{const[a,b]=q.split(",").map(Number);return P(o[0]+a/k,o[1]+b/k)};
+ const lines=md.linee||[];BANDS=Object.keys(md.curve).map(Number).sort((a,b)=>a-b).map(t=>({t,line:lines.includes(t),rings:md.curve[t].map(g=>g.split(" ").map(pt))}));
+ ROADS=md.strade.map(r=>({k:r.k,pts:simp(r.p.split(" ").map(pt),r.k===1?1:1.7)}));PERIM=md.perimetro?md.perimetro.split(" ").map(pt):null;LAKES=Object.entries(md.laghi||{}).map(([n,rs])=>{const rings=rs.map(r=>r.split(" ").map(pt));const all=rings.flat();let a=0,cx=0,cy=0;rings.forEach(r=>{for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length],f=p[0]*q[1]-q[0]*p[1];a+=f;cx+=(p[0]+q[0])*f;cy+=(p[1]+q[1])*f}});const L=n==="Lago di Garda"?P(45.83,10.855):a?[cx/(3*a),cy/(3*a)]:all[0];return{n,rings,L,big:Math.abs(a/2)>400}});}
+function simp(pts,tol){if(pts.length<4)return pts;const keep=new Uint8Array(pts.length);keep[0]=keep[pts.length-1]=1;const st=[[0,pts.length-1]];while(st.length){const[i,j]=st.pop();let md=0,mi=-1;const[ax,ay]=pts[i],[bx,by]=pts[j],dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1e-9;for(let k=i+1;k<j;k++){const d=Math.abs(dy*pts[k][0]-dx*pts[k][1]+bx*ay-by*ax)/L;if(d>md){md=d;mi=k}}if(md>tol){keep[mi]=1;st.push([i,mi],[mi,j])}}return pts.filter((_,i)=>keep[i])}
+const PEAKS=[["Sella",46.517,11.800],["Sassolungo",46.522,11.722],["Odle – Puez",46.606,11.785],["Marmolada",46.428,11.865],["Catinaccio",46.452,11.640],["Sas dla Crusc",46.602,11.975],["Tofane",46.540,12.055],["Fanes",46.625,12.030],["Sciliar",46.512,11.575],["Latemar",46.372,11.575],["Cristallo",46.575,12.190],["Tre Cime",46.6186,12.3050],["Sorapiss",46.515,12.215],["Antelao",46.4508,12.2619],["Pelmo",46.4342,12.1356],["Civetta",46.3797,12.0539],["Pale di San Martino",46.240,11.870],["Schiara",46.2303,12.1872],["Marmarole",46.520,12.330],["Dolomiti di Sesto",46.645,12.370],["Ortles",46.5089,10.5450],["Cevedale",46.450,10.6206],["Palla Bianca",46.7975,10.7275],["Gran Pilastro",46.9719,11.7347],["Vedrette di Ries",46.9008,12.0614],["Dolomiti di Brenta",46.170,10.890],["Presanella",46.2192,10.6639],["Paganella",46.150,11.0333],["Monte Bondone",46.0167,11.050],["Lagorai",46.150,11.450],["Monte Baldo",45.760,10.850],["Gruppo di Tessa",46.750,11.050]];
+const SKI=[["Alta Badia",46.531,11.935],["Val Gardena – Alpe di Siusi",46.535,11.655],["Val di Fassa",46.452,11.745],["Arabba – Marmolada",46.463,11.905],["Plan de Corones",46.742,11.960],["Tofana – Faloria",46.568,12.118],["Plose",46.703,11.720],["Obereggen",46.385,11.530],["Carezza",46.413,11.598],["San Pellegrino",46.372,11.825],["Tre Cime Dolomiti",46.688,12.325],["Civetta",46.372,12.110],["San Martino di Castrozza",46.268,11.835],["Val di Fiemme – Cermis",46.240,11.505],["Alpe Lusia",46.335,11.650],["Nevegal",46.098,12.268],["Madonna di Campiglio",46.212,10.862],["Folgarida – Marilleva",46.300,10.840],["Pejo 3000",46.385,10.640],["Passo Tonale",46.245,10.610],["Paganella",46.170,11.040],["Monte Bondone",46.030,11.070],["Folgaria – Lavarone",45.925,11.230],["Solda",46.500,10.625],["Val Senales",46.750,10.860],["Merano 2000",46.680,11.245],["Monte Cavallo",46.870,11.470],["Speikboden – Klausberg",46.945,11.980],["Belpiano – Malga San Valentino",46.800,10.490],["Comelico",46.610,12.520]];
+const DE_N={"Colfosco": "Kolfuschg", "La Villa": "Stern", "San Cassiano": "St. Kassian", "Badia": "Abtei", "La Val": "Wengen", "Ortisei": "St. Ulrich", "Santa Cristina": "St. Christina", "Selva": "Wolkenstein", "Pieve di Livinallongo": "Buchenstein", "Brunico": "Bruneck", "Bressanone": "Brixen", "Chiusa": "Klausen", "Bolzano": "Bozen", "San Vigilio": "St. Vigil", "Valdaora": "Olang", "Monguelfo": "Welsberg", "Dobbiaco": "Toblach", "San Candido": "Innichen", "Sesto": "Sexten", "Castelrotto": "Kastelruth", "Siusi": "Seis", "Nova Levante": "Welschnofen", "Nova Ponente": "Deutschnofen", "Merano": "Meran", "San Leonardo in Passiria": "St. Leonhard in Passeier", "Silandro": "Schlanders", "Malles": "Mals", "Solda": "Sulden", "Vipiteno": "Sterzing", "Campo Tures": "Sand in Taufers", "Caldaro": "Kaltern", "Egna": "Neumarkt", "Trento": "Trient", "Riva del Garda": "Riva", "Fiera di Primiero": "Primiero", "Val di Zoldo": "Zoldo", "Sassolungo": "Langkofel", "Odle – Puez": "Geisler – Puez", "Catinaccio": "Rosengarten", "Sas dla Crusc": "Heiligkreuzkofel", "Sciliar": "Schlern", "Tre Cime": "Drei Zinnen", "Pale di San Martino": "Palagruppe", "Dolomiti di Sesto": "Sextner Dolomiten", "Ortles": "Ortler", "Cevedale": "Zufallspitze", "Palla Bianca": "Weißkugel", "Gran Pilastro": "Hochfeiler", "Vedrette di Ries": "Rieserferner", "Dolomiti di Brenta": "Brentagruppe", "Gruppo di Tessa": "Texelgruppe", "Tofane": "Tofane", "Passo Gardena": "Grödner Joch", "Passo Sella": "Sellajoch", "Passo Pordoi": "Pordoijoch", "Passo Campolongo": "Campolongopass", "Passo San Pellegrino": "San-Pellegrino-Pass", "Passo Falzarego": "Falzaregopass", "Passo Costalunga": "Karerpass", "Passo Giau": "Giaupass", "Passo Fedaia": "Fedaiapass", "Passo Rolle": "Rollepass", "Passo Valles": "Vallespass", "Passo Tre Croci": "Tre-Croci-Pass", "Passo Duran": "Duranpass", "Passo Staulanza": "Staulanzapass", "Passo delle Erbe": "Würzjoch", "Passo Lavazè": "Lavazèjoch", "Passo Monte Croce": "Kreuzbergpass", "Passo dello Stelvio": "Stilfser Joch", "Passo del Tonale": "Tonalepass", "Passo Giovo": "Jaufenpass", "Passo Pennes": "Penser Joch", "Passo del Brennero": "Brennerpass", "Passo delle Palade": "Gampenjoch", "Passo della Mendola": "Mendelpass", "Passo del Rombo": "Timmelsjoch", "Passo Manghen": "Manghenpass", "Passo di Resia": "Reschenpass", "Val Gardena – Alpe di Siusi": "Gröden – Seiser Alm", "Val di Fassa": "Fassatal", "Plan de Corones": "Kronplatz", "Carezza": "Karersee", "Tre Cime Dolomiti": "Drei Zinnen Dolomiten", "Val di Fiemme – Cermis": "Fleimstal – Cermis", "Val Senales": "Schnalstal", "Monte Cavallo": "Rosskopf", "Belpiano – Malga San Valentino": "Schöneben – Haideralm", "Arabba – Marmolada": "Arabba – Marmolada", "Val Badia": "Gadertal", "Val Gardena": "Gröden", "Fodom": "Buchenstein", "Val Pusteria": "Pustertal", "Valle Isarco": "Eisacktal", "Alta Pusteria": "Hochpustertal", "Val di Fiemme": "Fleimstal", "Val Venosta": "Vinschgau", "Burgraviato": "Burggrafenamt", "Val Passiria": "Passeiertal", "Alta Valle Isarco": "Wipptal", "Valle Aurina": "Ahrntal", "Bassa Atesina": "Unterland", "Val di Non": "Nonsberg", "Val di Sole": "Sulzberg", "Giudicarie": "Judikarien", "Valle dell'Adige": "Etschtal", "Alto Garda": "Oberer Gardasee", "Vallagarina": "Lagertal", "Lago di Garda": "Gardasee", "Lago di Caldonazzo": "Caldonazzosee", "Lago di Levico": "Levicosee", "Lago di Molveno": "Molvenosee", "Lago di Ledro": "Ledrosee", "Lago di Tovel": "Tovelsee", "Lago di Resia": "Reschensee", "Lago di Braies": "Pragser Wildsee", "Lago di Anterselva": "Antholzer See", "Lago di Dobbiaco": "Toblacher See", "Lago di Carezza": "Karersee", "Lago di Vernago": "Vernagt-Stausee", "Lago di Misurina": "Misurinasee", "Lago di Santa Croce": "Santa-Croce-See", "Lago di Alleghe": "Alleghesee", "Lago di Fedaia": "Fedaiasee", "Lago di Centro Cadore": "Cadore-Stausee", "Lago di Santa Giustina": "Santa-Giustina-Stausee", "Lago di Caldaro": "Kalterer See", "Lago di Santa Caterina": "Santa-Caterina-See", "Lago di Cavedine": "Cavedinesee", "Lago di Valdaora": "Olanger Stausee", "Lago di Monguelfo": "Welsberger See", "Lago di Corlo": "Corlo-Stausee", "Lago di Stramentizzo": "Stramentizzo-Stausee", "Lago di San Valentino alla Muta": "Haidersee", "Lago di Zoccolo": "Zoggler Stausee", "Lago di Neves": "Neves-Stausee"},EN_N={"Val Pusteria": "Puster Valley", "Valle Isarco": "Isarco Valley", "Alta Pusteria": "Upper Puster Valley", "Valle dell'Adige": "Adige Valley", "Alto Garda": "Upper Lake Garda", "Alta Valle Isarco": "Wipptal", "Lago di Garda": "Lake Garda", "Dolomiti di Sesto": "Sexten Dolomites", "Dolomiti di Brenta": "Brenta Dolomites", "Tre Cime": "Three Peaks", "Tre Cime Dolomiti": "Three Peaks Dolomites", "Plan de Corones": "Kronplatz", "Val Gardena – Alpe di Siusi": "Val Gardena – Seiser Alm", "Gruppo di Tessa": "Texel Group", "Pale di San Martino": "Pale di San Martino"};
+const nm=n=>{if(S.lang==="de")return DE_N[n]||n;if(S.lang==="en"){if(EN_N[n])return EN_N[n];const m=/^Passo (?:del |della |dello |delle |di |dei )?(.+)$/.exec(n);if(m)return m[1]+" Pass";const l=/^Lago di (.+)$/.exec(n);if(l)return "Lake "+l[1]}return n};
+const ltsUrl=id=>({de:"https://www.suedtirol.info/de/de/erlebnisse-und-events/events-suedtirol/pdp-event.",en:"https://www.suedtirol.info/en/en/experiences-and-events/events-south-tyrol/pdp-event."}[S.lang]||"https://www.suedtirol.info/it/it/esperienze-eventi/eventi-alto-adige/pdp-evento.")+id;
+const ringD=r=>"M"+r.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")+"Z";
+function buildBase(u){u=u||.45;
+  const rw={1:3.6,2:2.4,3:1.4};const rd=(u<.55?[3,2,1]:[2,1]).map(k=>`<path d="${ROADS.filter(r=>r.k===k).map(r=>r.pts.length>2?curve(r.pts):"M"+r.pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")).join("")}" fill="none" stroke="var(${k===1?"--road1":"--road"})" stroke-width="${rw[k]}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  const pd=PERIM?ringD(PERIM):"";let s=PERIM?`<defs><clipPath id="pclip"><path d="${pd}"/></clipPath></defs><rect x="-2000" y="-2000" width="${FULL.w+4000}" height="${FULL.h+4000}" fill="var(--out)"/><path d="${pd}" fill="var(--land)"/><g clip-path="url(#pclip)">`:`<rect x="-300" y="-300" width="${FULL.w+600}" height="${FULL.h+600}" fill="var(--land)"/>`;
+  const fills=["var(--h1)","var(--h2)","var(--h3)"];
+  let fi=0;BANDS.forEach(b=>{const d=b.rings.map(ringD).join("");
+    if(b.line){s+=`<path d="${d}" fill="none" stroke="var(--edge)" stroke-opacity=".7" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;return}
+    const i=fi++;
+    s+=`<path d="${d}" fill="${fills[Math.min(i,2)]}" fill-rule="evenodd" stroke="var(--edge)" stroke-opacity="${i===0?.55:.35}" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;});
+  s+=`<path d="${LAKES.map(l=>l.rings.map(ringD).join("")).join("")}" fill="var(--lake)" stroke="var(--lake2)" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  s+=rd;if(PERIM)s+=`</g><path d="${pd}" fill="none" stroke="var(--border)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  const near=u<.55,far=u>1;const CAP=new Set(["Merano","Trento","Rovereto","Riva del Garda","Silandro","Vipiteno","Madonna di Campiglio","Borgo Valsugana","Cles","Bolzano","Bressanone","Brunico","Cortina d'Ampezzo","Belluno","Feltre","Cavalese","San Candido","Agordo","Canazei","Corvara","Ortisei","San Martino di Castrozza","Pieve di Cadore"]);
+  s+=PEAKS.filter(m=>near||["Sella","Marmolada","Sassolungo","Tofane","Ortles","Dolomiti di Brenta","Presanella","Gran Pilastro"].includes(m[0])).map(m=>{const c=P(m[1],m[2]);return`<text class="plab klab" x="${c[0].toFixed(1)}" y="${c[1].toFixed(1)}" text-anchor="middle" font-style="italic">${esc(nm(m[0]))}</text>`}).join("");
+  s+=PASSES.map(p=>{const c=P(p[1],p[2]);const k=6*u;return`<path d="M${c[0]-k} ${c[1]+k*.8}L${c[0]} ${c[1]-k}L${c[0]+k} ${c[1]+k*.8}Z" fill="var(--mut)"/>${near?`<text class="plab" x="${c[0]+k*1.5}" y="${c[1]+k*.8}">${esc(nm(p[0]))}</text>`:""}`}).join("");
+  s+=TOWNS.map(r=>{const c=P(r[2],r[3]),o={e:[16,4,"start"],w:[-16,4,"end"],n:[0,-16,"middle"],s:[0,22,"middle"]}[r[4]||"e"];return`<circle cx="${c[0]}" cy="${c[1]}" r="${4*u}" fill="var(--ink)"/>${near||(far?CAP.has(r[0]):MAJOR.has(r[0]))?`<text class="tlab" x="${(c[0]+o[0]*u).toFixed(1)}" y="${(c[1]+o[1]*u).toFixed(1)}" text-anchor="${o[2]}">${esc(nm(r[0]))}</text>`:""}`}).join("");
+  const vl=[["Val Badia",46.666,11.875],["Val Gardena",46.596,11.70],["Fodom",46.462,11.935],["Val Pusteria",46.775,11.80],["Valle Isarco",46.67,11.53],["Alta Pusteria",46.765,12.16],["Val di Fiemme",46.335,11.40],["Primiero",46.205,11.86],["Agordino",46.325,11.99],["Cadore",46.47,12.36],["Valbelluna",46.10,12.08],["Val Venosta",46.655,10.75],["Burgraviato",46.60,11.08],["Val Passiria",46.86,11.20],["Alta Valle Isarco",46.93,11.52],["Valle Aurina",46.99,11.97],["Bassa Atesina",46.30,11.22],["Val di Non",46.40,11.06],["Val di Sole",46.32,10.78],["Giudicarie",46.00,10.68],["Valle dell'Adige",46.14,11.13],["Valsugana",46.035,11.38],["Alto Garda",45.94,10.86],["Vallagarina",45.82,11.04],["Comelico",46.62,12.62]];
+  s+=LAKES.filter(l=>near||(!far&&l.big)).map(l=>`<text class="lklab" x="${l.L[0].toFixed(1)}" y="${(l.L[1]+(l.big?0:9*u)).toFixed(1)}" text-anchor="middle">${esc(nm(l.n))}</text>`).join("");
+  if(!far)s+=vl.filter(v=>near||v[0]!=="Fodom").map(v=>{const c=P(v[1],v[2]);return`<text class="vlab" x="${c[0]}" y="${c[1]}" text-anchor="middle">${esc(nm(v[0]))}</text>`}).join("");
+  if(!far)s+=SKI.map(a=>{const c=P(a[1],a[2]);return`<text class="ski" x="${c[0].toFixed(1)}" y="${c[1].toFixed(1)}" text-anchor="middle">${esc(nm(a[0]))}</text>`}).join("");
+  baseSvg=s;
+}
+function renderMap(){
+  const svg=$("map");if(!vbInit&&svg.clientWidth>0&&svg.clientHeight>0){initVB();vbInit=true}const W=svg.clientWidth||600,H=svg.clientHeight||500;
+  const asp=W/H;let vb={...VB};
+  if(vb.w/vb.h>asp){const nh=vb.w/asp;if(asp>=.75)vb.y-=(nh-vb.h)/2;vb.h=nh}else{const nw=vb.h*asp;vb.x-=(nw-vb.w)/2;vb.w=nw}
+  svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const u=vb.w/W,r=10*u,ev=filtered(),groups=[];
+  for(const e of ev){const p=P(e.lat,e.lon);const g=groups.find(g=>Math.hypot(g.x-p[0],g.y-p[1])<r*1.9);if(g){g.e.push(e)}else groups.push({x:p[0],y:p[1],e:[e]})}
+  let pins="";
+  groups.forEach((g,i)=>{
+    if(g.e.length===1){const e=g.e[0],off=e.st==="annullato";pins+=`<g class="pin" data-g="${i}" role="button" tabindex="0" aria-label="${esc(tx(e.t))}"><circle cx="${g.x}" cy="${g.y}" r="${r*2.1}" fill="transparent"/><circle cx="${g.x}" cy="${g.y}" r="${r*1.25}" fill="#fff" opacity=".95"/>${pieSvg(g.x,g.y,r,e.c,off)}</g>`}
+    else{const cats=[...new Set(g.e.flatMap(e=>e.c))];pins+=`<g class="pin" data-g="${i}" role="button" tabindex="0" aria-label="${g.e.length} ${esc(t("events"))}"><circle cx="${g.x}" cy="${g.y}" r="${r*2.2}" fill="transparent"/><circle cx="${g.x}" cy="${g.y}" r="${r*1.55}" fill="#fff"/>${pieSvg(g.x,g.y,r*1.3,cats.slice(0,3),false)}<circle cx="${g.x}" cy="${g.y}" r="${r*.78}" fill="var(--ink)"/><text x="${g.x}" y="${g.y+r*.33}" text-anchor="middle" font-size="${r*.95}" font-weight="700" fill="var(--bg)" font-family="Inter">${g.e.length}</text></g>`}
+  });
+  buildBase(u);
+  const ref=TOWNS.find(x=>x[0]===S.from);let circ="";if(ref){const c=P(ref[2],ref[3]),rr=S.radius*1000/111.2;circ=`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${rr.toFixed(1)}" fill="var(--acc)" fill-opacity=".05" stroke="var(--acc)" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${(7*u).toFixed(1)}" fill="var(--acc)" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`}
+  svg.innerHTML=baseSvg+circ+pins;
+  $("mapEmpty").hidden=!!ev.length;
+  const fs={tlab:12,plab:10.5,vlab:17,ski:12.5,lklab:11};svg.querySelectorAll("text.tlab,text.plab,text.vlab,text.ski,text.lklab").forEach(n=>{n.style.fontSize=(fs[n.classList[0]]*u)+"px";n.style.strokeWidth=(3*u)+"px"});
+  svg._groups=groups;
+}
+function zoomAt(f,cx,cy){userMoved=true;const nw=Math.min(Math.max(VB.w*f,18),FULL.w*1.1),k=nw/VB.w;cx=cx??VB.x+VB.w/2;cy=cy??VB.y+VB.h/2;VB={x:cx-(cx-VB.x)*k,y:cy-(cy-VB.y)*k,w:nw,h:VB.h*k};renderMap()}
+function svgPt(ev){const svg=$("map"),b=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return[v.x+(ev.clientX-b.left)/b.width*v.width,v.y+(ev.clientY-b.top)/b.height*v.height]}
+
+/* ---------- list ---------- */
+const fmtDM=v=>parse(v).toLocaleDateString(LOC[S.lang],{day:"numeric",month:"short"}).replace(/\./g,"");
+function perTxt(e){if(!e.per)return t("period");return e.per.from<=TODAY?t("until")+" "+fmtDM(e.per.to):fmtDM(e.per.from)+" – "+fmtDM(e.per.to)}
+function cardHtml(e,x,byDate){
+  const off=e.st==="annullato",d=km(e);
+  const when=x.per?perTxt(e):byDate&&x.d?(v=>v[0].toUpperCase()+v.slice(1))(fmtShort(x.d).replace(/\./g,"")):(x.s||"—");
+  return`<button class="card ${off?"off":""}" data-id="${esc(e.id)}"><span class="time when${x.per?" pr":byDate?" dt":""}">${esc(when)}</span><span style="flex:1"><b>${esc(tx(e.t))}</b><span class="meta">${dotHtml(e.c,off,12)} ${esc(e.p)}${d!=null?" · "+d.toFixed(d<10?1:0)+" "+t("km"):""}${off?` · <span class="badge">${esc(t("canc"))}</span>`:""}</span></span></button>`;
+}
+function renderList(){
+  const[a,b]=range(),ev=filtered();
+  if(!ev.length){$("listView").innerHTML=emptyHtml();return}
+  let h=`<p class="lcount">${ev.length} ${esc(t("n"))}</p>`;const per=ev.filter(e=>e.per);
+  if(per.length)h+=`<div class="day"><h3>${esc(t("ongoing"))}</h3><div class="cards">${per.map(e=>cardHtml(e,{per:true})).join("")}</div></div>`;
+  for(let d=a;d<=b;d=addD(d,1)){
+    const rows=[];for(const e of ev)if(!e.per)for(const x of occ(e,d,d))rows.push([e,x]);
+    if(!rows.length)continue;rows.sort((p,q)=>(p[1].s||"99").localeCompare(q[1].s||"99")||(km(p[0])??0)-(km(q[0])??0));
+    h+=`<div class="day"><h3>${esc(fmtDay(d))}</h3><div class="cards">${rows.map(([e,x])=>cardHtml(e,x)).join("")}</div></div>`;
+  }
+  $("listView").innerHTML=h;
+}
+const emptyHtml=()=>`<div class="empty"><p>${esc(t("empty"))}</p>${S.radius<50?`<p style="font-size:14px">${esc(t("wider"))}</p>`:""}${S.time!=="d7"?`<button class="btn" data-time="d7">${esc(t("try7"))}</button>`:""}</div>`;
+
+const DESK=matchMedia("(min-width:1000px)");
+function setHH(){document.documentElement.style.setProperty("--hh",document.querySelector(".top").offsetHeight+"px")}
+function render(){
+  renderChips();
+  const n=filtered().length;$("dCount").textContent=n+" "+t("n");
+  const map=S.view==="map",both=DESK.matches;$("mapView").hidden=!map&&!both;$("listView").hidden=map&&!both;
+  $("dMap").setAttribute("aria-pressed",map);$("dList").setAttribute("aria-pressed",!map);$("dMap").textContent=t("map");$("dList").textContent=t("list");
+  const rail=$("rail");if(both){if(rail.parentNode!==$("mapwrap"))$("mapwrap").appendChild(rail);rail.classList.add("abs")}else{if(rail.parentNode!==document.body)document.body.insertBefore(rail,$("toast"));rail.classList.remove("abs")}
+  const dist=$("dist");if(both){if(dist.parentNode!==$("mapwrap"))$("mapwrap").appendChild(dist);dist.classList.add("abs")}else{if(dist.parentNode!==document.body)document.body.insertBefore(dist,$("toast"));dist.classList.remove("abs")}
+  $("rVal").innerHTML=`${S.radius} km<small>${esc(t("fromShort"))} ${esc(nm(S.from))}</small>`;$("rMinus").disabled=S.radius===RADII[0];$("rPlus").disabled=S.radius===RADII[RADII.length-1];
+  if(map||both){$("mapEmpty").innerHTML=emptyHtml();renderMap()}
+  if(!map||both)renderList();
+  setHH();
+}
+
+
+/* ---------- sheet ---------- */
+let sheetAt=0;function openSheet(html){sheetAt=Date.now();$("sheetBody").innerHTML=html;$("sheet").classList.add("on");$("scrim").classList.add("on");$("sheetX").focus()}
+function closeSheet(){$("sheet").classList.remove("on");$("scrim").classList.remove("on");S.open=null;S.sheet=null}
+const ic={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>',src:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M19 14v6H4V5h6"/></svg>'};
+function showEvent(id){
+  const e=allEvents().find(x=>x.id===id);if(!e)return;S.open=id;S.sheet="event";track(id,"open");
+  const off=e.st==="annullato",[a,b]=range(),inR=occ(e,a,b),fut=(e.dates||[]).filter(x=>x.d>=TODAY);
+  const whenMain=e.per?`${fmtShort(e.per.from)} – ${fmtShort(e.per.to)}`:inR.map(x=>`${fmtShort(x.d)} ${hrs(x)}`).join("<br>");
+  const others=e.per?[]:fut.filter(x=>!inR.includes(x)).slice(0,8);
+  const sr=e.src||{},d=km(e),src=safeUrl((sr.loc&&sr.loc[S.lang])||(sr.lts?ltsUrl(sr.lts):"")||(sr.loc&&sr.loc.it)||sr.u);
+  openSheet(`${off?`<span class="badge">${esc(t("canc"))}</span>`:""}
+  <h2 id="sheetTitle" class="${off?"strike":""}">${esc(tx(e.t))}</h2>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">${e.c.map(c=>`<span class="tag"><span class="dot" style="background:${CATS[c]?.c||"#888"}"></span>${esc(CATS[c]?.[S.lang]||c)}</span>`).join("")}</div>
+  <div class="kv"><span>${ic.cal}</span><div class="${off?"strike":""}"><b>${whenMain}</b>${others.length?`<div style="color:var(--mut);font-size:14px;margin-top:4px">${esc(t("more"))}: ${others.map(x=>esc(fmtShort(x.d))).join(", ")}</div>`:""}</div>
+  <span>${ic.pin}</span><div>${esc(e.p)} · ${esc(tx(VALS[e.v]))}${d!=null?` · ${d.toFixed(d<10?1:0)} ${t("km")} ${esc(S.lang==="de"?"von":S.lang==="en"?"from":"da")} ${esc(nm(S.from))}`:""}${e.prec==="paese"?`<div style="color:var(--mut);font-size:13px">${esc(t("approx"))}</div>`:""}</div>
+  ${src?`<span>${ic.src}</span><div>${esc(t("src"))}: <a href="${esc(src)}" target="_blank" rel="noopener" data-track="info">${esc(sr.loc&&sr.loc[S.lang]||!sr.lts?sr.n:"suedtirol.info")}</a></div>`:""}</div>
+  <p style="margin:0">${esc(tx(e.x))}</p>
+  ${e.note?`<div class="note">${esc(e.note)}</div>`:""}
+  <div class="acts">${src?`<a class="btn pri" href="${esc(src)}" target="_blank" rel="noopener" data-track="info">${esc(t("info"))}</a>`:""}
+  <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}" target="_blank" rel="noopener" data-track="dir">${esc(t("dir"))}</a>
+  <button class="btn" id="shareBtn">${esc(t("share"))}</button></div>
+  <div class="note">${esc(t("verify"))}</div>`);
+  $("shareBtn").onclick=async()=>{const txt=`${tx(e.t)}\n${e.per?whenMain.replace(/<br>/g,", "):inR.map(x=>fmtShort(x.d)+" "+hrs(x)).join(", ")}\n${e.p}${src?"\n"+src:""}`;try{await navigator.clipboard.writeText(txt);$("shareBtn").textContent=t("copied");track(e.id,"share")}catch(_){$("shareBtn").textContent="—"}};
+}
+function showGroup(g){S.sheet="group";
+  const[a,b]=range();
+  openSheet(`<h2 id="sheetTitle">${g.e.length} ${esc(t("events"))}</h2><div class="cards" style="grid-template-columns:1fr">${g.e.map(e=>[e,occ(e,a,b)[0]||{}]).sort((p,q)=>(p[1].per?"0":p[1].d||"9").localeCompare(q[1].per?"0":q[1].d||"9")||(p[1].s||"99").localeCompare(q[1].s||"99")).map(([e,x])=>cardHtml(e,x,true)).join("")}</div>`);
+}
+
+/* ---------- calendar ---------- */
+let calM=null;
+function showCal(){S.sheet="cal";
+  const base=S.date||TODAY;calM=calM||base.slice(0,7);
+  const[y,m]=calM.split("-").map(Number),first=new Date(y,m-1,1),start=(first.getDay()+6)%7,days=new Date(y,m,0).getDate();
+  let cells=DOW[S.lang].map(d=>`<span>${esc(d)}</span>`).join("");
+  for(let i=0;i<start;i++)cells+="<i></i>";
+  for(let d=1;d<=days;d++){const s=`${y}-${pad(m)}-${pad(d)}`;cells+=`<button data-day="${s}" class="${s===TODAY?"today":""} ${s===S.date?"sel":""} ${hasEventsOn(s)?"has":""}" ${s<TODAY?"disabled":""}>${d}</button>`}
+  const title=first.toLocaleDateString(LOC[S.lang],{month:"long",year:"numeric"});
+  openSheet(`<h2 id="sheetTitle">${esc(t("cal"))}</h2><div class="calh"><button class="btn" data-cm="-1" aria-label="Mese precedente">‹</button><b style="text-transform:capitalize">${esc(title)}</b><button class="btn" data-cm="1" aria-label="Mese successivo">›</button></div><div class="cal">${cells}</div>`);
+}
+
+/* ---------- tracking ---------- */
+async function track(id,kind){
+  try{if(!DB)return;const day=TODAY.replace(/-/g,"");const safe=id.replace(/[^A-Za-z0-9_-]/g,"_");await DB.doc(`opens/${safe}__${dev}__${day}__${kind}`).set({e:id,k:kind,day:TODAY,ts:Date.now()})}catch(_){}
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-time],[data-cat],[data-id],[data-day],[data-cm],[data-track],#pickBtn");if(!b)return;
+  if(b.id==="pickBtn"){showCal();return}
+  if(b.dataset.track){if(S.open)track(S.open,b.dataset.track);return}
+  if(b.dataset.time){S.time=b.dataset.time;S.date=null;closeSheet()}
+  else if(b.dataset.cat){const c=b.dataset.cat;S.cat=S.cat===c?null:c;toast(b,S.cat?(CATS[c][S.lang]||CATS[c].it):t("allCats"))}
+  else if(b.dataset.id){if(b.closest("#admBody"))return;showEvent(b.dataset.id);return}
+  else if(b.dataset.day){S.time="date";S.date=b.dataset.day;calM=null;closeSheet()}
+  else if(b.dataset.cm){const[y,m]=calM.split("-").map(Number),d=new Date(y,m-1+Number(b.dataset.cm),1);calM=d.getFullYear()+"-"+pad(d.getMonth()+1);showCal();return}
+  render();
+});
+const stepR=d=>{const i=RADII.indexOf(S.radius),n=RADII[Math.min(RADII.length-1,Math.max(0,(i<0?5:i)+d))];if(n!==S.radius){S.radius=n;ls.set("radius",n);render()}};
+$("rMinus").onclick=()=>stepR(-1);$("rPlus").onclick=()=>stepR(1);
+$("dMap").onclick=()=>{S.view="map";ls.set("view","map");render();scrollTo(0,0)};
+$("dList").onclick=()=>{S.view="list";ls.set("view","list");render();scrollTo(0,0)};
+document.addEventListener("change",e=>{if(e.target.id==="from"){S.from=e.target.value;ls.set("from",S.from);render()}});
+DESK.addEventListener("change",render);
+new ResizeObserver(setHH).observe(document.querySelector(".top"));
+$("lang").onchange=e=>{S.lang=e.target.value;ls.set("lang",S.lang);render()};
+let toastT;function toast(btn,msg){const tt=$("toast"),r=btn.getBoundingClientRect();tt.textContent=msg;tt.style.top=(r.top+r.height/2-18)+"px";tt.style.right=(innerWidth-r.left+8)+"px";tt.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>tt.classList.remove("on"),1300)}
+$("scrim").onclick=()=>{if(Date.now()-sheetAt<600)return;closeSheet()};$("sheetX").onclick=closeSheet;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();$("adm").classList.remove("on")}});
+$("zIn").onclick=()=>zoomAt(.65);$("zOut").onclick=()=>zoomAt(1/.65);$("zReset").onclick=()=>{initVB();renderMap()};
+{const svg=$("map"),pts=new Map();let drag=null,moved=false,pinch=null;
+ svg.addEventListener("wheel",e=>{e.preventDefault();const p=svgPt(e);zoomAt(e.deltaY>0?1.15:1/1.15,p[0],p[1])},{passive:false});
+ let downPin=null;svg.addEventListener("pointerdown",e=>{if(e.target.closest(".zoom"))return;downPin=e.target.closest(".pin");try{svg.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;if(pts.size===1)drag={x:e.clientX,y:e.clientY,vb:{...VB}};else if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),vb:{...VB}};drag=null}});
+ svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const v=svg.viewBox.baseVal,b=svg.getBoundingClientRect(),k=v.width/b.width;
+  if(pinch&&pts.size===2){const[a,c]=[...pts.values()],d=Math.hypot(a[0]-c[0],a[1]-c[1]);if(d>0){const f=pinch.d/d;VB={...pinch.vb};zoomAt(f);moved=true}}
+  else if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>(e.pointerType==="mouse"?6:12))moved=true;if(moved){userMoved=true;VB={...drag.vb,x:drag.vb.x-dx*k,y:drag.vb.y-dy*k};renderMap()}}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){if(!moved){let g=downPin;downPin=null;if(!g){const el=document.elementFromPoint(e.clientX,e.clientY);g=el&&el.closest&&el.closest(".pin")}if(g){lastTap=Date.now();openPin(g)}}drag=null}};
+ let lastTap=0;const openPin=g=>{const grp=svg._groups[+g.dataset.g];if(grp)grp.e.length===1?showEvent(grp.e[0].id):showGroup(grp)};
+ svg.addEventListener("click",e=>{if(Date.now()-lastTap<600)return;let g=e.target.closest&&e.target.closest(".pin");if(!g){const el=document.elementFromPoint(e.clientX,e.clientY);g=el&&el.closest&&el.closest(".pin")}if(g){lastTap=Date.now();openPin(g)}});
+ svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",e=>{const tap=pts.size===1&&!moved&&downPin;const g=downPin;pts.delete(e.pointerId);drag=null;pinch=null;downPin=null;if(tap&&Date.now()-lastTap>600){lastTap=Date.now();openPin(g)}});
+ // riserva per i telefoni Android: se gli eventi pointer vengono interrotti dal sistema, il tocco viene letto da touchstart/touchend
+ let t0=null;svg.addEventListener("touchstart",e=>{t0=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true});
+ svg.addEventListener("touchend",e=>{if(!t0||e.changedTouches.length!==1)return;const c=e.changedTouches[0];const ok=Math.hypot(c.clientX-t0.x,c.clientY-t0.y)<14&&Date.now()-t0.t<700;t0=null;if(!ok)return;if(Date.now()-lastTap<600){e.preventDefault();return}const el=document.elementFromPoint(c.clientX,c.clientY);const g=el&&el.closest&&el.closest(".pin");if(g){lastTap=Date.now();openPin(g);e.preventDefault()}},{passive:false});
+ svg.addEventListener("keydown",e=>{if(e.key==="Enter"){const g=e.target.closest(".pin");if(g){const grp=svg._groups[+g.dataset.g];grp.e.length===1?showEvent(grp.e[0].id):showGroup(grp)}}});
+ new ResizeObserver(()=>{if(!userMoved)vbInit=false;if(S.view==="map"||DESK.matches)renderMap()}).observe($("mapwrap"));}
+
+/* ---------- admin ---------- */
+const ADM={tab:"new",draft:null,msg:""};
+const slug=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").slice(0,40);
+const words=s=>new Set(String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9]+/).filter(w=>w.length>3));
+function dupes(o){const w=words(o.t.it);return allEvents().filter(e=>e.id!==o.id&&(e.dates||[]).some(x=>(o.dates||[]).some(y=>y.d===x.d))&&Math.hypot(e.lat-o.lat,(e.lon-o.lon)*.69)<.03).map(e=>{const w2=words(tx(e.t)+" "+(e.t.de||"")),i=[...w].filter(x=>w2.has(x)).length;return[e,i/Math.max(1,Math.min(w.size,w2.size))]}).filter(x=>x[1]>=.34)}
+function admRender(){
+  const tabs=[["new","Nuovo evento"],["src","Link e fonti"],["ev","Eventi"],["stats","Statistiche"],["post","Post del giovedì"]];
+  $("admTabs").innerHTML=tabs.map(([k,v])=>`<button class="chip" data-at="${k}" aria-pressed="${ADM.tab===k}">${v}</button>`).join("");
+  const b=$("admBody");
+  if(ADM.tab==="new")b.innerHTML=newTab();
+  if(ADM.tab==="src"){b.innerHTML=`<div class="panel f"><p style="margin:0">Incolla la pagina eventi di un locale, di un'associazione o di un comune. Viene salvata tra le fonti e letta dalla scansione automatica di ogni mattina: gli eventi trovati arrivano qui da controllare, con i doppioni già eliminati.</p><label>Indirizzo della pagina<input id="srcUrl" type="url" placeholder="https://www.esempio.it/eventi"></label><label>Nota (facoltativa)<input id="srcNote" placeholder="Discoteca, Corvara"></label><button class="btn acc" id="srcAdd">Aggiungi fonte</button><div id="srcMsg"></div><div id="srcList">Caricamento…</div></div>`;loadSrc()}
+  if(ADM.tab==="ev")b.innerHTML=evTab();
+  if(ADM.tab==="stats"){b.innerHTML=`<div class="panel" id="stBox">Caricamento…</div>`;loadStats()}
+  if(ADM.tab==="post")b.innerHTML=postTab();
+}
+function newTab(){
+  const d=ADM.draft||{t:{it:"",de:"",en:""},x:{it:"",de:"",en:""},dates:[{d:addD(TODAY,1),s:"",e:""}],town:"Corvara",p:"",c:[]};
+  ADM.draft=d;
+  return`<div class="panel f">
+   <p style="margin:0">Carica la foto di una locandina o lo screenshot di una storia: l'AI compila i campi, tu controlli e salvi. Pubblica solo immagini di cui hai il permesso.</p>
+   <label>Locandina<input type="file" id="poster" accept="image/*"></label>
+   <div id="aiMsg">${ADM.msg?`<div class="msg">${esc(ADM.msg)}</div>`:""}</div>
+   <label>Titolo (IT)<input id="fTit" value="${esc(d.t.it)}"></label>
+   <div class="g2"><label>Titolo (DE)<input id="fTde" value="${esc(d.t.de)}"></label><label>Titolo (EN)<input id="fTen" value="${esc(d.t.en)}"></label></div>
+   <label>Descrizione breve (IT, parole tue)<textarea id="fX">${esc(d.x.it)}</textarea></label>
+   <div id="fDates">${d.dates.map((x,i)=>`<div class="g2" data-row="${i}"><label>Giorno<input type="date" class="fd" value="${esc(x.d)}" min="${TODAY}"></label><label>Inizio<input type="time" class="fs" value="${esc(x.s)}"></label><label>Fine<input type="time" class="fe" value="${esc(x.e)}"></label></div>`).join("")}</div>
+   <button class="btn" id="addDate" type="button">+ Aggiungi un giorno</button>
+   <div class="g2"><label>Paese<select id="fTown">${TOWNS.map(r=>`<option ${r[0]===d.town?"selected":""}>${esc(r[0])}</option>`).join("")}</select></label><label>Luogo preciso<input id="fPlace" value="${esc(d.p)}" placeholder="Piazza, locale, rifugio"></label></div>
+   <div class="g2"><label>Latitudine (facoltativa)<input id="fLat" inputmode="decimal" value="${esc(d.lat||"")}" placeholder="vuoto = centro del paese"></label><label>Longitudine<input id="fLon" inputmode="decimal" value="${esc(d.lon||"")}"></label></div>
+   <div><b style="font-size:14px">Categorie (da 1 a 3)</b><div class="cks" style="margin-top:6px">${Object.entries(CATS).map(([k,c])=>`<label><input type="checkbox" class="fc" value="${k}" ${d.c.includes(k)?"checked":""}><span class="dot" style="background:${c.c}"></span>${esc(c.it)}</label>`).join("")}</div></div>
+   <label>Link alla fonte (facoltativo)<input id="fSrc" type="url" value="${esc(d.src||"")}" placeholder="https://"></label>
+   <div id="dupBox"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn acc" id="saveEv">Salva e pubblica</button><button class="btn" id="resetEv" type="button">Svuota</button></div></div>`;
+}
+function readForm(){
+  const d=ADM.draft;d.t={it:$("fTit").value.trim(),de:$("fTde").value.trim(),en:$("fTen").value.trim()};d.x={it:$("fX").value.trim(),de:d.x.de||"",en:d.x.en||""};
+  d.dates=[...document.querySelectorAll("#fDates [data-row]")].map(r=>({d:r.querySelector(".fd").value,s:r.querySelector(".fs").value,e:r.querySelector(".fe").value})).filter(x=>x.d);
+  d.town=$("fTown").value;d.p=$("fPlace").value.trim();d.lat=$("fLat").value.trim();d.lon=$("fLon").value.trim();d.src=$("fSrc").value.trim();
+  d.c=[...document.querySelectorAll(".fc:checked")].map(x=>x.value);return d;
+}
+function toEvent(d){
+  const tw=TOWNS.find(r=>r[0]===d.town)||TOWNS[0],la=parseFloat(String(d.lat).replace(",",".")),lo=parseFloat(String(d.lon).replace(",","."));
+  const exact=isFinite(la)&&isFinite(lo)&&Math.abs(la-46.5)<.4&&Math.abs(lo-11.8)<.4;
+  return{id:"m-"+slug(d.t.it)+"-"+(d.dates[0]?.d||"").replace(/-/g,""),t:{it:d.t.it,de:d.t.de||d.t.it,en:d.t.en||d.t.it},x:{it:d.x.it,de:d.x.de||d.x.it,en:d.x.en||d.x.it},v:tw[1],p:d.p?`${d.town}, ${d.p}`:d.town,lat:exact?la:tw[2],lon:exact?lo:tw[3],prec:exact?"esatta":"paese",c:d.c.slice(0,3),dates:d.dates,src:safeUrl(d.src)?{n:"Fonte",u:d.src}:null,st:"ok",added:Date.now()};
+}
+async function fromPoster(file){
+  if(!SAMPLE){ADM.msg="La lettura con l'AI non è disponibile in questa vista.";admRender();return}
+  $("aiMsg").innerHTML=`<div class="msg">Leggo la locandina…</div>`;
+  const prompt=`Sei un assistente che estrae eventi da locandine per un calendario delle valli attorno al Sella (Val Badia, Val Gardena, Val di Fassa, Arabba). Oggi è ${TODAY}.
+Leggi l'immagine e rispondi SOLO con JSON valido, senza testo prima o dopo, con questa forma:
+{"title_it":"","title_de":"","title_en":"","desc_it":"","desc_de":"","desc_en":"","dates":[{"d":"YYYY-MM-DD","s":"HH:MM","e":"HH:MM"}],"town":"","place":"","cats":[],"uncertain":""}
+Regole: le descrizioni sono riassunti brevi (max 20 parole) scritti con parole tue, mai copiati. Se l'anno manca, scegli la prossima data futura. "town" deve essere uno di: ${TOWNS.map(r=>r[0]).join(", ")}, oppure "" se non è chiaro. "cats" da 1 a 3 valori tra: ${Object.keys(CATS).join(", ")}. Se un dato non c'è lascia "" e spiega in "uncertain". Non inventare nulla.`;
+  try{
+    const r=await SAMPLE(prompt,{images:[file],modelTier:"default"});
+    const m=String(r.text||"").match(/\{[\s\S]*\}/);if(!m)throw new Error("risposta non leggibile");
+    const j=JSON.parse(m[0]);const d=ADM.draft;
+    d.t={it:j.title_it||"",de:j.title_de||"",en:j.title_en||""};d.x={it:j.desc_it||"",de:j.desc_de||"",en:j.desc_en||""};
+    if(Array.isArray(j.dates)&&j.dates.length)d.dates=j.dates.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.d||"")).map(x=>({d:x.d,s:/^\d\d:\d\d$/.test(x.s||"")?x.s:"",e:/^\d\d:\d\d$/.test(x.e||"")?x.e:""}));
+    if(TOWNS.some(r=>r[0]===j.town))d.town=j.town;d.p=j.place||"";d.c=(j.cats||[]).filter(c=>CATS[c]).slice(0,3);
+    ADM.msg="Campi compilati dall'AI: controlla tutto prima di salvare."+(j.uncertain?" Dubbi: "+j.uncertain:"");
+  }catch(err){ADM.msg="Non sono riuscito a leggere la locandina ("+(err.code||err.message||"errore")+"). Compila a mano."}
+  admRender();
+}
+async function saveEvent(){
+  const d=readForm(),box=$("dupBox");
+  if(!d.t.it)return box.innerHTML=`<div class="msg err">Manca il titolo.</div>`;
+  if(!d.dates.length)return box.innerHTML=`<div class="msg err">Aggiungi almeno un giorno.</div>`;
+  if(!d.c.length||d.c.length>3)return box.innerHTML=`<div class="msg err">Scegli da 1 a 3 categorie.</div>`;
+  const o=toEvent(d),dup=dupes(o);
+  if(dup.length&&!ADM.force){ADM.force=true;return box.innerHTML=`<div class="msg err">Possibile doppione di: ${dup.map(([e])=>`<b>${esc(tx(e.t))}</b> (${esc(e.p)})`).join(", ")}. Premi di nuovo «Salva» per pubblicarlo comunque.</div>`}
+  ADM.force=false;
+  if(!DB)return box.innerHTML=`<div class="msg err">Salvataggio non disponibile in questa vista.</div>`;
+  try{await DB.doc("manual/"+o.id).set(o);box.innerHTML=`<div class="msg">Salvato: «${esc(o.t.it)}» è sulla mappa.</div>`;ADM.draft=null;ADM.msg=""}catch(err){box.innerHTML=`<div class="msg err">Non salvato: ${esc(err.message||err.code||"errore")}</div>`}
+}
+async function loadSrc(){
+  if(!DB){$("srcList").textContent="Non disponibile in questa vista.";return}
+  try{const snap=await DB.collection("inbox").orderBy("ts","desc").limit(50).get();const rows=(snap.docs||snap).map(x=>x.data?x.data():x);
+   $("srcList").innerHTML=rows.length?`<table><thead><tr><th>Fonte</th><th>Stato</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${safeUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>`:esc(r.url)}<div style="color:var(--mut)">${esc(r.note||"")}</div></td><td>${esc(r.status||"in attesa")}</td></tr>`).join("")}</tbody></table>`:"Nessuna fonte aggiunta finora.";
+  }catch(err){$("srcList").textContent="Errore: "+(err.message||err.code)}
+}
+function evTab(){
+  const ev=allEvents().concat(Object.keys(OVR).filter(id=>OVR[id].hidden).map(id=>{const e=BASE.find(x=>x.id===id)||MANUAL.find(x=>x.id===id);return e?{...e,hidden:true}:null}).filter(Boolean));
+  ev.sort((a,b)=>((a.dates||[{d:a.per?.from}])[0].d||"").localeCompare((b.dates||[{d:b.per?.from}])[0].d||""));
+  return`<div class="panel"><p style="margin-top:0">Annulla un evento: resta visibile, grigio e barrato. Nascondi: sparisce dalla mappa.</p><input id="evQ" class="sel" style="width:100%;height:44px;margin-bottom:10px" placeholder="Cerca evento"><div style="overflow-x:auto"><table><thead><tr><th>Evento</th><th>Prima data</th><th></th></tr></thead><tbody id="evRows">${ev.map(e=>`<tr data-q="${esc((tx(e.t)+" "+e.p).toLowerCase())}"><td><b class="${e.st==="annullato"?"strike":""}">${esc(tx(e.t))}</b><div style="color:var(--mut)">${esc(e.p)}${e.manual?" · aggiunto a mano":""}${e.hidden?" · nascosto":""}</div></td><td style="white-space:nowrap">${esc((e.dates?.[0]?.d)||e.per?.from||"")}</td><td style="white-space:nowrap"><button class="btn" data-ovr="${esc(e.id)}" data-k="st" data-v="${e.st==="annullato"?"ok":"annullato"}">${e.st==="annullato"?"Ripristina":"Annulla"}</button> <button class="btn" data-ovr="${esc(e.id)}" data-k="hidden" data-v="${e.hidden?"":"1"}">${e.hidden?"Mostra":"Nascondi"}</button></td></tr>`).join("")}</tbody></table></div></div>`;
+}
+async function setOvr(id,k,v){
+  if(!DB)return;const cur=OVR[id]||{};const n={...cur,[k]:k==="hidden"?!!v:v,ts:Date.now()};
+  try{await DB.doc("overrides/"+id.replace(/[^A-Za-z0-9_-]/g,"_")).set({...n,id});OVR[id]=n;render();admRender()}catch(err){alertMsg("Non salvato: "+(err.message||err.code))}
+}
+function alertMsg(m){$("admBody").insertAdjacentHTML("afterbegin",`<div class="msg err" style="margin-bottom:10px">${esc(m)}</div>`)}
+async function loadStats(){
+  if(!DB){$("stBox").textContent="Non disponibile in questa vista.";return}
+  try{const snap=await DB.collection("opens").limit(1000).get();const rows=(snap.docs||snap).map(x=>x.data?x.data():x);const agg={};
+   for(const r of rows){const a=agg[r.e]||(agg[r.e]={open:0,dir:0,info:0,share:0});if(a[r.k]!=null)a[r.k]++}
+   const ev=allEvents(),list=Object.entries(agg).sort((a,b)=>b[1].open-a[1].open);
+   $("stBox").innerHTML=list.length?`<p style="margin-top:0">Aperture uniche: stesso telefono, stesso evento, stesso giorno = 1. Dati anonimi.</p><div style="overflow-x:auto"><table><thead><tr><th>Evento</th><th class="n">Aperture</th><th class="n">Indicazioni</th><th class="n">Info</th><th class="n">Condivisioni</th></tr></thead><tbody>${list.map(([id,a])=>{const e=ev.find(x=>x.id===id);return`<tr><td>${esc(e?tx(e.t):id)}</td><td class="n">${a.open}</td><td class="n">${a.dir}</td><td class="n">${a.info}</td><td class="n">${a.share}</td></tr>`}).join("")}</tbody></table></div>`:"Ancora nessuna apertura registrata. Le statistiche si riempiono quando le persone aprono gli eventi.";
+  }catch(err){$("stBox").textContent="Errore: "+(err.message||err.code)}
+}
+function weekend(){const w=(parse(TODAY).getDay()+6)%7;if(w>=4)return[TODAY,addD(TODAY,6-w)];const f=addD(TODAY,4-w);return[f,addD(f,2)]}
+function postText(lang){
+  const[a,b]=weekend(),old=S.lang;S.lang=lang;const ev=allEvents().filter(e=>e.st!=="annullato");
+  const head={it:"Cosa succede attorno al Sella questo weekend",de:"Was rund um den Sella an diesem Wochenende los ist",en:"What's on around the Sella this weekend"}[lang];
+  let out=`${head}\n`;
+  for(let d=a;d<=b;d=addD(d,1)){const rows=[];for(const e of ev)if(!e.per)for(const x of occ(e,d,d))rows.push([e,x]);if(!rows.length)continue;rows.sort((p,q)=>(p[1].s||"99").localeCompare(q[1].s||"99"));
+   out+=`\n${fmtDay(d).toUpperCase()}\n`+rows.map(([e,x])=>`• ${x.s?x.s+" ":""}${tx(e.t)} – ${e.p}`).join("\n")+"\n"}
+  const per=ev.filter(e=>e.per&&occ(e,a,b).length);if(per.length)out+=`\n${t("ongoing")}:\n`+per.map(e=>`• ${tx(e.t)} – ${e.p}`).join("\n")+"\n";
+  out+=`\n${{it:"Tutti gli eventi sulla mappa: link in bio",de:"Alle Termine auf der Karte: Link in der Bio",en:"All events on the map: link in bio"}[lang]}`;
+  S.lang=old;return out;
+}
+function postTab(){const[a,b]=weekend();return`<div class="panel"><p style="margin-top:0">Weekend dal ${esc(fmtShort(a))} al ${esc(fmtShort(b))}. Testo pronto per WhatsApp e Instagram, senza eventi annullati.</p>${["it","de","en"].map(l=>`<h3 style="margin:14px 0 6px">${l.toUpperCase()}</h3><pre class="post" id="post-${l}">${esc(postText(l))}</pre><button class="btn" data-copy="post-${l}">Copia testo ${l.toUpperCase()}</button>`).join("")}</div>`}
+
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("[data-at],[data-ovr],[data-copy],#admBtn,#admX,#addDate,#saveEv,#resetEv,#srcAdd");if(!b)return;
+  if(b.id==="admBtn"){$("adm").classList.add("on");admRender();return}
+  if(b.id==="admX"){$("adm").classList.remove("on");return}
+  if(b.dataset.at){if(ADM.tab==="new")readForm();ADM.tab=b.dataset.at;admRender();return}
+  if(b.dataset.ovr){setOvr(b.dataset.ovr,b.dataset.k,b.dataset.v);return}
+  if(b.dataset.copy){try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent="Copiato"}catch(_){b.textContent="Copia non riuscita: seleziona il testo"}return}
+  if(b.id==="addDate"){const d=readForm();d.dates.push({d:d.dates.at(-1)?.d||addD(TODAY,1),s:"",e:""});admRender();return}
+  if(b.id==="resetEv"){ADM.draft=null;ADM.msg="";admRender();return}
+  if(b.id==="saveEv"){saveEvent();return}
+  if(b.id==="srcAdd"){const u=$("srcUrl").value.trim();if(!safeUrl(u)){$("srcMsg").innerHTML=`<div class="msg err">Inserisci un indirizzo che inizia con https://</div>`;return}
+    try{await DB.collection("inbox").doc("s-"+Date.now()).set({url:u,note:$("srcNote").value.trim(),status:"in attesa",ts:Date.now()});$("srcMsg").innerHTML=`<div class="msg">Fonte aggiunta: verrà letta alla prossima scansione.</div>`;$("srcUrl").value="";$("srcNote").value="";loadSrc()}catch(err){$("srcMsg").innerHTML=`<div class="msg err">Non salvata: ${esc(err.message||err.code||"errore")}</div>`}}
+});
+document.addEventListener("change",e=>{if(e.target.id==="poster"&&e.target.files[0]){readForm();fromPoster(e.target.files[0])}});
+document.addEventListener("input",e=>{if(e.target.id==="evQ"){const q=e.target.value.toLowerCase();document.querySelectorAll("#evRows tr").forEach(r=>r.hidden=!r.dataset.q.includes(q))}});
+
+/* ---------- boot ---------- */
+render();
+fetch("mapdata.json").then(r=>r.json()).then(md=>{MAPD=md;loadMap(md);render()}).catch(()=>{});
+if("serviceWorker" in navigator&&!window.claude)navigator.serviceWorker.register("sw.js").catch(()=>{});
+fetch("events.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{BASE=Array.isArray(j)?j:[];render()}).catch(()=>{$("listView").innerHTML=`<div class="empty">Dati non disponibili.</div>`});
+(async()=>{
+  try{const c=window.claude;if(!c||!c.use)return;
+   USER=await c.use("user");
+   try{IS_ADMIN=!!(USER&&((await USER.isOwner())||(await USER.canEdit())))}catch(_){}
+   DB=await c.use("db");
+   if(IS_ADMIN){$("admBtn").hidden=false;try{SAMPLE=await c.use("sample")}catch(_){}}
+   if(DB){
+     DB.collection("manual").onSnapshot(s=>{MANUAL=(s.docs||[]).map(x=>x.data());render()},()=>{});
+     DB.collection("overrides").onSnapshot(s=>{const o={};(s.docs||[]).forEach(x=>{const d=x.data();if(d&&d.id)o[d.id]=d});OVR=o;render()},()=>{});
+   }
+  }catch(_){}
+})();
+}
+</script>
+</body>
+</html>
