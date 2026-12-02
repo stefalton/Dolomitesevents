@@ -182,8 +182,10 @@ async function main() {
   // 3) costruisci gli eventi
   const out = [], stats = { odh: 0, nuovi: 0, badia: 0, gardena: 0, org: 0, lts: 0, senzaCoord: 0, nonCC0: 0, abFalliti: 0 };
   const abChecks = [];
+  const drop = { inattivo: 0, senzaDate: 0, senzaTitolo: 0 };
+  if (items[0]) console.log("Esempio record:", JSON.stringify(items[0]).slice(0, 1500));
   for (const it of items) {
-    if (it.Active === false) continue;
+    if (it.Active === false) { drop.inattivo++; continue; }
     const lic = it.LicenseInfo?.License;
     if (lic && lic !== "CC0") { stats.nonCC0++; continue; }
     const ID = String(it.Id).replace(/_REDUCED$/, "").toUpperCase();
@@ -191,12 +193,12 @@ async function main() {
     const lat = +(it.Latitude || it.GpsInfo?.[0]?.Latitude || 0), lon = +(it.Longitude || it.GpsInfo?.[0]?.Longitude || 0);
     if (!lat || !lon || lat < BBOX.s || lat > BBOX.n || lon < BBOX.w || lon > BBOX.e) { stats.senzaCoord++; continue; }
     const when = datesOf(it, T, END);
-    if (!when) continue;
+    if (!when) { drop.senzaDate++; continue; }
 
     const old = prevById.get(id);
     const D = it.Detail || {};
     const tIt = (D.it?.Title || D.de?.Title || D.en?.Title || "").trim();
-    if (!tIt) continue;
+    if (!tIt) { drop.senzaTitolo++; continue; }
     const tDe = (D.de?.Title || tIt).trim(), tEn = (D.en?.Title || D.de?.Title || tIt).trim();
     const short = (h, max = 160) => { const s = strip(h); if (!s) return ""; const cut = s.match(/^.{20,}?[.!?](\s|$)/); const r = (cut ? cut[0] : s).trim(); return r.length > max ? r.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : r; };
 
@@ -304,7 +306,7 @@ async function main() {
     `Eventi totali: ${final.length} (Open Data Hub ${stats.odh}, altre fonti/manuali ${final.length - stats.odh})`,
     `Nuovi da Open Data Hub: ${stats.nuovi}`,
     `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, suedtirol.info ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
-    `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}`,
+    `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}, non attivi ${drop.inattivo}, senza date nel periodo ${drop.senzaDate}, senza titolo ${drop.senzaTitolo}`,
     `Titoli DE uguali all'IT: ${odhSame}`,
     `Link controllati oggi: ${stats.linkControllati}, non validi: ${stats.linkRotti}${broken.length ? "\n  " + broken.slice(0, 40).join("\n  ") : ""}`,
     `Siti che non rispondono al controllo (link tenuti): ${[...blocked].slice(0, 15).join(", ") || "nessuno"}`,
