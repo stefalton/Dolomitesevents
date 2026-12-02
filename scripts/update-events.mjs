@@ -61,6 +61,21 @@ async function pageOk(url) {
   } catch { return false; }
 }
 
+// Con il parametro "fields" l'API restituisce chiavi piatte ("Detail.it.Title"): le riportiamo a oggetti.
+function unflatten(o) {
+  const r = {};
+  for (const [k, v] of Object.entries(o || {})) {
+    const parts = k.split(".");
+    let cur = r;
+    for (let i = 0; i < parts.length - 1; i++) cur = (cur[parts[i]] = (cur[parts[i]] && typeof cur[parts[i]] === "object") ? cur[parts[i]] : {});
+    const last = parts.at(-1);
+    cur[last] = (v && typeof v === "object" && !Array.isArray(v) && cur[last] && typeof cur[last] === "object") ? { ...cur[last], ...v } : v;
+  }
+  return r;
+}
+// Id: alcuni record hanno 32 caratteri esadecimali, altri il formato con trattini (GUID)
+const normId = id => String(id || "").replace(/_REDUCED$/i, "");
+
 // ---------- link ----------
 const ltsIt = id => "https://www.suedtirol.info/it/it/esperienze-eventi/eventi-alto-adige/pdp-evento." + id;
 const gardena = id => ({
@@ -162,7 +177,7 @@ async function main() {
     const url = `${ODH}?pagesize=200&pagenumber=${page}&begindate=${T}&enddate=${END}&removenullvalues=true&origin=eventi-dolomiti&fields=${fields}`;
     const j = await getJson(url);
     pages = j.TotalPages || 1;
-    items.push(...(j.Items || []));
+    items.push(...(j.Items || []).map(unflatten));
     console.log(`ODH pagina ${page}/${pages}: ${(j.Items || []).length} eventi`);
   }
 
@@ -170,7 +185,7 @@ async function main() {
   const abCount = { it: {}, de: {}, en: {} }, abSuffix = new Map();
   for (const it of items) {
     if (it?.LocationInfo?.RegionInfo?.Id !== REG_BADIA) continue;
-    const id = String(it.Id).replace(/_REDUCED$/, "").toUpperCase(), s = {};
+    const id = normId(it.Id), s = {};
     for (const l of ["it", "de", "en"]) {
       const sl = abSlug(it.Detail?.[l]?.Title || it.Detail?.de?.Title || it.Detail?.it?.Title);
       const n = abCount[l][sl] || 0; abCount[l][sl] = n + 1;
@@ -188,8 +203,8 @@ async function main() {
     if (it.Active === false) { drop.inattivo++; continue; }
     const lic = it.LicenseInfo?.License;
     if (lic && lic !== "CC0") { stats.nonCC0++; continue; }
-    const ID = String(it.Id).replace(/_REDUCED$/, "").toUpperCase();
-    const id = "odh-" + ID.slice(0, 8);
+    const ID = normId(it.Id);
+    const id = "odh-" + ID.replace(/-/g, "").slice(0, 8).toUpperCase();
     const lat = +(it.Latitude || it.GpsInfo?.[0]?.Latitude || 0), lon = +(it.Longitude || it.GpsInfo?.[0]?.Longitude || 0);
     if (!lat || !lon || lat < BBOX.s || lat > BBOX.n || lon < BBOX.w || lon > BBOX.e) { stats.senzaCoord++; continue; }
     const when = datesOf(it, T, END);
@@ -308,6 +323,7 @@ async function main() {
     `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, suedtirol.info ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
     `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}, non attivi ${drop.inattivo}, senza date nel periodo ${drop.senzaDate}, senza titolo ${drop.senzaTitolo}`,
     `Titoli DE uguali all'IT: ${odhSame}`,
+    `Eventi con Id nel formato nuovo (con trattini): ${final.filter(e => /-/.test(e.src?.lts || "")).length}`,
     `Link controllati oggi: ${stats.linkControllati}, non validi: ${stats.linkRotti}${broken.length ? "\n  " + broken.slice(0, 40).join("\n  ") : ""}`,
     `Siti che non rispondono al controllo (link tenuti): ${[...blocked].slice(0, 15).join(", ") || "nessuno"}`,
     `Dimensione file: ${(json.length / 1024).toFixed(0)} KB`,
