@@ -56,6 +56,7 @@ async function pageStatus(url) {
 const isBroken = st => st === 404 || st === 410;
 const T0 = Date.now(), BUDGET_MS = 9 * 60 * 1000; // il controllo dei link si ferma dopo 9 minuti e riprende la notte dopo
 const timeLeft = () => Date.now() - T0 < BUDGET_MS;
+const log = m => console.log(`[${((Date.now() - T0) / 1000).toFixed(0)}s] ${m}`);
 async function pageOk(url) {
   try {
     const r = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(20000), headers: { "User-Agent": "Mozilla/5.0 (eventi-dolomiti link check)" } });
@@ -160,6 +161,7 @@ function datesOf(ev, from, to) {
 }
 
 // ---------- main ----------
+setTimeout(() => { log("Tempo scaduto: interrompo (vedi l'ultimo passaggio sopra)"); process.exit(1); }, 16 * 60 * 1000).unref();
 async function main() {
   const T = today(), END = addDays(T, DAYS);
   const prev = await readJson("docs/events.json", []);
@@ -196,12 +198,15 @@ async function main() {
     abSuffix.set(id, s);
   }
 
+  log(`scaricati ${items.length} record, costruisco gli eventi`);
   // 3) costruisci gli eventi
   const out = [], stats = { odh: 0, nuovi: 0, badia: 0, gardena: 0, org: 0, lts: 0, senzaCoord: 0, nonCC0: 0, abFalliti: 0 };
   const abChecks = [];
   const drop = { inattivo: 0, senzaDate: 0, senzaTitolo: 0 };
   if (items[0]) console.log("Esempio record:", JSON.stringify(items[0]).slice(0, 1500));
+  let nItem = 0;
   for (const it of items) {
+    if (++nItem % 200 === 0) log(`… ${nItem} record elaborati`);
     if (it.Active === false) { drop.inattivo++; continue; }
     const lic = it.LicenseInfo?.License;
     if (lic && lic !== "CC0") { stats.nonCC0++; continue; }
@@ -254,6 +259,7 @@ async function main() {
     out.push(e);
   }
 
+  log(`eventi costruiti: ${out.length}; link Alta Badia da verificare: ${abChecks.length}`);
   // 4) Alta Badia: verifica i link nuovi (pagina esistente) e salva in cache
   for (const { e, src, s } of abChecks) {
     if (!s) { stats.lts++; continue; }
@@ -266,6 +272,7 @@ async function main() {
     else { stats.abFalliti++; stats.lts++; }
   }
   stats.odh = out.length;
+  log("Alta Badia verificata");
 
   // 5) altre fonti e inseriti a mano (solo se hanno ancora date future)
   const future = e => e.per ? e.per.to >= T : (e.dates || []).some(d => d.d >= T);
@@ -315,6 +322,7 @@ async function main() {
       }
     } else if (st !== undefined && (st === 0 || st >= 400)) { try { blocked.add(new URL(u).hostname + " (" + st + ")"); } catch {} }
   }
+  log("controllo link finito");
   stats.linkControllati = done; stats.linkRimasti = todo.length - done; stats.linkRotti = broken.length;
 
   // 7) controlli prima di scrivere
