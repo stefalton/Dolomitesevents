@@ -11,7 +11,7 @@
 // Uso: node scripts/update-events.mjs            (scrive docs/events.json)
 //      node scripts/update-events.mjs --dry      (non scrive, mostra solo il riepilogo)
 
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -160,6 +160,49 @@ function datesOf(ev, from, to) {
   return uniq.length ? { dates: uniq.map(x => { const o = { d: x.d }; if (x.s) o.s = x.s; if (x.e) o.e = x.e; return o; }) } : null;
 }
 
+// ---------- scheda completa (dati CC0; immagini solo CC0 / CC-BY con il loro copyright) ----------
+function paragraphs(h, max = 3500) {
+  const txt = String(h || "")
+    .replace(/<\s*br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h\d)>/gi, "\n").replace(/<li[^>]*>/gi, "• ")
+    .replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  const ps = txt.split(/\n+/).map(x => x.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const out = []; let n = 0;
+  for (const p of ps) { if (n + p.length > max) break; out.push(p); n += p.length; }
+  return out;
+}
+function contact(ci) {
+  if (!ci) return null;
+  const o = {};
+  if (ci.CompanyName) o.name = String(ci.CompanyName).trim();
+  if (ci.Phonenumber) o.tel = String(ci.Phonenumber).trim();
+  if (ci.Email) o.mail = String(ci.Email).trim();
+  if (ci.Url) { let u = String(ci.Url).trim(); if (!/^https?:/i.test(u)) u = "https://" + u.replace(/^\/+/, ""); u = u.replace(/^http:/i, "https:"); u = u.replace(/^http:/i, "https:"); try { if (new URL(u).hostname.includes(".") && !/opendatahub/i.test(u)) o.web = u; } catch {} }
+  const addr = [ci.Address, [ci.ZipCode, ci.City].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  if (addr) o.addr = addr;
+  return Object.keys(o).length ? o : null;
+}
+function buildDetail(it, when) {
+  const D = it.Detail || {}, L = ["it", "de", "en"], det = { desc: {}, how: {}, org: {}, info: {}, price: {} };
+  for (const l of L) {
+    det.desc[l] = paragraphs(D[l]?.BaseText || D.de?.BaseText || D.it?.BaseText);
+    const how = paragraphs(D[l]?.GetThereText, 600); if (how.length) det.how[l] = how;
+    const org = contact(it.OrganizerInfos?.[l] || it.OrganizerInfos?.de || it.OrganizerInfos?.it); if (org) det.org[l] = org;
+    const inf = contact(it.ContactInfos?.[l] || it.ContactInfos?.de || it.ContactInfos?.it); if (inf) det.info[l] = inf;
+    const pr = it.EventPrice?.[l] || it.EventPrices?.[l]?.[0] || it.EventPrices?.[l];
+    const prTxt = [pr?.Price != null && pr?.Price !== "" ? `${pr.Price} €` : "", strip(pr?.ShortDesc || pr?.Description || pr?.Pricedesc || "")].filter(Boolean).join(" – ");
+    if (prTxt) det.price[l] = prTxt;
+  }
+  det.img = (it.ImageGallery || [])
+    .filter(g => g?.ImageUrl && /^(CC0|CC-BY)/i.test(String(g.License || "")))
+    .slice(0, 4)
+    .map(g => ({ u: String(g.ImageUrl).replace(/^http:/, "https:"), lic: g.License, c: String(g.CopyRight || g.LicenseHolder || "").trim(), alt: g.ImageTitle?.it || g.ImageTitle?.de || "" }));
+  det.when = when;
+  det.fonte = "LTS / Open Data Hub (CC0)";
+  for (const k of ["how", "org", "info", "price"]) if (!Object.keys(det[k]).length) delete det[k];
+  if (!det.img.length) delete det.img;
+  return det;
+}
+
 // ---------- main ----------
 setTimeout(() => { log("Tempo scaduto: interrompo (vedi l'ultimo passaggio sopra)"); process.exit(1); }, 16 * 60 * 1000).unref();
 async function main() {
@@ -173,13 +216,20 @@ async function main() {
   const prevById = new Map(prev.map(e => [e.id, e]));
 
   // 1) scarica tutte le pagine
-  const fields = ["Id", "Detail.it.Title", "Detail.de.Title", "Detail.en.Title", "Detail.it.BaseText", "Detail.de.BaseText", "Detail.en.BaseText",
+  let fields = ["Id", "Detail.it.Title", "Detail.de.Title", "Detail.en.Title", "Detail.it.BaseText", "Detail.de.BaseText", "Detail.en.BaseText",
     "EventDate", "Latitude", "Longitude", "GpsInfo", "LocationInfo.MunicipalityInfo.Name.it", "LocationInfo.RegionInfo.Id",
-    "ContactInfos.it.Url", "ContactInfos.de.Url", "ContactInfos.en.Url", "LicenseInfo.License", "Active"].join(",");
+    "Detail.it.GetThereText", "Detail.de.GetThereText", "Detail.en.GetThereText",
+    "ContactInfos", "OrganizerInfos", "ImageGallery", "EventPrice", "EventPrices", "LicenseInfo.License", "Active"].join(",");
   const items = [];
   for (let page = 1, pages = 1; page <= pages; page++) {
     const url = `${ODH}?pagesize=200&pagenumber=${page}&begindate=${T}&enddate=${END}&removenullvalues=true&origin=eventi-dolomiti&fields=${fields}`;
-    const j = await getJson(url);
+    let j;
+    try { j = await getJson(url); }
+    catch (err) { // se un campo facoltativo non è accettato, riprova senza
+      if (page !== 1 || !/HTTP 400/.test(err.message)) throw err;
+      fields = fields.replace(",EventPrice,EventPrices", ""); console.log("Campi prezzo non accettati: riprovo senza");
+      j = await getJson(url.replace(/fields=[^&]*/, "fields=" + fields));
+    }
     pages = j.TotalPages || 1;
     items.push(...(j.Items || []).map(unflatten));
     console.log(`ODH pagina ${page}/${pages}: ${(j.Items || []).length} eventi`);
@@ -202,6 +252,7 @@ async function main() {
   // 3) costruisci gli eventi
   const out = [], stats = { odh: 0, nuovi: 0, badia: 0, gardena: 0, org: 0, lts: 0, senzaCoord: 0, nonCC0: 0, abFalliti: 0 };
   const abChecks = [];
+  const details = new Map();
   const drop = { inattivo: 0, senzaDate: 0, senzaTitolo: 0 };
   if (items[0]) console.log("Esempio record:", JSON.stringify(items[0]).slice(0, 1500));
   let nItem = 0;
@@ -237,7 +288,10 @@ async function main() {
       ...when,
     };
     // link
-    const src = { n: "suedtirol.info (Alto Adige ufficiale)", u: ltsIt(ID), lts: ID };
+    // nessun rimando a suedtirol.info: senza link specifico la pagina completa è la nostra (docs/e/ID.json)
+    const src = { n: "", u: "", lts: ID };
+    details.set(id, buildDetail(it, when));
+    e.det = 1;
     const reg = it.LocationInfo?.RegionInfo?.Id;
     if (old?.src?.loc && reg !== REG_GARDENA) {
       // link già verificati (a mano o in passato): si tengono
@@ -316,7 +370,7 @@ async function main() {
         broken.push(`${e.id} [${l}] ${st} ${u}`);
         if (e.src.loc && e.src.lts) { // torna a suedtirol.info per quella lingua
           delete e.src.loc[l];
-          if (!Object.keys(e.src.loc).length) { delete e.src.loc; e.src.n = "suedtirol.info (Alto Adige ufficiale)"; e.src.u = ltsIt(e.src.lts); }
+          if (!Object.keys(e.src.loc).length) { delete e.src.loc; e.src.n = ""; e.src.u = ""; }
           else if (l === "it") e.src.u = Object.values(e.src.loc)[0];
         } else if (!e.note) e.note = "Link info non più valido: da verificare";
       }
@@ -332,7 +386,7 @@ async function main() {
     `Data: ${T} (+${DAYS} giorni)`,
     `Eventi totali: ${final.length} (Open Data Hub ${stats.odh}, altre fonti/manuali ${final.length - stats.odh})`,
     `Nuovi da Open Data Hub: ${stats.nuovi}`,
-    `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, suedtirol.info ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
+    `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, solo pagina nostra ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
     `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}, non attivi ${drop.inattivo}, senza date nel periodo ${drop.senzaDate}, senza titolo ${drop.senzaTitolo}`,
     `Titoli DE uguali all'IT: ${odhSame}`,
     `Eventi con Id nel formato nuovo (con trattini): ${final.filter(e => /-/.test(e.src?.lts || "")).length}`,
@@ -347,6 +401,11 @@ async function main() {
   if (json.length > 3_000_000) throw new Error("File troppo grande: controlla i filtri.");
   if (DRY) return;
   await writeFile(P("docs/events.json"), json);
+  // pagine dettaglio: una per evento, si caricano solo quando apri la scheda
+  await mkdir(P("docs/e"), { recursive: true });
+  const keep = new Set();
+  for (const e of final) { const d = details.get(e.id); if (!d) continue; keep.add(e.id + ".json"); await writeFile(P(`docs/e/${e.id}.json`), JSON.stringify(d)); }
+  for (const f of await readdir(P("docs/e"))) if (f.endsWith(".json") && !keep.has(f)) await unlink(P("docs/e/" + f));
   await writeFile(P("data/link-cache.json"), JSON.stringify(cache, null, 1));
   await writeFile(P("data/link-check.json"), JSON.stringify(checks, null, 1));
 }

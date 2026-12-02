@@ -86,6 +86,7 @@ main{padding:12px max(3vw,12px) 40px;max-width:1240px;margin:0 auto}
 .kv svg{width:20px;height:20px;color:var(--mut)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .acts a,.acts button{text-decoration:none}
+#evDet .gal{display:flex;gap:8px;overflow-x:auto;margin:4px 0 12px;scroll-snap-type:x mandatory}#evDet figure{margin:0;flex:0 0 auto;width:min(78%,360px);scroll-snap-align:start}#evDet img{width:100%;height:200px;object-fit:cover;border-radius:12px;display:block;background:var(--bg)}#evDet figcaption{font-size:11px;color:var(--mut);margin-top:3px}#evDet .dp{margin:0 0 10px;line-height:1.5}#evDet h4{margin:16px 0 6px;font-size:15px}#evDet .ct{font-size:15px;line-height:1.6}#evDet .fonte{font-size:12px;color:var(--mut);margin-top:14px}
 .note{font-size:13px;color:var(--mut);background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:10px}
 .x{position:absolute;right:12px;top:10px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mut)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
@@ -429,25 +430,44 @@ function render(){
 let sheetAt=0;function openSheet(html){sheetAt=Date.now();$("sheetBody").innerHTML=html;$("sheet").classList.add("on");$("scrim").classList.add("on");$("sheetX").focus()}
 function closeSheet(){$("sheet").classList.remove("on");$("scrim").classList.remove("on");S.open=null;S.sheet=null}
 const ic={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>',src:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M19 14v6H4V5h6"/></svg>'};
+const DET={},DL={it:{org:"Organizzatore",info:"Contatti",price:"Prezzo",how:"Come arrivare",fonte:"Dati"},de:{org:"Veranstalter",info:"Kontakt",price:"Preis",how:"Anreise",fonte:"Daten"},en:{org:"Organiser",info:"Contact",price:"Price",how:"Getting there",fonte:"Data"}};
+function contactHtml(c){if(!c)return"";const w=safeUrl(c.web);return `${c.name?`<div><b>${esc(c.name)}</b></div>`:""}${c.addr?`<div>${esc(c.addr)}</div>`:""}${c.tel?`<div><a href="tel:${esc(c.tel.replace(/[^+\d]/g,""))}">${esc(c.tel)}</a></div>`:""}${c.mail&&/^[^\s@]+@[^\s@]+$/.test(c.mail)?`<div><a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a></div>`:""}${w?`<div><a href="${esc(w)}" target="_blank" rel="noopener">${esc(new URL(w).hostname.replace(/^www\./,""))}</a></div>`:""}`}
+async function loadDet(e){
+  try{const d=DET[e.id]||(DET[e.id]=await fetch("e/"+encodeURIComponent(e.id)+".json").then(r=>r.ok?r.json():null));
+   if(!d||S.open!==e.id)return;const L=S.lang,lab=DL[L]||DL.it,pick=o=>o&&(o[L]||o.it||o.de||o.en);
+   const desc=pick(d.desc)||[],org=pick(d.org),inf=pick(d.info),pr=pick(d.price),how=pick(d.how);
+   const box=$("evDet");if(!box)return;
+   box.innerHTML=`${(d.img||[]).length?`<div class="gal">${d.img.map(g=>{const u=safeUrl(g.u);return u?`<figure><img src="${esc(u)}" alt="${esc(g.alt||"")}" loading="lazy" onerror="this.parentNode.remove()">${g.c?`<figcaption>© ${esc(g.c.replace(/^©\s*/,""))}</figcaption>`:""}</figure>`:""}).join("")}</div>`:""}
+   ${desc.length?desc.map(p=>`<p class="dp">${esc(p)}</p>`).join(""):`<p style="margin:0">${esc(tx(e.x))}</p>`}
+   ${pr?`<h4>${esc(lab.price)}</h4><p class="dp">${esc(pr)}</p>`:""}
+   ${org?`<h4>${esc(lab.org)}</h4><div class="ct">${contactHtml(org)}</div>`:""}
+   ${inf&&JSON.stringify(inf)!==JSON.stringify(org)?`<h4>${esc(lab.info)}</h4><div class="ct">${contactHtml(inf)}</div>`:""}
+   ${how&&how.length?`<h4>${esc(lab.how)}</h4>${how.map(p=>`<p class="dp">${esc(p)}</p>`).join("")}`:""}
+   <p class="fonte">${esc(lab.fonte)}: ${esc(d.fonte||"")}</p>`;
+  }catch(_){}
+}
 function showEvent(id){
   const e=allEvents().find(x=>x.id===id);if(!e)return;S.open=id;S.sheet="event";track(id,"open");
   const off=e.st==="annullato",[a,b]=range(),inR=occ(e,a,b),fut=(e.dates||[]).filter(x=>x.d>=TODAY);
   const whenMain=e.per?`${fmtShort(e.per.from)} – ${fmtShort(e.per.to)}`:inR.map(x=>`${fmtShort(x.d)} ${hrs(x)}`).join("<br>");
   const others=e.per?[]:fut.filter(x=>!inR.includes(x)).slice(0,8);
-  const sr=e.src||{},d=km(e),src=safeUrl((sr.loc&&sr.loc[S.lang])||(sr.lts?ltsUrl(sr.lts):"")||(sr.loc&&sr.loc.it)||sr.u);
+  const sr=e.src||{},d=km(e),src=safeUrl((sr.loc&&(sr.loc[S.lang]||sr.loc.it||sr.loc.de||sr.loc.en))||(sr.u&&!/suedtirol\.info/.test(sr.u)?sr.u:""));
   openSheet(`${off?`<span class="badge">${esc(t("canc"))}</span>`:""}
   <h2 id="sheetTitle" class="${off?"strike":""}">${esc(tx(e.t))}</h2>
   <div style="display:flex;gap:6px;flex-wrap:wrap">${e.c.map(c=>`<span class="tag"><span class="dot" style="background:${CATS[c]?.c||"#888"}"></span>${esc(CATS[c]?.[S.lang]||c)}</span>`).join("")}</div>
   <div class="kv"><span>${ic.cal}</span><div class="${off?"strike":""}"><b>${whenMain}</b>${others.length?`<div style="color:var(--mut);font-size:14px;margin-top:4px">${esc(t("more"))}: ${others.map(x=>esc(fmtShort(x.d))).join(", ")}</div>`:""}</div>
   <span>${ic.pin}</span><div>${esc(e.p)} · ${esc(tx(VALS[e.v]))}${d!=null?` · ${d.toFixed(d<10?1:0)} ${t("km")} ${esc(S.lang==="de"?"von":S.lang==="en"?"from":"da")} ${esc(nm(S.from))}`:""}${e.prec==="paese"?`<div style="color:var(--mut);font-size:13px">${esc(t("approx"))}</div>`:""}</div>
-  ${src?`<span>${ic.src}</span><div>${esc(t("src"))}: <a href="${esc(src)}" target="_blank" rel="noopener" data-track="info">${esc(sr.loc&&sr.loc[S.lang]||!sr.lts?sr.n:"suedtirol.info")}</a></div>`:""}</div>
-  <p style="margin:0">${esc(tx(e.x))}</p>
+  ${src?`<span>${ic.src}</span><div>${esc(t("src"))}: <a href="${esc(src)}" target="_blank" rel="noopener" data-track="info">${esc(sr.n||new URL(src).hostname.replace(/^www\./,""))}</a></div>`:""}</div>
+  <div id="evDet"><p style="margin:0">${esc(tx(e.x))}</p></div>
   ${e.note?`<div class="note">${esc(e.note)}</div>`:""}
   <div class="acts">${src?`<a class="btn pri" href="${esc(src)}" target="_blank" rel="noopener" data-track="info">${esc(t("info"))}</a>`:""}
   <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}" target="_blank" rel="noopener" data-track="dir">${esc(t("dir"))}</a>
   <button class="btn" id="shareBtn">${esc(t("share"))}</button></div>
   <div class="note">${esc(t("verify"))}</div>`);
-  $("shareBtn").onclick=async()=>{const txt=`${tx(e.t)}\n${e.per?whenMain.replace(/<br>/g,", "):inR.map(x=>fmtShort(x.d)+" "+hrs(x)).join(", ")}\n${e.p}${src?"\n"+src:""}`;try{await navigator.clipboard.writeText(txt);$("shareBtn").textContent=t("copied");track(e.id,"share")}catch(_){$("shareBtn").textContent="—"}};
+  if(e.det)loadDet(e);
+  const myUrl=location.protocol.startsWith("http")&&!window.claude?location.origin+location.pathname+"#e="+encodeURIComponent(e.id):"";
+  $("shareBtn").onclick=async()=>{const txt=`${tx(e.t)}\n${e.per?whenMain.replace(/<br>/g,", "):inR.map(x=>fmtShort(x.d)+" "+hrs(x)).join(", ")}\n${e.p}${myUrl?"\n"+myUrl:src?"\n"+src:""}`;
+   if(myUrl&&navigator.share){try{await navigator.share({title:tx(e.t),text:txt.replace("\n"+myUrl,""),url:myUrl});track(e.id,"share");return}catch(_){}}try{await navigator.clipboard.writeText(txt);$("shareBtn").textContent=t("copied");track(e.id,"share")}catch(_){$("shareBtn").textContent="—"}};
 }
 function showGroup(g){S.sheet="group";
   const[a,b]=range();
@@ -642,7 +662,7 @@ document.addEventListener("input",e=>{if(e.target.id==="evQ"){const q=e.target.v
 render();
 fetch("mapdata.json").then(r=>r.json()).then(md=>{MAPD=md;loadMap(md);render()}).catch(()=>{});
 if("serviceWorker" in navigator&&!window.claude)navigator.serviceWorker.register("sw.js").catch(()=>{});
-fetch("events.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{BASE=Array.isArray(j)?j:[];render()}).catch(()=>{$("listView").innerHTML=`<div class="empty">Dati non disponibili.</div>`});
+fetch("events.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{BASE=Array.isArray(j)?j:[];render();const m=location.hash.match(/^#e=([\w-]+)/);if(m&&allEvents().some(x=>x.id===decodeURIComponent(m[1])))showEvent(decodeURIComponent(m[1]))}).catch(()=>{$("listView").innerHTML=`<div class="empty">Dati non disponibili.</div>`});
 (async()=>{
   try{const c=window.claude;if(!c||!c.use)return;
    USER=await c.use("user");
