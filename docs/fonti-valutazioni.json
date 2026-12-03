@@ -28,5 +28,20 @@
   "v": "scan",
   "d": "2026-12-03",
   "n": "Pagina eventi: https://www.dreizinnen.com/it/la-zona/localita-di-vacanze/san-candido/eventi%20san%20candido (sito Tre Cime, ogni evento ha la sua pagina /it/eventi/nome_ID)"
+ },
+ "klausen.it": {
+  "v": "scan",
+  "d": "2026-12-03",
+  "n": "mi sembra che funziona, nel caso gli eventi li trovi qui: https://www.klausen.it/it/scoperte/eventi.html"
+ },
+ "sterzing.com": {
+  "v": "scan",
+  "d": "2026-12-03",
+  "n": "eventi sono qui: https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi.html (stesso ente di vipiteno.com)"
+ },
+ "ratschings.info": {
+  "v": "scan",
+  "d": "2026-12-03",
+  "n": "forse ha gli stessi eventi di sterzing.com, da controllare. eventi sono qui https://www.racines.info/it/attivita-nella-natura/eventi.html"
  }
 }
