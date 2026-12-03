@@ -1,0 +1,30 @@
+name: Debug pagina (solo per sviluppo)
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Indirizzo della pagina da scaricare"
+        required: true
+      grep:
+        description: "Testo da cercare (mostra il codice attorno)"
+        required: false
+        default: "_"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Scarica e mostra
+        env:
+          URL: ${{ inputs.url }}
+          PAT: ${{ inputs.grep }}
+        run: |
+          curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36" -H "Accept-Language: it,de;q=0.8" -o page.html -w "HTTP %{http_code} — %{size_download} byte — %{url_effective}\n" "$URL" || true
+          echo "----- prime righe -----"; head -c 1500 page.html; echo
+          echo "----- attorno a: $PAT -----"
+          grep -o -E ".{0,700}${PAT}.{0,700}" page.html | head -6 || true
