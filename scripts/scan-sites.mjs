@@ -16,7 +16,7 @@ async function getHtml(url) {
   } catch (e) { return { st: 0, html: "", url, err: e.message }; }
 }
 
-const decode = s => String(s || "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
+const decode = s => String(s || "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)));
 const text = h => decode(String(h || "").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 
 const STOP = new Set("di del della delle dei degli da la il lo le i gli un una e ed con per in a al alla allo ai alle su sul sulla nel nella am im in an auf der die das den dem des und mit zum zur von vom bei für ein eine einer the of and with at on to for de da".split(" "));
@@ -75,7 +75,10 @@ function extract(html, base, host) {
     u.hash = "";
     const ctx = text(html.slice(Math.max(0, m.index - 300), Math.min(html.length, re.lastIndex + 500)));
     const t = text(m[2]) || decode((m[0].match(/title\s*=\s*["']([^"']+)/i) || [])[1] || "");
-    links.push({ u: u.toString(), h, t, ctx });
+    // alcuni siti (sistema di Plan de Corones) mettono il codice ufficiale nei dati del link: "id":"E7A2170A…"
+    const tag = decode(m[0].slice(0, m[0].indexOf(">") + 1));
+    const tagId = (tag.match(/"id"\s*:\s*"([0-9A-F]{32})"/i) || [])[1];
+    links.push({ u: u.toString(), h, t, ctx, tagId });
   }
   return links.filter(l => l.h === host || l.h.endsWith("." + host) || host.endsWith("." + l.h));
 }
@@ -116,12 +119,12 @@ export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLe
         let p; try { p = new URL(l.u); } catch { continue; }
         const path = decodeURIComponent(p.pathname);
         const last = path.split("/").filter(Boolean).at(-1) || "";
-        const isDetail = LTS_ID.test(path) || EVENT_PATH.test(path) && (/[_-]\d{3,}(\.html?)?$/.test(last) || (last.split(/[-_]/).length >= 3 && !LIST_WORDS.test(last.replace(/\.(html?)$/, "")))) ;
+        const isDetail = LTS_ID.test(path) || (l.tagId && EVENT_PATH.test(path)) || EVENT_PATH.test(path) && (/[_-]\d{3,}(\.html?)?$/.test(last) || (last.split(/[-_]/).length >= 3 && !LIST_WORDS.test(last.replace(/\.(html?)$/, "")))) ;
         if (isDetail) {
           const prev = found.get(l.u);
           const t = BAD_TEXT.test(l.t) ? "" : l.t;
-          if (!prev) found.set(l.u, { t, ctx: l.ctx });
-          else { if (!prev.t && t) prev.t = t; prev.ctx += " " + l.ctx; }
+          if (!prev) found.set(l.u, { t, ctx: l.ctx, tagId: l.tagId });
+          else { if (!prev.t && t) prev.t = t; if (!prev.tagId && l.tagId) prev.tagId = l.tagId; prev.ctx += " " + l.ctx; }
         } else if (LIST_WORDS.test(path + " " + p.search) && !seen.has(l.u) && queue.length < 80 && path.split("/").length < 9) {
           // pagine elenco, paginazione e sezioni stagionali (Avvento, Capodanno…)
           queue.push(l.u);
@@ -130,7 +133,7 @@ export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLe
     }
     // abbinamento
     let matched = 0, ambigui = 0;
-    const links = [...found.entries()].map(([u, v]) => ({ u, t: v.t, ctx: v.ctx, lang: langOf(u), sw: slugWords(u), tw: words(v.t), dates: datesIn(v.ctx, year), own: linkDate(u, year), lts: (decodeURIComponent(u).match(LTS_ID) || [])[1]?.toUpperCase() }));
+    const links = [...found.entries()].map(([u, v]) => ({ u, t: v.t, ctx: v.ctx, lang: langOf(u), sw: slugWords(u), tw: words(v.t), dates: datesIn(v.ctx, year), own: linkDate(u, year), lts: ((decodeURIComponent(u).match(LTS_ID) || [])[1] || v.tagId || "").toUpperCase() || undefined }));
     // 1) link che contengono il codice ufficiale dell'evento: abbinamento sicuro, per qualsiasi evento
     for (const l of links) if (l.lts && !idLinks[l.lts]) idLinks[l.lts] = { loc: { [l.lang || "it"]: l.u }, site: site.main };
     for (const c of cands) {
