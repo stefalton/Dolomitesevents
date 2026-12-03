@@ -27,4 +27,4 @@ jobs:
           curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36" -H "Accept-Language: it,de;q=0.8" -o page.html -w "HTTP %{http_code} — %{size_download} byte — %{url_effective}\n" "$URL" || true
           echo "----- prime righe -----"; head -c 1500 page.html; echo
           echo "----- attorno a: $PAT -----"
-          grep -o -E ".{0,700}${PAT}.{0,700}" page.html | head -6 || true
+          tr "\n\t" "  " < page.html | tr -s " " | grep -o -E ".{0,900}${PAT}.{0,600}" | head -4 || true
