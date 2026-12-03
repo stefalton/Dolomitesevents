@@ -253,6 +253,7 @@ async function main() {
   const out = [], stats = { odh: 0, nuovi: 0, badia: 0, gardena: 0, org: 0, lts: 0, senzaCoord: 0, nonCC0: 0, abFalliti: 0 };
   const abChecks = [];
   const details = new Map();
+  const fonti = [], senzaFonte = [];
   const drop = { inattivo: 0, senzaDate: 0, senzaTitolo: 0 };
   if (items[0]) console.log("Esempio record:", JSON.stringify(items[0]).slice(0, 1500));
   let nItem = 0;
@@ -309,6 +310,18 @@ async function main() {
       } else stats.lts++;
     }
     e.src = src;
+    { // fonti: tutti i link che il sistema turistico dà come contatto, anche quelli generici
+      const C = it.ContactInfos || {}, seen = new Set();
+      for (const l of ["it", "de", "en"]) {
+        let u = String(C[l]?.Url || "").trim(); if (!u) continue;
+        if (!/^https?:/i.test(u)) u = "https://" + u.replace(/^\/+/, "");
+        u = u.replace(/^http:/i, "https:");
+        let h; try { h = new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { continue; }
+        if (!h.includes(".") || seen.has(u)) continue; seen.add(u);
+        fonti.push({ h, u, id, t: tIt, v: e.v, p: e.p, spec: specificUrl(u), d: (e.dates?.[0]?.d) || e.per?.from || "" });
+      }
+      if (!seen.size) senzaFonte.push({ id, t: tIt, v: e.v, p: e.p });
+    }
     if (!old) stats.nuovi++;
     out.push(e);
   }
@@ -379,6 +392,44 @@ async function main() {
   log("controllo link finito");
   stats.linkControllati = done; stats.linkRimasti = todo.length - done; stats.linkRotti = broken.length;
 
+  // 6c) elenco delle fonti per dominio (docs/fonti.json, mostrato in docs/fonti.html)
+  const storia = await readJson("data/fonti-storia.json", {});
+  const primaVolta = !Object.keys(storia).length; // al primo giro tutte le fonti sono "di partenza", non "nuove"
+  const dom = new Map();
+  for (const f of fonti) {
+    if (!dom.has(f.h)) dom.set(f.h, { dominio: f.h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + f.h + "/" });
+    const d = dom.get(f.h);
+    if (!d.eventi.has(f.id)) { d.eventi.add(f.id); d.valli[f.v] = (d.valli[f.v] || 0) + 1; }
+    f.spec ? d.specifici++ : d.generici++;
+    if (d.esempi.length < 6 && !d.esempi.some(x => x.u === f.u)) d.esempi.push({ u: f.u, t: f.t, d: f.d, spec: f.spec, id: f.id });
+  }
+  // aggiungi le fonti degli eventi non Open Data Hub (scansione AI / manuali)
+  for (const e of final) {
+    if (e.id.startsWith("odh-")) continue;
+    const u = e.src?.u; if (!u) continue;
+    let h; try { h = new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { continue; }
+    if (!dom.has(h)) dom.set(h, { dominio: h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + h + "/", altra: true });
+    const d = dom.get(h); if (!d.eventi.has(e.id)) { d.eventi.add(e.id); d.valli[e.v] = (d.valli[e.v] || 0) + 1; }
+    if (d.esempi.length < 6) d.esempi.push({ u, t: e.t?.it || "", d: e.dates?.[0]?.d || e.per?.from || "", spec: true, id: e.id });
+  }
+  // stato della home di ogni dominio (stesso controllo dei link, a tempo)
+  for (const d of dom.values()) {
+    if (!storia[d.dominio]) storia[d.dominio] = primaVolta ? "inizio" : T;
+    if (recheck(d.home) && timeLeft()) { checks[d.home] = { s: await pageStatus(d.home), d: T }; await sleep(150); }
+  }
+  const fontiOut = [...dom.values()].map(d => {
+    const linkSt = d.esempi.map(x => checks[x.u]?.s).filter(x => x !== undefined);
+    return {
+      dominio: d.dominio, eventi: d.eventi.size, specifici: d.specifici, generici: d.generici,
+      valle: Object.entries(d.valli).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 3),
+      home: d.home, homeStato: checks[d.home]?.s ?? null,
+      linkOk: linkSt.filter(x => x >= 200 && x < 400).length, linkRotti: linkSt.filter(isBroken).length,
+      dal: storia[d.dominio], nuovo: storia[d.dominio] !== "inizio" && storia[d.dominio] >= addDays(T, -7), altra: !!d.altra,
+      esempi: d.esempi,
+    };
+  }).sort((a, b) => b.eventi - a.eventi);
+  stats.fonti = fontiOut.length;
+
   // 7) controlli prima di scrivere
   const odhSame = final.filter(e => e.id.startsWith("odh-") && e.t.de === e.t.it).length;
   const json = JSON.stringify(final);
@@ -389,6 +440,7 @@ async function main() {
     `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, solo pagina nostra ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
     `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}, non attivi ${drop.inattivo}, senza date nel periodo ${drop.senzaDate}, senza titolo ${drop.senzaTitolo}`,
     `Titoli DE uguali all'IT: ${odhSame}`,
+    `Fonti (domini): ${stats.fonti}, nuove questa settimana: ${fontiOut.filter(f => f.nuovo).length}`,
     `Eventi con Id nel formato nuovo (con trattini): ${final.filter(e => /-/.test(e.src?.lts || "")).length}`,
     `Link controllati oggi: ${stats.linkControllati} (rimandati a domani: ${stats.linkRimasti}), non validi: ${stats.linkRotti}${broken.length ? "\n  " + broken.slice(0, 40).join("\n  ") : ""}`,
     `Siti che non rispondono al controllo (link tenuti): ${[...blocked].slice(0, 15).join(", ") || "nessuno"}`,
@@ -408,6 +460,8 @@ async function main() {
   for (const f of await readdir(P("docs/e"))) if (f.endsWith(".json") && !keep.has(f)) await unlink(P("docs/e/" + f));
   await writeFile(P("data/link-cache.json"), JSON.stringify(cache, null, 1));
   await writeFile(P("data/link-check.json"), JSON.stringify(checks, null, 1));
+  await writeFile(P("data/fonti-storia.json"), JSON.stringify(storia, null, 1));
+  await writeFile(P("docs/fonti.json"), JSON.stringify({ aggiornato: T, fonti: fontiOut, senzaFonte }));
 }
 
 main().catch(e => { console.error("ERRORE:", e.message); process.exit(1); });

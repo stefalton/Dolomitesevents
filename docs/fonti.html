@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fonti eventi – controllo</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#13283f;--mut:#6b7280;--line:#e5e0d6;--ok:#1f7a4d;--ko:#b3261e;--warn:#9a6700;--new:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+@media(max-width:700px){header{position:static!important}}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+h1{font-size:19px;margin:0 0 2px}
+.sub{color:var(--mut);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.bar input[type=search]{flex:1 1 220px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+select,button{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:12px 16px 60px;max-width:1100px;margin:0 auto}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}
+.stat b{font-size:18px;display:block}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.top{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 12px;cursor:pointer}
+.dom{font-weight:650;word-break:break-all}
+.dom a{color:inherit}
+.meta{color:var(--mut);font-size:13px;margin-top:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.tag.ok{color:var(--ok);border-color:#bfe3cf;background:#effaf3}
+.tag.ko{color:var(--ko);border-color:#f2c4c0;background:#fdf1f0}
+.tag.warn{color:var(--warn);border-color:#f0dca8;background:#fdf8ea}
+.tag.new{color:var(--new);border-color:#ddd0fb;background:#f6f2ff}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.n{font-size:20px;font-weight:700}
+.det{display:none;border-top:1px solid var(--line);padding:10px 12px;background:#fcfbf8}
+.row.open .det{display:block}
+.ex{font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.ex:last-child{border-bottom:0}
+.ex a{word-break:break-all}
+.eval{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.eval input{flex:1 1 220px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.vs{font-size:12px;padding:2px 8px;border-radius:999px}
+.v-scan{background:#e8f0fe;color:#1a56db}.v-dir{background:#effaf3;color:var(--ok)}.v-no{background:#fdf1f0;color:var(--ko)}.v-ign{background:#eee;color:#555}.v-da{background:#fdf8ea;color:var(--warn)}
+.empty{color:var(--mut);padding:30px;text-align:center}
+dialog{border:0;border-radius:16px;max-width:640px;width:92%;padding:16px}
+dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px}
+.help{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fonti degli eventi</h1>
+  <div class="sub" id="sub">Caricamento…</div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Cerca dominio, paese, evento…">
+    <select id="sort">
+      <option value="eventi">Più eventi</option>
+      <option value="nuove">Nuove prima</option>
+      <option value="dominio">A–Z</option>
+    </select>
+    <button id="exp" class="pri">Esporta valutazioni</button>
+    <button id="imp">Importa</button>
+  </div>
+  <div class="bar chips" id="chips"></div>
+</header>
+<main>
+  <div class="help">Ogni riga è un sito che il sistema turistico indica come fonte di uno o più eventi. La lista si aggiorna da sola ogni notte. Apri un sito, prova i link e scegli una <b>valutazione</b>: resta salvata in questo browser. Con <b>Esporta valutazioni</b> la copi e me la mandi, così la salvo per sempre nel progetto e lo script ne tiene conto.</div>
+  <div class="stats" id="stats"></div>
+  <div id="list"></div>
+</main>
+<dialog id="dlg">
+  <h3 id="dlgT" style="margin-top:0">Valutazioni</h3>
+  <p id="dlgP" class="sub"></p>
+  <textarea id="dlgX"></textarea>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+    <button id="dlgCopy" class="pri">Copia</button>
+    <button id="dlgOk" hidden class="pri">Importa</button>
+    <button id="dlgClose">Chiudi</button>
+  </div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VAL={"":"Da valutare",scan:"Funziona – da scansionare con AI",dir:"Funziona – link diretti agli eventi",no:"Non funziona / non utile",ign:"Ignora (home, generico)"};
+const VCLS={"":"v-da",scan:"v-scan",dir:"v-dir",no:"v-no",ign:"v-ign"};
+const VALLI={badia:"Val Badia",gardena:"Val Gardena",fassa:"Val di Fassa",arabba:"Arabba",pusteria:"Val Pusteria",isarco:"Valle Isarco",bolzano:"Bolzano",cortina:"Cortina",siusi:"Alpe di Siusi",ega:"Val d'Ega",fiemme:"Val di Fiemme",primiero:"Primiero",agordino:"Agordino",zoldo:"Val di Zoldo",cadore:"Cadore",belluno:"Belluno",venosta:"Val Venosta",merano:"Merano",vipiteno:"Vipiteno",aurina:"Valle Aurina",oltradige:"Oltradige",trento:"Trento",paganella:"Paganella",nonsole:"Non e Sole",giudicarie:"Giudicarie",valsugana:"Valsugana",garda:"Garda",vallagarina:"Vallagarina",comelico:"Comelico"};
+let DATA={fonti:[]},SAVED={},FILTER="tutte";
+const KEY="fonti-valutazioni-v1";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}};
+let LOCAL=store.get();
+const valOf=d=>(LOCAL[d]||SAVED[d]||{});
+function homeTag(f){const s=f.homeStato;if(s==null)return`<span class="tag">sito: da controllare</span>`;if(s>=200&&s<400)return`<span class="tag ok">sito raggiungibile</span>`;if(s===404||s===410)return`<span class="tag ko">sito: pagina non trovata</span>`;return`<span class="tag warn">sito: non risponde al controllo (${s||"rete"})</span>`}
+const FILTERS=[["tutte","Tutte"],["nuove","Nuove (7 giorni)"],["davalutare","Da valutare"],["specifici","Con link a eventi"],["generici","Solo home / elenchi"],["rotti","Con link rotti"],["altre","Altre fonti (non LTS)"],["scan","Da scansionare"],["dir","Link diretti"],["no","Non funziona"]];
+function pass(f){const v=valOf(f.dominio).v||"";switch(FILTER){
+ case"nuove":return f.nuovo;case"davalutare":return!v;case"specifici":return f.specifici>0;case"generici":return f.specifici===0;
+ case"rotti":return f.linkRotti>0||f.homeStato===404;case"altre":return f.altra;case"scan":case"dir":case"no":return v===FILTER;default:return true}}
+function render(){
+  const q=$("q").value.trim().toLowerCase(),srt=$("sort").value;
+  let L=DATA.fonti.filter(pass).filter(f=>!q||f.dominio.includes(q)||f.esempi.some(x=>(x.t||"").toLowerCase().includes(q)||(x.u||"").toLowerCase().includes(q))||(f.valle||[]).some(v=>(VALLI[v]||v).toLowerCase().includes(q)));
+  if(srt==="dominio")L.sort((a,b)=>a.dominio.localeCompare(b.dominio));
+  else if(srt==="nuove")L.sort((a,b)=>(b.nuovo-a.nuovo)||String(b.dal).localeCompare(String(a.dal))||b.eventi-a.eventi);
+  const all=DATA.fonti,cnt=k=>all.filter(f=>(valOf(f.dominio).v||"")===k).length;
+  $("stats").innerHTML=`<div class="stat"><b>${all.length}</b>siti</div><div class="stat"><b>${all.reduce((s,f)=>s+f.eventi,0)}</b>eventi collegati</div><div class="stat"><b>${all.filter(f=>f.nuovo).length}</b>nuovi (7 giorni)</div><div class="stat"><b>${cnt("")}</b>da valutare</div><div class="stat"><b>${cnt("scan")+cnt("dir")}</b>funzionano</div><div class="stat"><b>${(DATA.senzaFonte||[]).length}</b>eventi senza fonte</div>`;
+  $("chips").innerHTML=FILTERS.map(([k,t])=>`<span class="chip${FILTER===k?" on":""}" data-f="${k}">${t}</span>`).join("");
+  $("list").innerHTML=L.length?L.map(f=>{const v=valOf(f.dominio);return`<div class="row" data-d="${esc(f.dominio)}">
+   <div class="top"><div><div class="dom"><a href="${esc(f.home)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(f.dominio)}</a></div>
+    <div class="meta">${(f.valle||[]).map(x=>esc(VALLI[x]||x)).join(", ")}${f.dal&&f.dal!=="inizio"?` · vista dal ${esc(f.dal)}`:""}</div>
+    <div class="tags">${f.nuovo?`<span class="tag new">nuova</span>`:""}${f.altra?`<span class="tag">altra fonte</span>`:""}${f.specifici?`<span class="tag ok">${f.specifici} link a eventi</span>`:""}${f.generici?`<span class="tag">${f.generici} link generici</span>`:""}${f.linkRotti?`<span class="tag ko">${f.linkRotti} link rotti</span>`:""}${homeTag(f)}<span class="vs ${VCLS[v.v||""]}">${esc(VAL[v.v||""])}</span></div></div>
+    <div class="right"><div class="n">${f.eventi}</div><div class="sub">eventi</div></div></div>
+   <div class="det">${f.esempi.map(x=>`<div class="ex">${x.spec?"🔗":"🏠"} <b>${esc(x.t)}</b>${x.d?` · ${esc(x.d)}`:""}<br><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u)}</a> · <a href="./#e=${encodeURIComponent(x.id)}" target="_blank">vedi nell'app</a></div>`).join("")}
+    <div class="eval"><select data-k="v">${Object.entries(VAL).map(([k,t])=>`<option value="${k}"${(v.v||"")===k?" selected":""}>${esc(t)}</option>`).join("")}</select>
+    <input data-k="n" placeholder="Nota (es. pagina eventi: /veranstaltungen, locandine…)" value="${esc(v.n||"")}"></div></div></div>`}).join(""):`<div class="empty">Nessuna fonte con questi filtri.</div>`;
+}
+$("list").addEventListener("click",e=>{const top=e.target.closest(".top");if(top)top.parentNode.classList.toggle("open")});
+$("list").addEventListener("change",e=>{const el=e.target.closest("[data-k]");if(!el)return;const d=el.closest(".row").dataset.d;const cur={...valOf(d)};cur[el.dataset.k]=el.value;cur.d=new Date().toISOString().slice(0,10);LOCAL[d]=cur;store.set(LOCAL);if(el.dataset.k==="v"){const open=[...document.querySelectorAll(".row.open")].map(r=>r.dataset.d);render();open.forEach(x=>{const r=document.querySelector(`.row[data-d="${CSS.escape(x)}"]`);if(r)r.classList.add("open")})}});
+$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;FILTER=c.dataset.f;render()});
+$("q").addEventListener("input",render);$("sort").addEventListener("change",render);
+$("exp").onclick=()=>{const all={...SAVED,...LOCAL};$("dlgT").textContent="Esporta valutazioni";$("dlgP").textContent="Copia questo testo e mandamelo in chat: lo salvo nel progetto.";$("dlgX").value=JSON.stringify(all,null,1);$("dlgCopy").hidden=false;$("dlgOk").hidden=true;$("dlg").showModal()};
+$("imp").onclick=()=>{$("dlgT").textContent="Importa valutazioni";$("dlgP").textContent="Incolla qui un testo esportato in precedenza.";$("dlgX").value="";$("dlgCopy").hidden=true;$("dlgOk").hidden=false;$("dlg").showModal()};
+$("dlgCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("dlgX").value);$("dlgCopy").textContent="Copiato ✓"}catch(_){$("dlgX").select()}};
+$("dlgOk").onclick=()=>{try{const o=JSON.parse($("dlgX").value);LOCAL={...LOCAL,...o};store.set(LOCAL);$("dlg").close();render()}catch(_){alert("Testo non valido")}};
+$("dlgClose").onclick=()=>$("dlg").close();
+Promise.all([fetch("fonti.json",{cache:"no-store"}).then(r=>r.json()),fetch("fonti-valutazioni.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,s])=>{DATA=d;SAVED=s||{};$("sub").textContent=`Aggiornato il ${d.aggiornato} · ${d.fonti.length} siti`;render()}).catch(()=>{$("sub").textContent="Elenco non ancora generato: arriva con il prossimo aggiornamento notturno."});
+</script>
+</body>
+</html>
