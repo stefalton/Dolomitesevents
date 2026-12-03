@@ -88,20 +88,26 @@ function extract(html, base, host) {
  * @param {Function} o.timeLeft
  * @param {Function} o.log
  */
-export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLeft, log, today }) {
+export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLeft, log, today, lastScan = {}, endAt }) {
   const year = +today.slice(0, 4);
   const report = [];
-  for (const site of sites) {
-    if (!timeLeft()) { report.push(`${site.main}: rimandato (tempo finito)`); continue; }
+  // prima i siti scansionati da più tempo; ognuno ha una sua parte del tempo
+  sites = [...sites].sort((a, b) => String(lastScan[a.main] || "").localeCompare(String(lastScan[b.main] || "")));
+  for (let si = 0; si < sites.length; si++) {
+    const site = sites[si];
+    if (!timeLeft()) { report.push(`${site.main}: rimandato a domani (tempo finito)`); continue; }
+    const slice = Math.max(45000, Math.min(120000, ((endAt || Date.now() + 60000) - Date.now()) / (sites.length - si)));
+    const siteEnd = Date.now() + slice;
+    const siteTime = () => timeLeft() && Date.now() < siteEnd;
     const cands = candidates.get(site.main) || [];
     const host = site.hosts[0];
     const seen = new Set(), queue = [...site.start], found = new Map(); // url -> {t, ctx}
     let pages = 0, errors = 0, blocked = 0;
-    while (queue.length && pages < 45 && timeLeft()) {
+    while (queue.length && pages < 35 && siteTime()) {
       const url = queue.shift();
       if (seen.has(url)) continue; seen.add(url);
       const r = await getHtml(url); pages++;
-      await sleep(500);
+      await sleep(300);
       if (!r.html) { errors++; if (r.st === 403 || r.st === 429) blocked++; continue; }
       const pageHost = new URL(r.url).hostname.replace(/^www\./, "");
       const allowed = new Set([...site.hosts, pageHost]);
@@ -128,7 +134,7 @@ export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLe
     // 1) link che contengono il codice ufficiale dell'evento: abbinamento sicuro, per qualsiasi evento
     for (const l of links) if (l.lts && !idLinks[l.lts]) idLinks[l.lts] = { loc: { [l.lang || "it"]: l.u }, site: site.main };
     for (const c of cands) {
-      if (c.hasLink) continue;
+      if (c.hasLink || (c.lts && idLinks[c.lts])) continue;
       const tws = c.titles.filter(Boolean).map(words);
       const scored = [];
       for (const l of links) {
@@ -150,7 +156,9 @@ export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLe
       } else if (strong) ambigui++;
     }
     const nId = links.filter(l => l.lts).length;
-    report.push(`${site.main}: ${pages} pagine lette, ${found.size} pagine evento trovate${nId ? ` (${nId} con codice ufficiale)` : ""}, ${matched} eventi collegati su ${cands.filter(c => !c.hasLink).length} senza link${ambigui ? `, ${ambigui} incerti` : ""}${blocked ? `, BLOCCATO (${blocked})` : errors ? `, ${errors} pagine non lette` : ""}`);
+    const perCodice = cands.filter(c => c.lts && idLinks[c.lts]).length;
+    lastScan[site.main] = today;
+    report.push(`${site.main}: ${pages} pagine lette, ${found.size} pagine evento trovate${nId ? ` (${nId} con codice ufficiale)` : ""}, ${matched + perCodice} eventi collegati (${perCodice} per codice, ${matched} per titolo) su ${cands.filter(c => !c.hasLink).length} senza link${ambigui ? `, ${ambigui} incerti` : ""}${blocked ? `, BLOCCATO (${blocked})` : errors ? `, ${errors} pagine non lette` : ""}`);
     log(report.at(-1));
   }
   return report;

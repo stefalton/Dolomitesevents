@@ -205,7 +205,7 @@ function buildDetail(it, when) {
 }
 
 // ---------- main ----------
-setTimeout(() => { log("Tempo scaduto: interrompo (vedi l'ultimo passaggio sopra)"); process.exit(1); }, 26 * 60 * 1000).unref();
+setTimeout(() => { log("Tempo scaduto: interrompo (vedi l'ultimo passaggio sopra)"); process.exit(1); }, 32 * 60 * 1000).unref();
 async function main() {
   const T = today(), END = addDays(T, DAYS);
   const prev = await readJson("docs/events.json", []);
@@ -433,12 +433,13 @@ async function main() {
       const e = f.ev; if (!candidates.has(f.h)) candidates.set(f.h, []);
       const L = candidates.get(f.h); if (L.some(c => c.id === e.id)) continue;
       const ds = new Set((e.dates || []).map(d => d.d)); if (e.per) for (let d = e.per.from; d <= e.per.to && ds.size < 120; d = addDays(d, 1)) ds.add(d);
-      L.push({ id: e.id, titles: [e.t?.it, e.t?.de, e.t?.en], dates: ds, hasLink: !!(e.src?.loc || (e.src?.u && !e.src?.lt)) || !!scanSaved[e.id] });
+      L.push({ id: e.id, lts: (e.src?.lts || "").replace(/-/g, "").toUpperCase(), titles: [e.t?.it, e.t?.de, e.t?.en], dates: ds, hasLink: !!(e.src?.loc || (e.src?.u && !e.src?.lt)) || !!scanSaved[e.id] });
     }
-    const scanEnd = Date.now() + 7 * 60 * 1000;
+    const scanEnd = Date.now() + 12 * 60 * 1000;
+    const lastScan = scanSaved._ultimaScansione || (scanSaved._ultimaScansione = {});
     log(`Scansione siti locali: ${sites.map(x => x.main).join(", ")}`);
     const idLinks = scanSaved._perCodice || (scanSaved._perCodice = {});
-    stats.scan = await scanSites({ sites, candidates, saved: scanSaved, idLinks, timeLeft: () => Date.now() < scanEnd, log, today: T });
+    stats.scan = await scanSites({ sites, candidates, saved: scanSaved, idLinks, timeLeft: () => Date.now() < scanEnd, endAt: scanEnd, lastScan, log, today: T });
     // applica i link trovati (anche quelli delle notti precedenti)
     let applied = 0;
     for (const e of final) {
