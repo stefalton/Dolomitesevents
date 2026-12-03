@@ -93,7 +93,7 @@ let DATA={fonti:[]},SAVED={},FILTER="tutte";
 const KEY="fonti-valutazioni-v1";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}};
 let LOCAL=store.get();
-const valOf=d=>(LOCAL[d]||SAVED[d]||{});
+let ALIAS={};const valOf=d=>(LOCAL[d]||SAVED[d]||(ALIAS[d]||[]).map(a=>LOCAL[a]||SAVED[a]).find(Boolean)||{});
 function homeTag(f){const s=f.homeStato;if(s==null)return`<span class="tag">sito: da controllare</span>`;if(s>=200&&s<400)return`<span class="tag ok">sito raggiungibile</span>`;if(s===404||s===410)return`<span class="tag ko">sito: pagina non trovata</span>`;return`<span class="tag warn">sito: non risponde al controllo (${s||"rete"})</span>`}
 const FILTERS=[["tutte","Tutte"],["nuove","Nuove (7 giorni)"],["davalutare","Da valutare"],["specifici","Con link a eventi"],["costruiti","Link più precisi nell'app"],["generici","Solo home / elenchi"],["rotti","Con link rotti"],["altre","Altre fonti (non LTS)"],["scan","Da scansionare"],["dir","Link diretti"],["no","Non funziona"]];
 function pass(f){const v=valOf(f.dominio).v||"";switch(FILTER){
@@ -101,7 +101,7 @@ function pass(f){const v=valOf(f.dominio).v||"";switch(FILTER){
  case"rotti":return f.linkRotti>0||f.homeStato===404;case"altre":return f.altra;case"scan":case"dir":case"no":return v===FILTER;default:return true}}
 function render(){
   const q=$("q").value.trim().toLowerCase(),srt=$("sort").value;
-  let L=DATA.fonti.filter(pass).filter(f=>!q||f.dominio.includes(q)||f.esempi.some(x=>(x.t||"").toLowerCase().includes(q)||(x.u||"").toLowerCase().includes(q))||(f.valle||[]).some(v=>(VALLI[v]||v).toLowerCase().includes(q)));
+  let L=DATA.fonti.filter(pass).filter(f=>!q||f.dominio.includes(q)||(f.anche||[]).some(a=>a.includes(q))||f.esempi.some(x=>(x.t||"").toLowerCase().includes(q)||(x.u||"").toLowerCase().includes(q))||(f.valle||[]).some(v=>(VALLI[v]||v).toLowerCase().includes(q)));
   if(srt==="dominio")L.sort((a,b)=>a.dominio.localeCompare(b.dominio));
   else if(srt==="nuove")L.sort((a,b)=>(b.nuovo-a.nuovo)||String(b.dal).localeCompare(String(a.dal))||b.eventi-a.eventi);
   const all=DATA.fonti,cnt=k=>all.filter(f=>(valOf(f.dominio).v||"")===k).length;
@@ -109,6 +109,7 @@ function render(){
   $("chips").innerHTML=FILTERS.map(([k,t])=>`<span class="chip${FILTER===k?" on":""}" data-f="${k}">${t}</span>`).join("");
   $("list").innerHTML=L.length?L.map(f=>{const v=valOf(f.dominio);return`<div class="row" data-d="${esc(f.dominio)}">
    <div class="top"><div><div class="dom"><a href="${esc(f.home)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(f.dominio)}</a></div>
+    ${(f.anche||[]).length?`<div class="meta">stesso ente: ${f.anche.map(esc).join(", ")}</div>`:""}
     <div class="meta">${(f.valle||[]).map(x=>esc(VALLI[x]||x)).join(", ")}${f.dal&&f.dal!=="inizio"?` · vista dal ${esc(f.dal)}`:""}</div>
     <div class="tags">${f.nuovo?`<span class="tag new">nuova</span>`:""}${f.altra?`<span class="tag">altra fonte</span>`:""}${f.costruiti?`<span class="tag ok">l'app usa un link più preciso: ${f.costruiti} eventi</span>`:""}${f.specifici?`<span class="tag ok">${f.specifici} link a eventi</span>`:""}${f.generici?`<span class="tag">${f.generici} link generici</span>`:""}${f.linkRotti?`<span class="tag ko">${f.linkRotti} link rotti</span>`:""}${homeTag(f)}<span class="vs ${VCLS[v.v||""]}">${esc(VAL[v.v||""])}</span></div></div>
     <div class="right"><div class="n">${f.eventi}</div><div class="sub">eventi</div></div></div>
@@ -125,7 +126,7 @@ $("imp").onclick=()=>{$("dlgT").textContent="Importa valutazioni";$("dlgP").text
 $("dlgCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("dlgX").value);$("dlgCopy").textContent="Copiato ✓"}catch(_){$("dlgX").select()}};
 $("dlgOk").onclick=()=>{try{const o=JSON.parse($("dlgX").value);LOCAL={...LOCAL,...o};store.set(LOCAL);$("dlg").close();render()}catch(_){alert("Testo non valido")}};
 $("dlgClose").onclick=()=>$("dlg").close();
-Promise.all([fetch("fonti.json",{cache:"no-store"}).then(r=>r.json()),fetch("fonti-valutazioni.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,s])=>{DATA=d;SAVED=s||{};$("sub").textContent=`Aggiornato il ${d.aggiornato} · ${d.fonti.length} siti`;render()}).catch(()=>{$("sub").textContent="Elenco non ancora generato: arriva con il prossimo aggiornamento notturno."});
+Promise.all([fetch("fonti.json",{cache:"no-store"}).then(r=>r.json()),fetch("fonti-valutazioni.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,s])=>{DATA=d;SAVED=s||{};ALIAS={};for(const f of d.fonti)ALIAS[f.dominio]=f.anche||[];$("sub").textContent=`Aggiornato il ${d.aggiornato} · ${d.fonti.length} siti`;render()}).catch(()=>{$("sub").textContent="Elenco non ancora generato: arriva con il prossimo aggiornamento notturno."});
 </script>
 </body>
 </html>

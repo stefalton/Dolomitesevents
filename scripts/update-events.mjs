@@ -393,16 +393,37 @@ async function main() {
   stats.linkControllati = done; stats.linkRimasti = todo.length - done; stats.linkRotti = broken.length;
 
   // 6c) elenco delle fonti per dominio (docs/fonti.json, mostrato in docs/fonti.html)
+  // unisci i siti dello stesso ente: gruppi scritti a mano + domini diversi per lingua dello stesso evento
+  const gruppi = await readJson("data/fonti-gruppi.json", {});
+  const par = new Map(); const find = x => { while (par.has(x) && par.get(x) !== x) x = par.get(x); return x; };
+  const union = (a, b, main) => { const ra = find(a), rb = find(b); if (ra === rb) return; if (main === rb || (!main && rb < ra && !par.has(ra))) par.set(ra, rb); else par.set(rb, ra); };
+  for (const [main, alias] of Object.entries(gruppi)) if (Array.isArray(alias)) { par.set(main, main); for (const a of alias) { par.set(a, a); union(a, main, main); } }
+  const perEvento = new Map();
+  for (const f of fonti) { if (!perEvento.has(f.id)) perEvento.set(f.id, new Set()); perEvento.get(f.id).add(f.h); }
+  // in automatico solo coppie forti e reciproche (es. caldaro.info ↔ kaltern.com), mai catene
+  const nEv = {}, pair = new Map();
+  for (const hs of perEvento.values()) { const L = [...hs].sort(); for (const h of L) nEv[h] = (nEv[h] || 0) + 1; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const k = L[i] + " " + L[j]; pair.set(k, (pair.get(k) || 0) + 1); } }
+  const best = {};
+  for (const [k, n] of pair) { const [a, b] = k.split(" "); const sc = n / Math.min(nEv[a], nEv[b]); if (n < 2 || sc < 0.6) continue; for (const [x, y] of [[a, b], [b, a]]) if (!best[x] || best[x].n < n) best[x] = { y, n }; }
+  for (const [a, { y }] of Object.entries(best)) if (best[y]?.y === a && a < y) { if (!par.has(a)) par.set(a, a); if (!par.has(y)) par.set(y, y); union(a, y); }
+  const manualMain = new Set(Object.keys(gruppi).filter(k => !k.startsWith("_")));
+  // il sito principale di un gruppo: quello scritto a mano, altrimenti quello con più eventi
+  const cnt = {}; for (const f of fonti) cnt[f.h] = (cnt[f.h] || 0) + 1;
+  const members = new Map(); for (const h of Object.keys(cnt)) { const r = find(h); if (!members.has(r)) members.set(r, []); members.get(r).push(h); }
+  const mainOf = new Map();
+  for (const [r, hs] of members) { const m = hs.find(h => manualMain.has(h)) || (manualMain.has(r) ? r : hs.sort((a, b) => cnt[b] - cnt[a])[0]); for (const h of hs) mainOf.set(h, m); }
+  for (const f of fonti) { f.orig = f.h; f.h = mainOf.get(f.h) || f.h; }
   const storia = await readJson("data/fonti-storia.json", {});
   const primaVolta = !Object.keys(storia).length; // al primo giro tutte le fonti sono "di partenza", non "nuove"
   const dom = new Map();
   for (const f of fonti) {
-    if (!dom.has(f.h)) dom.set(f.h, { dominio: f.h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + f.h + "/", costruiti: 0 });
+    if (!dom.has(f.h)) dom.set(f.h, { dominio: f.h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + f.h + "/", costruiti: 0, anche: new Set() });
     const d = dom.get(f.h);
+    if (f.orig !== f.h) d.anche.add(f.orig);
     // link che usa davvero l'app (dopo le verifiche): se è sullo stesso sito ma diverso da quello della fonte, l'abbiamo costruito noi
     const app = f.ev.src?.loc?.it || (f.ev.src?.loc && Object.values(f.ev.src.loc)[0]) || f.ev.src?.u || "";
     let appHost = ""; try { appHost = app ? new URL(app).hostname.toLowerCase().replace(/^www\./, "") : ""; } catch {}
-    const costruito = !!app && app !== f.u && appHost === f.h && !f.spec;
+    const costruito = !!app && app !== f.u && (mainOf.get(appHost) || appHost) === f.h && !f.spec;
     if (costruito && !d.eventi.has(f.id)) d.costruiti++;
     if (!d.eventi.has(f.id)) { d.eventi.add(f.id); d.valli[f.v] = (d.valli[f.v] || 0) + 1; }
     f.spec ? d.specifici++ : d.generici++;
@@ -413,7 +434,7 @@ async function main() {
     if (e.id.startsWith("odh-")) continue;
     const u = e.src?.u; if (!u) continue;
     let h; try { h = new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { continue; }
-    if (!dom.has(h)) dom.set(h, { dominio: h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + h + "/", altra: true, costruiti: 0 });
+    if (!dom.has(h)) dom.set(h, { dominio: h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + h + "/", altra: true, costruiti: 0, anche: new Set() });
     const d = dom.get(h); if (!d.eventi.has(e.id)) { d.eventi.add(e.id); d.valli[e.v] = (d.valli[e.v] || 0) + 1; }
     if (d.esempi.length < 6) d.esempi.push({ u, t: e.t?.it || "", d: e.dates?.[0]?.d || e.per?.from || "", spec: true, id: e.id });
   }
@@ -425,7 +446,7 @@ async function main() {
   const fontiOut = [...dom.values()].map(d => {
     const linkSt = d.esempi.map(x => checks[x.u]?.s).filter(x => x !== undefined);
     return {
-      dominio: d.dominio, eventi: d.eventi.size, specifici: d.specifici, generici: d.generici, costruiti: d.costruiti,
+      dominio: d.dominio, anche: [...d.anche].sort(), eventi: d.eventi.size, specifici: d.specifici, generici: d.generici, costruiti: d.costruiti,
       valle: Object.entries(d.valli).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 3),
       home: d.home, homeStato: checks[d.home]?.s ?? null,
       linkOk: linkSt.filter(x => x >= 200 && x < 400).length, linkRotti: linkSt.filter(isBroken).length,
