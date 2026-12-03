@@ -95,9 +95,9 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(
 let LOCAL=store.get();
 const valOf=d=>(LOCAL[d]||SAVED[d]||{});
 function homeTag(f){const s=f.homeStato;if(s==null)return`<span class="tag">sito: da controllare</span>`;if(s>=200&&s<400)return`<span class="tag ok">sito raggiungibile</span>`;if(s===404||s===410)return`<span class="tag ko">sito: pagina non trovata</span>`;return`<span class="tag warn">sito: non risponde al controllo (${s||"rete"})</span>`}
-const FILTERS=[["tutte","Tutte"],["nuove","Nuove (7 giorni)"],["davalutare","Da valutare"],["specifici","Con link a eventi"],["generici","Solo home / elenchi"],["rotti","Con link rotti"],["altre","Altre fonti (non LTS)"],["scan","Da scansionare"],["dir","Link diretti"],["no","Non funziona"]];
+const FILTERS=[["tutte","Tutte"],["nuove","Nuove (7 giorni)"],["davalutare","Da valutare"],["specifici","Con link a eventi"],["costruiti","Link costruiti dall'app"],["generici","Solo home / elenchi"],["rotti","Con link rotti"],["altre","Altre fonti (non LTS)"],["scan","Da scansionare"],["dir","Link diretti"],["no","Non funziona"]];
 function pass(f){const v=valOf(f.dominio).v||"";switch(FILTER){
- case"nuove":return f.nuovo;case"davalutare":return!v;case"specifici":return f.specifici>0;case"generici":return f.specifici===0;
+ case"nuove":return f.nuovo;case"davalutare":return!v;case"specifici":return f.specifici>0;case"costruiti":return f.costruiti>0;case"generici":return f.specifici===0&&!f.costruiti;
  case"rotti":return f.linkRotti>0||f.homeStato===404;case"altre":return f.altra;case"scan":case"dir":case"no":return v===FILTER;default:return true}}
 function render(){
   const q=$("q").value.trim().toLowerCase(),srt=$("sort").value;
@@ -110,9 +110,9 @@ function render(){
   $("list").innerHTML=L.length?L.map(f=>{const v=valOf(f.dominio);return`<div class="row" data-d="${esc(f.dominio)}">
    <div class="top"><div><div class="dom"><a href="${esc(f.home)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(f.dominio)}</a></div>
     <div class="meta">${(f.valle||[]).map(x=>esc(VALLI[x]||x)).join(", ")}${f.dal&&f.dal!=="inizio"?` · vista dal ${esc(f.dal)}`:""}</div>
-    <div class="tags">${f.nuovo?`<span class="tag new">nuova</span>`:""}${f.altra?`<span class="tag">altra fonte</span>`:""}${f.specifici?`<span class="tag ok">${f.specifici} link a eventi</span>`:""}${f.generici?`<span class="tag">${f.generici} link generici</span>`:""}${f.linkRotti?`<span class="tag ko">${f.linkRotti} link rotti</span>`:""}${homeTag(f)}<span class="vs ${VCLS[v.v||""]}">${esc(VAL[v.v||""])}</span></div></div>
+    <div class="tags">${f.nuovo?`<span class="tag new">nuova</span>`:""}${f.altra?`<span class="tag">altra fonte</span>`:""}${f.costruiti?`<span class="tag ok">link costruiti dall'app: ${f.costruiti} eventi</span>`:""}${f.specifici?`<span class="tag ok">${f.specifici} link a eventi</span>`:""}${f.generici?`<span class="tag">${f.generici} link generici</span>`:""}${f.linkRotti?`<span class="tag ko">${f.linkRotti} link rotti</span>`:""}${homeTag(f)}<span class="vs ${VCLS[v.v||""]}">${esc(VAL[v.v||""])}</span></div></div>
     <div class="right"><div class="n">${f.eventi}</div><div class="sub">eventi</div></div></div>
-   <div class="det">${f.esempi.map(x=>`<div class="ex">${x.spec?"🔗":"🏠"} <b>${esc(x.t)}</b>${x.d?` · ${esc(x.d)}`:""}<br><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u)}</a> · <a href="./#e=${encodeURIComponent(x.id)}" target="_blank">vedi nell'app</a></div>`).join("")}
+   <div class="det">${f.esempi.map(x=>`<div class="ex">${x.spec?"🔗":"🏠"} <b>${esc(x.t)}</b>${x.d?` · ${esc(x.d)}`:""}<br><span class="sub">fonte:</span> <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u)}</a>${x.app?`<br><span class="sub">link usato dall'app:</span> <a href="${esc(x.app)}" target="_blank" rel="noopener">${esc(x.app)}</a>`:""} · <a href="./#e=${encodeURIComponent(x.id)}" target="_blank">vedi nell'app</a></div>`).join("")}
     <div class="eval"><select data-k="v">${Object.entries(VAL).map(([k,t])=>`<option value="${k}"${(v.v||"")===k?" selected":""}>${esc(t)}</option>`).join("")}</select>
     <input data-k="n" placeholder="Nota (es. pagina eventi: /veranstaltungen, locandine…)" value="${esc(v.n||"")}"></div></div></div>`}).join(""):`<div class="empty">Nessuna fonte con questi filtri.</div>`;
 }

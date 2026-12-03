@@ -318,7 +318,7 @@ async function main() {
         u = u.replace(/^http:/i, "https:");
         let h; try { h = new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { continue; }
         if (!h.includes(".") || seen.has(u)) continue; seen.add(u);
-        fonti.push({ h, u, id, t: tIt, v: e.v, p: e.p, spec: specificUrl(u), d: (e.dates?.[0]?.d) || e.per?.from || "" });
+        fonti.push({ h, u, id, t: tIt, v: e.v, p: e.p, spec: specificUrl(u), d: (e.dates?.[0]?.d) || e.per?.from || "", ev: e });
       }
       if (!seen.size) senzaFonte.push({ id, t: tIt, v: e.v, p: e.p });
     }
@@ -397,18 +397,23 @@ async function main() {
   const primaVolta = !Object.keys(storia).length; // al primo giro tutte le fonti sono "di partenza", non "nuove"
   const dom = new Map();
   for (const f of fonti) {
-    if (!dom.has(f.h)) dom.set(f.h, { dominio: f.h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + f.h + "/" });
+    if (!dom.has(f.h)) dom.set(f.h, { dominio: f.h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + f.h + "/", costruiti: 0 });
     const d = dom.get(f.h);
+    // link che usa davvero l'app (dopo le verifiche): se è sullo stesso sito ma diverso da quello della fonte, l'abbiamo costruito noi
+    const app = f.ev.src?.loc?.it || (f.ev.src?.loc && Object.values(f.ev.src.loc)[0]) || f.ev.src?.u || "";
+    let appHost = ""; try { appHost = app ? new URL(app).hostname.toLowerCase().replace(/^www\./, "") : ""; } catch {}
+    const costruito = !!app && app !== f.u && appHost === f.h && !f.spec;
+    if (costruito && !d.eventi.has(f.id)) d.costruiti++;
     if (!d.eventi.has(f.id)) { d.eventi.add(f.id); d.valli[f.v] = (d.valli[f.v] || 0) + 1; }
     f.spec ? d.specifici++ : d.generici++;
-    if (d.esempi.length < 6 && !d.esempi.some(x => x.u === f.u)) d.esempi.push({ u: f.u, t: f.t, d: f.d, spec: f.spec, id: f.id });
+    if (d.esempi.length < 6 && !d.esempi.some(x => x.u === f.u && !costruito)) d.esempi.push({ u: f.u, t: f.t, d: f.d, spec: f.spec, id: f.id, ...(app && app !== f.u ? { app } : {}) });
   }
   // aggiungi le fonti degli eventi non Open Data Hub (scansione AI / manuali)
   for (const e of final) {
     if (e.id.startsWith("odh-")) continue;
     const u = e.src?.u; if (!u) continue;
     let h; try { h = new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { continue; }
-    if (!dom.has(h)) dom.set(h, { dominio: h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + h + "/", altra: true });
+    if (!dom.has(h)) dom.set(h, { dominio: h, eventi: new Set(), specifici: 0, generici: 0, valli: {}, esempi: [], home: "https://" + h + "/", altra: true, costruiti: 0 });
     const d = dom.get(h); if (!d.eventi.has(e.id)) { d.eventi.add(e.id); d.valli[e.v] = (d.valli[e.v] || 0) + 1; }
     if (d.esempi.length < 6) d.esempi.push({ u, t: e.t?.it || "", d: e.dates?.[0]?.d || e.per?.from || "", spec: true, id: e.id });
   }
@@ -420,7 +425,7 @@ async function main() {
   const fontiOut = [...dom.values()].map(d => {
     const linkSt = d.esempi.map(x => checks[x.u]?.s).filter(x => x !== undefined);
     return {
-      dominio: d.dominio, eventi: d.eventi.size, specifici: d.specifici, generici: d.generici,
+      dominio: d.dominio, eventi: d.eventi.size, specifici: d.specifici, generici: d.generici, costruiti: d.costruiti,
       valle: Object.entries(d.valli).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 3),
       home: d.home, homeStato: checks[d.home]?.s ?? null,
       linkOk: linkSt.filter(x => x >= 200 && x < 400).length, linkRotti: linkSt.filter(isBroken).length,
