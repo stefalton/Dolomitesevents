@@ -37,11 +37,35 @@
  "sterzing.com": {
   "v": "scan",
   "d": "2026-12-03",
-  "n": "eventi sono qui: https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi.html (stesso ente di vipiteno.com)"
+  "n": "eventi sono qui: https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi.html (stesso ente: vipiteno.com, weihnachtsmarkt-sterzing.com)"
  },
  "ratschings.info": {
   "v": "scan",
   "d": "2026-12-03",
   "n": "forse ha gli stessi eventi di sterzing.com, da controllare. eventi sono qui https://www.racines.info/it/attivita-nella-natura/eventi.html"
+ },
+ "gossensass.org": {
+  "v": "scan",
+  "d": "2026-12-03",
+  "n": "anche questo da vedere se non ha gli stessi eventi di sterzing: eventi sono qui https://www.colleisarco.org/it/colle-isarco-informa/calendario-manifestazioni.html"
+ },
+ "forms.gle": {
+  "v": "no",
+  "d": "2026-12-03"
+ },
+ "biowipptal.it": {
+  "v": "lts",
+  "d": "2026-12-03",
+  "n": "Usa suedtirol.info"
+ },
+ "caldaro.info": {
+  "v": "scan",
+  "d": "2026-12-03",
+  "n": "qui non funziona ma con chrome si. eventi qui https://www.kaltern.com/de/veranstaltungen-kaltern-see.html"
+ },
+ "algund.info": {
+  "v": "lts",
+  "d": "2026-12-03",
+  "n": "per gli eventi che iniziano con il sito \"algund.info\" usa suedtirol.info. quelli con forst dovrebbero andare bene"
  }
 }

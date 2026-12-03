@@ -414,6 +414,14 @@ async function main() {
   const mainOf = new Map();
   for (const [r, hs] of members) { const m = hs.find(h => manualMain.has(h)) || (manualMain.has(r) ? r : hs.sort((a, b) => cnt[b] - cnt[a])[0]); for (const h of hs) mainOf.set(h, m); }
   for (const f of fonti) { f.orig = f.h; f.h = mainOf.get(f.h) || f.h; }
+  // eccezioni decise nella lista fonti: per questi siti l'evento senza link specifico va su suedtirol.info
+  const valut = await readJson("docs/fonti-valutazioni.json", {});
+  const usaLts = h => valut[h]?.v === "lts";
+  for (const f of fonti) {
+    const e = f.ev;
+    if (e.src?.loc || e.src?.u || !e.src?.lts) continue;
+    if (usaLts(f.orig) || usaLts(f.h)) { e.src.u = ltsIt(e.src.lts); e.src.n = "suedtirol.info"; e.src.lt = 1; stats.ltsEccezioni = (stats.ltsEccezioni || 0) + 1; }
+  }
   const storia = await readJson("data/fonti-storia.json", {});
   const primaVolta = !Object.keys(storia).length; // al primo giro tutte le fonti sono "di partenza", non "nuove"
   const dom = new Map();
@@ -467,6 +475,7 @@ async function main() {
     `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, solo pagina nostra ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
     `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}, non attivi ${drop.inattivo}, senza date nel periodo ${drop.senzaDate}, senza titolo ${drop.senzaTitolo}`,
     `Titoli DE uguali all'IT: ${odhSame}`,
+    `Eventi su suedtirol.info per scelta (eccezioni nella lista fonti): ${stats.ltsEccezioni || 0}`,
     `Fonti (domini): ${stats.fonti}, nuove questa settimana: ${fontiOut.filter(f => f.nuovo).length}`,
     `Eventi con Id nel formato nuovo (con trattini): ${final.filter(e => /-/.test(e.src?.lts || "")).length}`,
     `Link controllati oggi: ${stats.linkControllati} (rimandati a domani: ${stats.linkRimasti}), non validi: ${stats.linkRotti}${broken.length ? "\n  " + broken.slice(0, 40).join("\n  ") : ""}`,

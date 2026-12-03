@@ -86,8 +86,8 @@ dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const VAL={"":"Da valutare",scan:"Funziona – da scansionare con AI",dir:"Funziona – link diretti agli eventi",no:"Non funziona / non utile",ign:"Ignora (home, generico)"};
-const VCLS={"":"v-da",scan:"v-scan",dir:"v-dir",no:"v-no",ign:"v-ign"};
+const VAL={"":"Da valutare",scan:"Funziona – da scansionare con AI",dir:"Funziona – link diretti agli eventi",no:"Non funziona / non utile",lts:"Usa suedtirol.info (eccezione)",ign:"Ignora (home, generico)"};
+const VCLS={"":"v-da",scan:"v-scan",dir:"v-dir",no:"v-no",ign:"v-ign",lts:"v-ign"};
 const VALLI={badia:"Val Badia",gardena:"Val Gardena",fassa:"Val di Fassa",arabba:"Arabba",pusteria:"Val Pusteria",isarco:"Valle Isarco",bolzano:"Bolzano",cortina:"Cortina",siusi:"Alpe di Siusi",ega:"Val d'Ega",fiemme:"Val di Fiemme",primiero:"Primiero",agordino:"Agordino",zoldo:"Val di Zoldo",cadore:"Cadore",belluno:"Belluno",venosta:"Val Venosta",merano:"Merano",vipiteno:"Vipiteno",aurina:"Valle Aurina",oltradige:"Oltradige",trento:"Trento",paganella:"Paganella",nonsole:"Non e Sole",giudicarie:"Giudicarie",valsugana:"Valsugana",garda:"Garda",vallagarina:"Vallagarina",comelico:"Comelico"};
 let DATA={fonti:[]},SAVED={},FILTER="tutte";
 const KEY="fonti-valutazioni-v1";

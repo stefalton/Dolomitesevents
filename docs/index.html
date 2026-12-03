@@ -451,7 +451,7 @@ function showEvent(id){
   const off=e.st==="annullato",[a,b]=range(),inR=occ(e,a,b),fut=(e.dates||[]).filter(x=>x.d>=TODAY);
   const whenMain=e.per?`${fmtShort(e.per.from)} – ${fmtShort(e.per.to)}`:inR.map(x=>`${fmtShort(x.d)} ${hrs(x)}`).join("<br>");
   const others=e.per?[]:fut.filter(x=>!inR.includes(x)).slice(0,8);
-  const sr=e.src||{},d=km(e),src=safeUrl((sr.loc&&(sr.loc[S.lang]||sr.loc.it||sr.loc.de||sr.loc.en))||(sr.u&&!/suedtirol\.info/.test(sr.u)?sr.u:""));
+  const sr=e.src||{},d=km(e),src=safeUrl((sr.loc&&(sr.loc[S.lang]||sr.loc.it||sr.loc.de||sr.loc.en))||(sr.lt&&sr.lts?ltsUrl(sr.lts):"")||(sr.u&&!/suedtirol\.info/.test(sr.u)?sr.u:""));
   openSheet(`${off?`<span class="badge">${esc(t("canc"))}</span>`:""}
   <h2 id="sheetTitle" class="${off?"strike":""}">${esc(tx(e.t))}</h2>
   <div style="display:flex;gap:6px;flex-wrap:wrap">${e.c.map(c=>`<span class="tag"><span class="dot" style="background:${CATS[c]?.c||"#888"}"></span>${esc(CATS[c]?.[S.lang]||c)}</span>`).join("")}</div>
