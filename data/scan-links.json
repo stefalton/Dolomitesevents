@@ -1,1 +1,708 @@
-{}
+{
+ "_perCodice": {
+  "80756D0A062640C3A4AF0EAC111C793E": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-80756D0A062640C3A4AF0EAC111C793E-p-feines-family-nature-store.html"
+   },
+   "site": "natalealana.it"
+  },
+  "051595B46DEC88F0BC46DE339E08A2C4": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-051595B46DEC88F0BC46DE339E08A2C4-p-hemdenmax.html"
+   },
+   "site": "natalealana.it"
+  },
+  "FDD4C471D84F8D54F446F8B02539E6FB": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-FDD4C471D84F8D54F446F8B02539E6FB-p-calzature-knoll.html"
+   },
+   "site": "natalealana.it"
+  },
+  "5877B1C43A2237C10B92E59587C4D924": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-5877B1C43A2237C10B92E59587C4D924-p-lingerie-laner.html"
+   },
+   "site": "natalealana.it"
+  },
+  "64F20ADAACD4508FB979B403E6BEEA72": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-64F20ADAACD4508FB979B403E6BEEA72-p-modewerk.html"
+   },
+   "site": "natalealana.it"
+  },
+  "D896F6689BF8F47F605CB48CE48DEDC0": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-D896F6689BF8F47F605CB48CE48DEDC0-p-electro-malleier.html"
+   },
+   "site": "natalealana.it"
+  },
+  "981EA679D69D9C31891636D90D5B1187": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-981EA679D69D9C31891636D90D5B1187-p-new-secur-service-point.html"
+   },
+   "site": "natalealana.it"
+  },
+  "61247C0C1C8BBCE88817A979695B9D97": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-61247C0C1C8BBCE88817A979695B9D97-p-gemma-store.html"
+   },
+   "site": "natalealana.it"
+  },
+  "4FC6BBF6E87B9CD44AACA05E153A1BC8": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-4FC6BBF6E87B9CD44AACA05E153A1BC8-p-sport-moda-gasser.html"
+   },
+   "site": "natalealana.it"
+  },
+  "CC81B8197853A8D3BF369EA5CFE2762F": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-CC81B8197853A8D3BF369EA5CFE2762F-p-mountain-shop-impuls.html"
+   },
+   "site": "natalealana.it"
+  },
+  "ACC5393A76F211D18F2900A02427D15E": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-ACC5393A76F211D18F2900A02427D15E-g-ristorante-birreria-pizzeria-forsterbraeu-lana.html"
+   },
+   "site": "natalealana.it"
+  },
+  "AAB39D7A5321430E8C4C666072D08B15": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-AAB39D7A5321430E8C4C666072D08B15-g-wirtshaus-sapperlot.html"
+   },
+   "site": "natalealana.it"
+  },
+  "FF007CDECF024FA215EA9DD468B7AAF8": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-FF007CDECF024FA215EA9DD468B7AAF8-g-happm-pappm.html"
+   },
+   "site": "natalealana.it"
+  },
+  "4DD77F4F5F5D2B4EC466BABD4DF60A10": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-4DD77F4F5F5D2B4EC466BABD4DF60A10-g-ristorante-terz.html"
+   },
+   "site": "natalealana.it"
+  },
+  "94015487095343199A92E196F9250ADF": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-94015487095343199A92E196F9250ADF-e-mercatino-polvere-di-stelle-bambini-in-groppa-a-un-pony.html"
+   },
+   "site": "natalealana.it"
+  },
+  "2CE5619242C344BB91AB63A5FC16E5A9": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-2CE5619242C344BB91AB63A5FC16E5A9-e-mercatino-polvere-di-stelle-ora-delle-favole-nel-bosco-polvere-di-stelle.html"
+   },
+   "site": "natalealana.it"
+  },
+  "667D3BE59B07416384C13F342B13F1B3": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-667D3BE59B07416384C13F342B13F1B3-e-mercatino-polvere-di-stelle-mostra-d-arte-in-memoria-di-edeltraud-gasser.html"
+   },
+   "site": "natalealana.it"
+  },
+  "4509DDEEFD7243EFA23FEC87354763C7": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-4509DDEEFD7243EFA23FEC87354763C7-e-mercatino-polvere-di-stelle-maschlmusig-suoni-natalizi.html"
+   },
+   "site": "natalealana.it"
+  },
+  "D76473FB1AB94A0BB54679053130C41F": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-D76473FB1AB94A0BB54679053130C41F-e-sfilata-dei-krampus-a-lana.html"
+   },
+   "site": "natalealana.it"
+  },
+  "CEF7A4CC3AED4DA48D4CCE8363E196BA": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-CEF7A4CC3AED4DA48D4CCE8363E196BA-e-mercatino-polvere-di-stelle-le-donne-contadine-cucinano-sulla-stufa-a-legna.html"
+   },
+   "site": "natalealana.it"
+  },
+  "E433BB3E9348472BAD0B9E80A827BE25": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-E433BB3E9348472BAD0B9E80A827BE25-e-mercatino-polvere-di-stelle-una-tenera-e-buffa-storia-di-natale.html"
+   },
+   "site": "natalealana.it"
+  },
+  "5E83EE9C51E44214BC5E2A329258181A": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-5E83EE9C51E44214BC5E2A329258181A-e-sfilata-di-san-nicolo-con-i-piccoli-krampus.html"
+   },
+   "site": "natalealana.it"
+  },
+  "8D604CF5881B4786931D0C3B3B00EBFE": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-8D604CF5881B4786931D0C3B3B00EBFE-e-sterntaler-weihnachtsmarkt-storia-di-natale-in-lingua-tedesca.html"
+   },
+   "site": "natalealana.it"
+  },
+  "EC5C3990D7AF420DABFBA9429480F002": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/rid-EC5C3990D7AF420DABFBA9429480F002-e-mercatino-polvere-di-stelle-zeitlous.html"
+   },
+   "site": "natalealana.it"
+  },
+  "45415C690DD34B92B1365234310AEB1F": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/musica-nel-giardino-dei-cappuccini/rid-45415C690DD34B92B1365234310AEB1F-e-concerto-d-avvento-con-il-coro-maschile-maennergesangverein-lana.html"
+   },
+   "site": "natalealana.it"
+  },
+  "A2A5F9EFBA9D45E99E40A6E0958C1D25": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/musica-nel-giardino-dei-cappuccini/rid-A2A5F9EFBA9D45E99E40A6E0958C1D25-e-mercatino-di-natale-polvere-di-stelle-jingle-bells-rock.html"
+   },
+   "site": "natalealana.it"
+  },
+  "B2423BB879AC41F3B29B871B27D506FC": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/musica-nel-giardino-dei-cappuccini/rid-B2423BB879AC41F3B29B871B27D506FC-e-mercatino-polvere-di-stelle-big-band-della-buergerkapelle-lana.html"
+   },
+   "site": "natalealana.it"
+  },
+  "5F62D46570084B528CCC7403D28AA430": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/musica-nel-giardino-dei-cappuccini/rid-5F62D46570084B528CCC7403D28AA430-e-mercatino-polvere-di-stelle-simple-brass-e-un-quartetto-di-ottoni.html"
+   },
+   "site": "natalealana.it"
+  },
+  "57A8DF1AA7B647BC87A7786C891E2BCD": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/musica-nel-giardino-dei-cappuccini/rid-57A8DF1AA7B647BC87A7786C891E2BCD-e-lana-musica-festival-2026-oratorio-di-natale-per-tutti.html"
+   },
+   "site": "natalealana.it"
+  },
+  "51FD4B3F6905412B8AECBD42BF1893FD": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/vivere-l-avvento/musica-nel-giardino-dei-cappuccini/rid-51FD4B3F6905412B8AECBD42BF1893FD-e-sterntaler-weihnachtsmarkt-il-giorno-di-capodanno.html"
+   },
+   "site": "natalealana.it"
+  },
+  "006E80173B3846B6ABA72B0A23F30E16": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/san-silvestro/rid-006E80173B3846B6ABA72B0A23F30E16-e-mercatino-di-natale-polvere-di-stelle-concerto-di-san-silvest-ladies-in-dress.html"
+   },
+   "site": "natalealana.it"
+  },
+  "51E656A66FF2072BF89182484CABF5A1": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-51E656A66FF2072BF89182484CABF5A1-p-hoerzemtrum-suedtirol.html"
+   },
+   "site": "natalealana.it"
+  },
+  "45588D8E5C55CE024DFBB9696B3465AB": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-45588D8E5C55CE024DFBB9696B3465AB-p-baeckerei-schmiedl.html"
+   },
+   "site": "natalealana.it"
+  },
+  "61BD40AD6928302622B9F181BD06C841": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-61BD40AD6928302622B9F181BD06C841-p-pichler-s-optic.html"
+   },
+   "site": "natalealana.it"
+  },
+  "AD9A4491C329029654558C7C2E4E6D24": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-AD9A4491C329029654558C7C2E4E6D24-p-orafo-kerschbaumer.html"
+   },
+   "site": "natalealana.it"
+  },
+  "919B8F17EC8FC94F4F27184AA7C37750": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-919B8F17EC8FC94F4F27184AA7C37750-p-gioielleria-plunger.html"
+   },
+   "site": "natalealana.it"
+  },
+  "EE16D5232A6F425419251D5B3ADE97BD": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-EE16D5232A6F425419251D5B3ADE97BD-p-buchladen-lana.html"
+   },
+   "site": "natalealana.it"
+  },
+  "8FBB1D3CE9B986FAB325D247D5901F1F": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-8FBB1D3CE9B986FAB325D247D5901F1F-p-marka-drogheria.html"
+   },
+   "site": "natalealana.it"
+  },
+  "A3BB96D740EA5C0C7307BB866866EE0E": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-A3BB96D740EA5C0C7307BB866866EE0E-p-dankuechen-lana-vgmbh.html"
+   },
+   "site": "natalealana.it"
+  },
+  "149325606BDD3C2DF751D72D5EB87A3E": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-149325606BDD3C2DF751D72D5EB87A3E-p-eccel-decorona.html"
+   },
+   "site": "natalealana.it"
+  },
+  "C62DFCEFAC87533F10E3980C3F773E8C": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-C62DFCEFAC87533F10E3980C3F773E8C-p-schlaf-g-sund.html"
+   },
+   "site": "natalealana.it"
+  },
+  "70C47E2C86A5C6A404EC41B65DD35D0A": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-70C47E2C86A5C6A404EC41B65DD35D0A-p-florale-werkstatt.html"
+   },
+   "site": "natalealana.it"
+  },
+  "0FF949E3859338C30416C1F279B4C724": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-0FF949E3859338C30416C1F279B4C724-p-hoppa-poppa.html"
+   },
+   "site": "natalealana.it"
+  },
+  "E13CC00E9343B5DDC891FE87A6E3AEC3": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-E13CC00E9343B5DDC891FE87A6E3AEC3-p-bottega-del-mondo-lana.html"
+   },
+   "site": "natalealana.it"
+  },
+  "CABB171E970CB57E3FB7CDBA4ABC0DBF": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-CABB171E970CB57E3FB7CDBA4ABC0DBF-p-farmacia-mariahilf-lana.html"
+   },
+   "site": "natalealana.it"
+  },
+  "D6B2C2C9B31D25B6F430FF934A60E1EF": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-D6B2C2C9B31D25B6F430FF934A60E1EF-p-farmacia-peer.html"
+   },
+   "site": "natalealana.it"
+  },
+  "D16A5EB8BC27951BCBC960048ACA5C90": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-D16A5EB8BC27951BCBC960048ACA5C90-p-sanovital-biofachgeschaeft.html"
+   },
+   "site": "natalealana.it"
+  },
+  "11CBE2D3C57EB0F0D305F6D4A7F6C874": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-11CBE2D3C57EB0F0D305F6D4A7F6C874-p-backificio.html"
+   },
+   "site": "natalealana.it"
+  },
+  "54B72CEDAC24C9EB00AB664B4C7F6CDA": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-54B72CEDAC24C9EB00AB664B4C7F6CDA-p-vinotheque-gourmet-ladele.html"
+   },
+   "site": "natalealana.it"
+  },
+  "1404A629B44F732317E00598C8F9F060": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-1404A629B44F732317E00598C8F9F060-p-gutes-aus-italien-vini-e-delicatezze.html"
+   },
+   "site": "natalealana.it"
+  },
+  "32E3E8F5F1CEB2CE9D45CF20E26CF32A": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-32E3E8F5F1CEB2CE9D45CF20E26CF32A-p-macelleria-holzner-gmbh.html"
+   },
+   "site": "natalealana.it"
+  },
+  "E0025BB7BFF814EDF29812C636E4265E": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-E0025BB7BFF814EDF29812C636E4265E-p-lana-drink.html"
+   },
+   "site": "natalealana.it"
+  },
+  "EFAE625C1C0F48EBB83E4E65BA18C830": {
+   "loc": {
+    "it": "https://www.merano-suedtirol.it/it/natale-a-lana/shopping-natalizio/rid-EFAE625C1C0F48EBB83E4E65BA18C830-p-pur-suedtirol-lana.html"
+   },
+   "site": "natalealana.it"
+  },
+  "003BBC0A0F55A46D3E26498B30D64C48": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/tisens-prissian/essen-trinken/produkte-hoflaeden/rid-003BBC0A0F55A46D3E26498B30D64C48-p-hofkaeserei-laugenspitz-kashittl-moarhans.html"
+   },
+   "site": "natalealana.it"
+  },
+  "19554486135F4D14932A56253AFC9D5F": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/19554486135F4D14932A56253AFC9D5F-apertura-stagione-invernale-impianti-di-risalita-racines.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "55BB143BBC754D6C97B543F0BAC89060": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/55BB143BBC754D6C97B543F0BAC89060-lontano-dalla-quotidianita-escursione-con-le-ciaspole-a-racines.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "EC82D3879B75410BA6A7FC4789E427B5": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/EC82D3879B75410BA6A7FC4789E427B5-mercatino-di-natale-di-vipiteno.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "0A020A2E518A4551935D09EF3E2C93E0": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/0A020A2E518A4551935D09EF3E2C93E0-laboratorio-natalizio-per-bambini-e-pittura-del-viso.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "42EC07ABDB4647B8AF79288F480393C6": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/42EC07ABDB4647B8AF79288F480393C6-visita-natalizia-alla-torre-delle-dodici.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "E60A07CBE4EB454783675EB4D38F7999": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/E60A07CBE4EB454783675EB4D38F7999-tour-guidato-natalizio-per-vipiteno.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "9CA89EA1A53A4E469F1CCE335EFD3559": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/9CA89EA1A53A4E469F1CCE335EFD3559-alla-scoperta-delle-erbe-alpine-giardini-aromatici-wipptal.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "E01588D60C484DC889A9908FFDE499FA": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/E01588D60C484DC889A9908FFDE499FA-filmclub-vipiteno-calle-malaga-ein-zuhause-in-tanger.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "00C7F0DF646E4418A588967F52D501F5": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/00C7F0DF646E4418A588967F52D501F5-brani-musicali-natalizi.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "E3973991853349E1B39DE2E91812B5EB": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/E3973991853349E1B39DE2E91812B5EB-pattinaggio-notturno-venerdi.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "30368A668AD844AE9A0C972D3F4F015F": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/30368A668AD844AE9A0C972D3F4F015F-filmclub-vipiteno-spaziergang-nach-syrakus.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "12910ECA71DF45DE8BCEF3934AA96268": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/12910ECA71DF45DE8BCEF3934AA96268-spettacolo-teatrale-antrag-auf-groesstmoegliche-entfernung-von-gewalt.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "7E3BFB96EE6B4F1CB8B5895085F6506E": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/7E3BFB96EE6B4F1CB8B5895085F6506E-iscrizione-visita-di-san-nicolo.html?date=2026-12-05"
+   },
+   "site": "sterzing.com"
+  },
+  "F781CB6461644B9FAADE4C38FA0B49E9": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/F781CB6461644B9FAADE4C38FA0B49E9-mercato-tradizionale-al-brennero.html?date=2026-12-05"
+   },
+   "site": "sterzing.com"
+  },
+  "829CCA06155E4226958E0CDF8F1BA7D0": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/829CCA06155E4226958E0CDF8F1BA7D0-giornata-del-diavolo-a-casateia-e-mareta.html?date=2026-12-05"
+   },
+   "site": "sterzing.com"
+  },
+  "20910761731640DE892F7F90323ABD84": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/20910761731640DE892F7F90323ABD84-apertura-della-prima-finestrina-del-calendario-d-avvento.html?date=2026-12-05"
+   },
+   "site": "sterzing.com"
+  },
+  "9392477F053440798842C6AF0FE9C409": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/9392477F053440798842C6AF0FE9C409-giorno-dei-diavoli-a-vipiteno.html?date=2026-12-05"
+   },
+   "site": "sterzing.com"
+  },
+  "A7AAF6A7F4934524BB8A5C5867E35B27": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/A7AAF6A7F4934524BB8A5C5867E35B27-escursione-invernale-sulle-tracce-della-storia.html?date=2026-12-07"
+   },
+   "site": "sterzing.com"
+  },
+  "337FEE9951024A428DB7EA22C94E123F": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/337FEE9951024A428DB7EA22C94E123F-lungo-sentieri-silenziosi-escursione-invernale-alla-malga-freundalm.html?date=2026-12-08"
+   },
+   "site": "sterzing.com"
+  },
+  "0D9D290298F042E89C41059AFA9E2B41": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/0D9D290298F042E89C41059AFA9E2B41-curling-sulla-pista-di-pattinaggio-di-colle-isarco.html?date=2026-12-08"
+   },
+   "site": "sterzing.com"
+  },
+  "BAC9E9C423074F4781EECDEE421B6B26": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/BAC9E9C423074F4781EECDEE421B6B26-fiaccolata-nella-citta-piu-al-nord-d-italia.html?date=2026-12-08"
+   },
+   "site": "sterzing.com"
+  },
+  "33829A812FD74021987C5CC1B432E637": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/33829A812FD74021987C5CC1B432E637-magico-viaggio-alla-scoperta-di-campo-trens-passeggiata-con-fiaccole-a-stilves.html?date=2026-12-09"
+   },
+   "site": "sterzing.com"
+  },
+  "74BCFFCB3BB04865ABEAE93D11772936": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/74BCFFCB3BB04865ABEAE93D11772936-canzoni-di-natale-dei-bambini-dell-asilo.html?date=2026-12-10"
+   },
+   "site": "sterzing.com"
+  },
+  "5F60C31D7E07486F99A05FC9652BDC0F": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/5F60C31D7E07486F99A05FC9652BDC0F-come-una-volta-una-suggestiva-fiaccolata-natalizia.html?date=2026-12-10"
+   },
+   "site": "sterzing.com"
+  },
+  "64DC20AE25C64C5789CB9A1045311320": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/64DC20AE25C64C5789CB9A1045311320-pattinaggio-notturno-giovedi.html?date=2026-12-10"
+   },
+   "site": "sterzing.com"
+  },
+  "93E9EEF340A84D7DB6716ED87CE8FA44": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/93E9EEF340A84D7DB6716ED87CE8FA44-teatro-stabile-di-bolzano-il-giorno-in-cui-mio-padre-mi-ha-insegnato-ad.html?date=2026-12-10"
+   },
+   "site": "sterzing.com"
+  },
+  "346421555B3648579FF451FDF071150A": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/346421555B3648579FF451FDF071150A-filmclub-vipiteno-schoene-seelen.html?date=2026-12-11"
+   },
+   "site": "sterzing.com"
+  },
+  "F1ABCB66FD26491599E619F49EB8AB22": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/F1ABCB66FD26491599E619F49EB8AB22-ski-day-ladurns.html?date=2026-12-12"
+   },
+   "site": "sterzing.com"
+  },
+  "8F17C88DB9704A36BB6EAFA450D0E0EA": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/8F17C88DB9704A36BB6EAFA450D0E0EA-concerto-di-natale-del-coro-cima-bianca-nella-chiesa-dello-spirito-santo.html?date=2026-12-12"
+   },
+   "site": "sterzing.com"
+  },
+  "4F807829D7ED421AA65850170E565703": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/4F807829D7ED421AA65850170E565703-concerto-comunitario-jugend-brass-band-holzblasorchester-wipptal.html?date=2026-12-12"
+   },
+   "site": "sterzing.com"
+  },
+  "0399E2B0E597404B83B54EC8F00DEBB7": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/0399E2B0E597404B83B54EC8F00DEBB7-al-ritmo-dell-inverno-alla-scoperta-dello-ski-di-fondo-classico.html?date=2026-12-14"
+   },
+   "site": "sterzing.com"
+  },
+  "1D7CC90EE6FD4DE2A5601AD1BE50390B": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/1D7CC90EE6FD4DE2A5601AD1BE50390B-visita-della-torre-parrocchiale-con-campanile.html?date=2026-12-15"
+   },
+   "site": "sterzing.com"
+  },
+  "45B1AE61420346129858BFB467E7A40B": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/45B1AE61420346129858BFB467E7A40B-teatro-stabile-di-bolzano-cenerentola-una-storia-italiana.html?date=2026-12-16"
+   },
+   "site": "sterzing.com"
+  },
+  "8D79B812D1D24BB6A5DD3D5DBCD61E12": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/8D79B812D1D24BB6A5DD3D5DBCD61E12-bibis-libri-per-la-primissima-infanzia.html?date=2026-12-17"
+   },
+   "site": "sterzing.com"
+  },
+  "B2641D29D9D04E31B8CAEB628CFA6704": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/B2641D29D9D04E31B8CAEB628CFA6704-natale-alpino-concerto-della-fanfara-della-brigata-alpina-julia.html?date=2026-12-17"
+   },
+   "site": "sterzing.com"
+  },
+  "85B61E9967B343F1958183B033EBC3C3": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/85B61E9967B343F1958183B033EBC3C3-filmclub-sterzing-circolo-arci-vipiteno-il-rumore-delle-cose-nuove.html?date=2026-12-17"
+   },
+   "site": "sterzing.com"
+  },
+  "DE44F71E789543388B668C1DB8766FF1": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/DE44F71E789543388B668C1DB8766FF1-filmclub-sterzing-circolo-arci-vipiteno-shaun-vita-da-pecora.html?date=2026-12-18"
+   },
+   "site": "sterzing.com"
+  },
+  "20B188D0B5684B7DB22D214E89B6FE1A": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/20B188D0B5684B7DB22D214E89B6FE1A-filmclub-vipiteno-frau-winkler-verlaesst-das-haus.html?date=2026-12-18"
+   },
+   "site": "sterzing.com"
+  },
+  "DEE69CB452184EB4B75E9F6A8D9B2481": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/DEE69CB452184EB4B75E9F6A8D9B2481-fiaba-invernale-a-colle-isarco.html?date=2026-12-19"
+   },
+   "site": "sterzing.com"
+  },
+  "96A5A03851994BD7B49BB4CE5DB97F13": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/96A5A03851994BD7B49BB4CE5DB97F13-concerto-di-beneficenza-natale-a-vipiteno.html?date=2026-12-20"
+   },
+   "site": "sterzing.com"
+  },
+  "EE28452F65C54A4792D6227CE3EC2576": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/EE28452F65C54A4792D6227CE3EC2576-escursione-guidata-con-le-ciaspole-a-val-di-fleres.html?date=2026-12-23"
+   },
+   "site": "sterzing.com"
+  },
+  "6F87765A81A244C19C849C21C6B54D93": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/6F87765A81A244C19C849C21C6B54D93-un-momento-per-respirare-escursione-invernale-in-fondo-valle-a-racines.html?date=2026-12-23"
+   },
+   "site": "sterzing.com"
+  },
+  "948A1C002FE64928A815E80B664B0860": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/948A1C002FE64928A815E80B664B0860-canti-di-natale-del-mgv-e-del-gruppo-degli-strumentisti-della-banda-musicale.html?date=2026-12-24"
+   },
+   "site": "sterzing.com"
+  },
+  "44B6A7B9711C43ACBEF3CEADDD81DEF9": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/44B6A7B9711C43ACBEF3CEADDD81DEF9-slittata-notturna-alla-malga-allriss.html?date=2026-12-29"
+   },
+   "site": "sterzing.com"
+  },
+  "13F2331ED5B24F07846E87C4D1E1B52D": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/13F2331ED5B24F07846E87C4D1E1B52D-escursione-con-le-ciaspole-sul-monte-cavallo.html?date=2026-12-31"
+   },
+   "site": "sterzing.com"
+  },
+  "73E160D413294C6E912D54ED548BA4AC": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/73E160D413294C6E912D54ED548BA4AC-silvesterparty-in-piazza-citta.html?date=2026-12-31"
+   },
+   "site": "sterzing.com"
+  },
+  "F47CF4CDC0C6441892C6EF792D376F5C": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/F47CF4CDC0C6441892C6EF792D376F5C-concerto-di-capodanno-2027-con-l-ensemble-walzerklang.html?date=2027-01-01"
+   },
+   "site": "sterzing.com"
+  },
+  "966256511C554793A58B76E482AB8086": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/966256511C554793A58B76E482AB8086-avventurosa-fiaccolata-sul-monte-cavallo-seguita-da-divertimento-in-slittino.html?date=2027-01-01"
+   },
+   "site": "sterzing.com"
+  },
+  "5E40C2E44DAC4B5CA86DC76C39E3A27E": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/5E40C2E44DAC4B5CA86DC76C39E3A27E-ciaspolata-nel-meraviglioso-paesaggio-invernale-in-val-di-vizze.html?date=2027-01-05"
+   },
+   "site": "sterzing.com"
+  },
+  "C9ED79C96C5D4E60B30686FB3629CFC5": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/C9ED79C96C5D4E60B30686FB3629CFC5-storie-invernali-di-boscaioli-fiaccolata-sulle-tracce-di-un-antico-mestiere.html?date=2027-01-07"
+   },
+   "site": "sterzing.com"
+  },
+  "40DBC9E09E3647EF9E13DC7FB82C227E": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/40DBC9E09E3647EF9E13DC7FB82C227E-baciati-dalla-natura-invernale-escursione-con-le-ciaspole-al-passo-giovo.html?date=2027-01-12"
+   },
+   "site": "sterzing.com"
+  },
+  "24672BC9ABFC4BA58688D8B3F42429EC": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/24672BC9ABFC4BA58688D8B3F42429EC-in-forma-durante-l-inverno-crea-il-tuo-unguento-naturale-e-scopri-la-forza-del.html?date=2027-01-12"
+   },
+   "site": "sterzing.com"
+  },
+  "B9B56C08B62B4FD19D40A2D34A3B98A2": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/B9B56C08B62B4FD19D40A2D34A3B98A2-divertimento-nei-rifugi-nel-comprensorio-sciistico-racines-giovo.html?date=2027-01-15"
+   },
+   "site": "sterzing.com"
+  },
+  "3F5341EB9BBE411A822EB858BEAAA4BB": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/3F5341EB9BBE411A822EB858BEAAA4BB-un-momento-per-respirare-escursione-invernale-in-fondo-valle-a-racines.html?date=2027-01-20"
+   },
+   "site": "sterzing.com"
+  },
+  "E54354ACF34E4359B4684A8906C43185": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/E54354ACF34E4359B4684A8906C43185-teatro-stabile-di-bolzano-autoritratto.html?date=2027-01-20"
+   },
+   "site": "sterzing.com"
+  },
+  "7FB496D35E964CA58AFCC0EF3209F0E8": {
+   "loc": {
+    "de": "https://www.sterzing.com/de/events/alle-veranstaltungen/veranstaltungskalender/7FB496D35E964CA58AFCC0EF3209F0E8-auffuehrung-geschichten-die-das-herz-beruehren.html?date=2026-12-04"
+   },
+   "site": "sterzing.com"
+  },
+  "DBCB64BC7F8E4BB88DB0A3E1EBEAE338": {
+   "loc": {
+    "de": "https://www.sterzing.com/de/events/alle-veranstaltungen/veranstaltungskalender/DBCB64BC7F8E4BB88DB0A3E1EBEAE338-herz-l-morkt.html?date=2026-12-19"
+   },
+   "site": "sterzing.com"
+  },
+  "AB2842CBEFA3479C8949B4984179B1CD": {
+   "loc": {
+    "en": "https://www.sterzing.com/en/events/all-events/event-calendar/AB2842CBEFA3479C8949B4984179B1CD-european-sport-luge-championships-in-jaufental-valley.html?date=2027-01-29"
+   },
+   "site": "sterzing.com"
+  },
+  "308F8609FE184887BC500F979C1BFAEE": {
+   "loc": {
+    "en": "https://www.sterzing.com/en/events/all-events/event-calendar/308F8609FE184887BC500F979C1BFAEE-high-up-to-the-huehnerspielhuette-winter-hike.html?date=2027-01-29"
+   },
+   "site": "sterzing.com"
+  },
+  "EEB1A2B2A66F4DC3876AF61A0F1A8C01": {
+   "loc": {
+    "en": "https://www.sterzing.com/en/events/all-events/event-calendar/EEB1A2B2A66F4DC3876AF61A0F1A8C01-fis-snowboard-world-cup.html?date=2027-01-30"
+   },
+   "site": "sterzing.com"
+  },
+  "A7DB9723418C4373BBED102C71059AA5": {
+   "loc": {
+    "en": "https://www.sterzing.com/en/events/all-events/event-calendar/A7DB9723418C4373BBED102C71059AA5-ibu-junior-cup.html?date=2027-02-02"
+   },
+   "site": "sterzing.com"
+  },
+  "8287C9193ABE4AE28DF1EFE979FAD4A8": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/8287C9193ABE4AE28DF1EFE979FAD4A8-spettacolo-teatrale-frida-viva-la-vida.html?date=2027-01-22"
+   },
+   "site": "sterzing.com"
+  }
+ },
+ "odh-EC82D387": {
+  "loc": {
+   "en": "https://www.sterzing.com/en/events/top-events/christmas-market-sterzing.html"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ }
+}
