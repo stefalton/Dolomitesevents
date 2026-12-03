@@ -755,6 +755,534 @@
     "it": "https://www.gsieser-tal.com/it/eventi/E4C1337B788945A0AAAB79AE0FF1D26D-sci-di-fondo-classico-imparare-le-basi-sulle-piste-da-fondo-della-val-casies.html?date=2026-12-07"
    },
    "site": "gsieser-tal.com"
+  },
+  "18E1B8CA55954E4386C0864E078205E1": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/18E1B8CA55954E4386C0864E078205E1-sci-di-fondo-skating-imparare-le-basi-sulle-piste-da-fondo-della-val-casies.html?date=2026-12-07"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "B0998229B6B14A42BF58D87B21777DE1": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/B0998229B6B14A42BF58D87B21777DE1-esperienza-con-le-ciaspole-alla-scoperta-dell-inverno-in-tutta-tranquilita.html?date=2026-12-08"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "CD8B6A50AF314EC6B18036263738A66D": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/CD8B6A50AF314EC6B18036263738A66D-canti-d-avvento-a-colle-un-tempo-meraviglioso.html?date=2026-12-08"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "75704593E121401CA199F952205BA992": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/75704593E121401CA199F952205BA992-sci-fondo-classico-perfezionare-la-tecnica-sulle-piste-fondo-della-val-casies.html?date=2026-12-09"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "0D3F27C3CE254EC58D14323817EBD66F": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/0D3F27C3CE254EC58D14323817EBD66F-sci-fondo-skating-perfezionare-la-tecnica-sulle-piste-da-fondo-della-val-casies.html?date=2026-12-09"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "ADDCD07DA5684C9CA6762F7B60B3AE0C": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/ADDCD07DA5684C9CA6762F7B60B3AE0C-con-le-ciaspole-in-val-casies-malghe-caratteristiche-e-vista-dolomiti.html?date=2026-12-10"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "F81C7DF93E214B3DB1C8FEE9BC25DD51": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/F81C7DF93E214B3DB1C8FEE9BC25DD51-sci-di-fondo-classico-affinare-la-tecnica-sulle-piste-da-fondo-della-val-casies.html?date=2026-12-11"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "A4E8656F2B9948F594E2DFF8B22FC1D9": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/A4E8656F2B9948F594E2DFF8B22FC1D9-parco-faunistico-reierhof-in-val-casies.html?date=2026-12-11"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "5ADA3F81C1A7452E8CED4F7158BD15D1": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/5ADA3F81C1A7452E8CED4F7158BD15D1-sci-di-fondo-skating-affinare-la-tecnica-sulle-piste-da-fondo-della-val-casies.html?date=2026-12-11"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "FEB3C8BC0B634859A46A28286CF55691": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/FEB3C8BC0B634859A46A28286CF55691-avvento-a-s-martino-in-val-casies.html?date=2026-12-11"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "BE00A1B6B94D43269CE171152E6F3524": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/BE00A1B6B94D43269CE171152E6F3524-romanticismo-invernale-a-monguelfo-luce-delle-lanterne-falo-magia.html?date=2026-12-11"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "112FC2EB6D344D7BA73CE2F349599D16": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/112FC2EB6D344D7BA73CE2F349599D16-slitte-trainate-dai-cavalli-in-val-casies.html?date=2026-12-23"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "34A23DB8716B440A9F93C2C712B94431": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/34A23DB8716B440A9F93C2C712B94431-sci-notturno-di-fondo-in-val-casies.html?date=2026-12-26"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "99832C6B2D554206BCC9B132268B5A89": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/99832C6B2D554206BCC9B132268B5A89-magia-d-inverno-al-castel-welsperg-segui-le-stelle.html?date=2026-12-27"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "0C3D9308B83B4572B9C3F74D4DEDD65C": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/0C3D9308B83B4572B9C3F74D4DEDD65C-tradizionale-sfilata-con-le-fiaccole-a-monguelfo.html?date=2026-12-31"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "BB6EA61A821A450F9DF5D128CD4755DA": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/BB6EA61A821A450F9DF5D128CD4755DA-ski-show-party-a-tesido.html?date=2026-12-31"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "03C076A9089149D1B5B703A647C74A52": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/03C076A9089149D1B5B703A647C74A52-sagra-keila-kirschta-in-val-casies.html"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "7ACC946AC60C4658984DB7FEE5A85EB9": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/7ACC946AC60C4658984DB7FEE5A85EB9-tradizionale-mercato-annuale-della-val-casies-gsiesa-marschtl.html"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "8FB0639D28384F98894DE53497692145": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/8FB0639D28384F98894DE53497692145-transumanza-originale-con-sagra-obotola-kirschta-in-val-casies.html"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "36A67D764153CF2EA61422A0EE152156": {
+   "loc": {
+    "it": "https://www.antholzertal.com/antholzertal/PLANEN%20%26%20BUCHEN/Events/2024_Wisthaler%20Harald/image-thumb__33890__maxwidth_auto_36a67d764153cf2ea61422a0ee152156/%C2%A9wisthaler.com_24_01_TV_Antholzertal__HW83802.jpg"
+   },
+   "site": "antholzertal.com"
+  },
+  "739BA68E617DE17D2EAE80018ACE4DC8": {
+   "loc": {
+    "it": "https://www.antholzertal.com/antholzertal/PLANEN%20%26%20BUCHEN/Events/2024_Wisthaler%20Harald/image-thumb__33922__maxwidth_auto_739ba68e617de17d2eae80018ace4dc8/%C2%A9wisthaler.com_24_01_TV_Antholzertal__HW85312.jpg"
+   },
+   "site": "antholzertal.com"
+  },
+  "BFB64E726CD5C0973CAFDF12F574F8E7": {
+   "loc": {
+    "it": "https://www.antholzertal.com/antholzertal/WASSER/M%C3%BChlenweg%20Tr%C3%A4nkabachl/2025_Plaickner%20Josef/image-thumb__51848__maxwidth_auto_bfb64e726cd5c0973cafdf12f574f8e7/2025_Wasserwaldile%20und%20Tr%C3%A4nkabachl%20%28c%29%20Josef%20Plaickner%20_%20Archiv%20Tourist%20Info%20Antholzertal_7.jpg"
+   },
+   "site": "antholzertal.com"
+  },
+  "0EFC09DFB1A941DF9294C65DE852EB50": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-0EFC09DFB1A941DF9294C65DE852EB50-magia-dell-avvento-a-predoi.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "1DD480BAFDCF420D87193D8EA43DD270": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-1DD480BAFDCF420D87193D8EA43DD270-avvento-a-san-giovanni.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "01A9282AB8FE47C48538C959727EAEC7": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-01A9282AB8FE47C48538C959727EAEC7-molini-il-villaggio-dell-avvento.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "D1028311F30246D1B31D1A648903F7BA": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-D1028311F30246D1B31D1A648903F7BA-concerto-natalizio.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "3ED6A93558CF4A76B96C06A84730BEB8": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-3ED6A93558CF4A76B96C06A84730BEB8-concerto-di-capodanno.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "5CC66BD0EF87432CB66F4C446A2C5CFB": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-5CC66BD0EF87432CB66F4C446A2C5CFB-paese-dei-presepi-lutago.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "227529B18A2542D4AFF268A8FFF60BAA": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-227529B18A2542D4AFF268A8FFF60BAA-nena-mountain-open-air-klausberg.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "93F632D150774D93A6F90032E6735876": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-93F632D150774D93A6F90032E6735876-museo-mineralogico-09-30-12-00-e-15-00-18-00.html?date=2026-12-04"
+   },
+   "site": "ahrntal.com"
+  },
+  "B759D7C842084DD59FBE83C9CA15489E": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-B759D7C842084DD59FBE83C9CA15489E-gratis-degustazione-di-speck.html?date=2026-12-04"
+   },
+   "site": "ahrntal.com"
+  },
+  "D4165933906D479F8752F8331FBFAE22": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-D4165933906D479F8752F8331FBFAE22-taufra-xmas-sessions.html?date=2026-12-04"
+   },
+   "site": "ahrntal.com"
+  },
+  "52C0E8CF1174488B8B2DEC8874FD208D": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-52C0E8CF1174488B8B2DEC8874FD208D-guest-pass-facile-ciaspolata-a-casere.html?date=2026-12-05"
+   },
+   "site": "ahrntal.com"
+  },
+  "CBDF77DABC774D2393DA58EFC4937928": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-CBDF77DABC774D2393DA58EFC4937928-grande-mostra-dei-presepi-nel-stoanehaus.html?date=2026-12-05"
+   },
+   "site": "ahrntal.com"
+  },
+  "E5BCC28A4BB443DEA3CAEDBFD0CA8976": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-E5BCC28A4BB443DEA3CAEDBFD0CA8976-avvento-a-tures-la-foresta-incantata-alla-cascata-del-rio-riva.html?date=2026-12-05"
+   },
+   "site": "ahrntal.com"
+  },
+  "159FA25413304E9C9576610229088A09": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-159FA25413304E9C9576610229088A09-grande-sfilata-dei-krampus.html?date=2026-12-05"
+   },
+   "site": "ahrntal.com"
+  },
+  "057A68717F3A7CDC5AE96B728F9F895A": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/vacanze/musei-attrazioni/rid-057A68717F3A7CDC5AE96B728F9F895A-p-maranatha-volkskunst-krippen-museum.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "D84D90DB7E324A3A9B70C2D1231765BF": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/vacanze/musei-attrazioni/rid-D84D90DB7E324A3A9B70C2D1231765BF-p-mineralienmuseum-mineralien-shop.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "5722A789F6964BCB8C179BCDCF879870": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-5722A789F6964BCB8C179BCDCF879870-guest-pass-passeggiata-notturna-al-castel-taufers.html?date=2026-12-07"
+   },
+   "site": "ahrntal.com"
+  },
+  "4165C1F2CD244CA3B1C888E1EB00D04C": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-4165C1F2CD244CA3B1C888E1EB00D04C-guest-pass-breve-lezione-di-tiro-col-fucile.html?date=2026-12-08"
+   },
+   "site": "ahrntal.com"
+  },
+  "03856FF638B34FF5BAB26FBAC205EB57": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-03856FF638B34FF5BAB26FBAC205EB57-guest-pass-stock-sport.html?date=2026-12-08"
+   },
+   "site": "ahrntal.com"
+  },
+  "053909F76F2D4077A18B68C539AB29AB": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-053909F76F2D4077A18B68C539AB29AB-guest-pass-arrampicata-su-ghiaccio-a-riva.html?date=2026-12-09"
+   },
+   "site": "ahrntal.com"
+  },
+  "0CE3BC005546477DB09D5BFFD08D2AB8": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-0CE3BC005546477DB09D5BFFD08D2AB8-guest-pass-ciaspolata-guidata-alla-malga-stegeralm.html?date=2026-12-10"
+   },
+   "site": "ahrntal.com"
+  },
+  "C6AE29740DAB4F198E70274CDFC0B348": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-C6AE29740DAB4F198E70274CDFC0B348-notte-di-san-silvestro-a-casere.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "DB91ED978794433B8904EB02FAD32F24": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-DB91ED978794433B8904EB02FAD32F24-tempi-sacri-canti-testi-storie-con-alfred-e-mair.html?date=2026-12-07"
+   },
+   "site": "ahrntal.com"
+  },
+  "BF03DB6519C147808C24CB2617DAAFC1": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-BF03DB6519C147808C24CB2617DAAFC1-serata-in-slittino-a-san-giovanni.html?date=2026-12-07"
+   },
+   "site": "ahrntal.com"
+  },
+  "B4BEF06F1DE845B0AECD05EA0DE09BF9": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-B4BEF06F1DE845B0AECD05EA0DE09BF9-giro-in-slitta-trainata-da-cavalli-presso-l-obergruberhof.html?date=2026-12-08"
+   },
+   "site": "ahrntal.com"
+  },
+  "AB71E728F08046C28A85F06FF10DF8C6": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-AB71E728F08046C28A85F06FF10DF8C6-visita-al-museo-della-lana-si-creano-degli-oggettini-in-feltro.html?date=2026-12-08"
+   },
+   "site": "ahrntal.com"
+  },
+  "10A222D74F944A5C92B75B4D64AC5A99": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-10A222D74F944A5C92B75B4D64AC5A99-concerto-d-avvento.html?date=2026-12-08"
+   },
+   "site": "ahrntal.com"
+  },
+  "1DF84DB76DE44A3190D2764A05888C55": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-1DF84DB76DE44A3190D2764A05888C55-mercatino-agricolo-artigianale.html?date=2026-12-10"
+   },
+   "site": "ahrntal.com"
+  },
+  "5C8572669387494DAA7DBEC4670B1EC1": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-5C8572669387494DAA7DBEC4670B1EC1-guest-pass-sapori-autentici-della-valle-aurina-cottura-del-pane.html?date=2026-12-11"
+   },
+   "site": "ahrntal.com"
+  },
+  "E96BA1DB36114626A1750B686B2A8CD7": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-E96BA1DB36114626A1750B686B2A8CD7-avvento-a-cadipietra.html?date=2026-12-12"
+   },
+   "site": "ahrntal.com"
+  },
+  "960DEB357C5341518996F18E08E31F64": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-960DEB357C5341518996F18E08E31F64-guest-pass-sci-di-fondo-corso-di-prova.html?date=2026-12-12"
+   },
+   "site": "ahrntal.com"
+  },
+  "F6C66E5F9EAC4B378F666252D43D68DF": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-F6C66E5F9EAC4B378F666252D43D68DF-concerto-d-avvento.html?date=2026-12-12"
+   },
+   "site": "ahrntal.com"
+  },
+  "54534105E2E4458D89513088C02821EF": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-54534105E2E4458D89513088C02821EF-mostra-di-presepi.html?date=2026-12-13"
+   },
+   "site": "ahrntal.com"
+  },
+  "263B2259720C433ABC9224115AC2A870": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-263B2259720C433ABC9224115AC2A870-mercato-a-campo-tures.html?date=2026-12-15"
+   },
+   "site": "ahrntal.com"
+  },
+  "F8AA472DC2DF41D394D419AD494C8A71": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-F8AA472DC2DF41D394D419AD494C8A71-musica-dal-vivo-presso-la-malga-busegge-alm-e-slittata-notturna.html?date=2026-12-16"
+   },
+   "site": "ahrntal.com"
+  },
+  "637E2E7CD1D14EC7812345A34E74B7B8": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-637E2E7CD1D14EC7812345A34E74B7B8-guest-pass-highlight-aria-di-natale-e-profumo-di-biscotti.html?date=2026-12-17"
+   },
+   "site": "ahrntal.com"
+  },
+  "E39468198AC74A9CA3709F630899999D": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-E39468198AC74A9CA3709F630899999D-klausberg-serata-di-scialpinismo.html?date=2026-12-17"
+   },
+   "site": "ahrntal.com"
+  },
+  "66999246B28A478F982BF0CC37DBDCFC": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-66999246B28A478F982BF0CC37DBDCFC-concerto-d-avvento.html?date=2026-12-19"
+   },
+   "site": "ahrntal.com"
+  },
+  "6D93735A99024877AA860A5E4AB0A4EC": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-6D93735A99024877AA860A5E4AB0A4EC-mostra-dei-presepi.html?date=2026-12-20"
+   },
+   "site": "ahrntal.com"
+  },
+  "9FC11E6621554C2EA08F6530896D04D4": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-9FC11E6621554C2EA08F6530896D04D4-musikultur-taufers-concerto-d-avvento.html?date=2026-12-20"
+   },
+   "site": "ahrntal.com"
+  },
+  "C7F139D87F424054BF834994055D0F2C": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-C7F139D87F424054BF834994055D0F2C-klausberg-slittata-notturna.html?date=2026-12-22"
+   },
+   "site": "ahrntal.com"
+  },
+  "9B19903A6CB449559388CAD6D1AA6C68": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-9B19903A6CB449559388CAD6D1AA6C68-fiaccolata-per-bambini-alla-malga-busegge-alm.html?date=2026-12-23"
+   },
+   "site": "ahrntal.com"
+  },
+  "856072E3C0D14C2B9DC116B6DA0CD33B": {
+   "loc": {
+    "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-856072E3C0D14C2B9DC116B6DA0CD33B-disco-on-ice.html?date=2026-12-23"
+   },
+   "site": "ahrntal.com"
+  },
+  "B0A52A883CC34AB3A71B78B4CE0553B2": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/rid-B0A52A883CC34AB3A71B78B4CE0553B2-guest-pass-nachtwanderung-zur-burg-taufers-mit-burgfuehrung.html?date=2026-12-07"
+   },
+   "site": "ahrntal.com"
+  },
+  "919DABF9EB3E4190BFB07141AA3C1EDE": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/rid-919DABF9EB3E4190BFB07141AA3C1EDE-graukaesefest.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "70B79BA1C939437E82EF1EDCE672D08D": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-70B79BA1C939437E82EF1EDCE672D08D-g-tauernalm.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "531C83697C0311D3AF4D00105A6765B5": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-531C83697C0311D3AF4D00105A6765B5-g-kristallalm.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "56FC7C1539CB1AC08EDABE51355C8CE6": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-56FC7C1539CB1AC08EDABE51355C8CE6-g-kehreralm.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "C58391BF97C111D1924D00805A150B0B": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-C58391BF97C111D1924D00805A150B0B-g-bizat-huette.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "6250B8342B7A416BB2AE0140B164F7BD": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-6250B8342B7A416BB2AE0140B164F7BD-g-stallila-jausenstation.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "C583915397C111D1924D00805A150B0B": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-C583915397C111D1924D00805A150B0B-g-daimer-huette.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "C5838D5397C111D1924D00805A150B0B": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-C5838D5397C111D1924D00805A150B0B-g-almdiele-restaurant-pizzeria.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "C583905497C111D1924D00805A150B0B": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-C583905497C111D1924D00805A150B0B-g-schoenberg-restaurant-pizzeria.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "CCC4146ADA224E236917DDA59012DB4A": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-CCC4146ADA224E236917DDA59012DB4A-g-schnaidaleachn-restaurant-bar.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "C583907B97C111D1924D00805A150B0B": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-C583907B97C111D1924D00805A150B0B-g-riesa-alm.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "1BEE3F4C538EEBACF1D28D451B4E2B33": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-1BEE3F4C538EEBACF1D28D451B4E2B33-g-stochas-restaurant-bar.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "07D444C47B340E9EAAB8DF67A388F971": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/alle-gastronoimebetriebe/rid-07D444C47B340E9EAAB8DF67A388F971-g-taverna-dei-cavalieri-by-tina-marcelli.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "A1AFB9DE839617C330F11C2853587561": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/highlights-top-events/ahrntaler-graukaesetage/rid-A1AFB9DE839617C330F11C2853587561-p-eggemoa-hofkaeserei.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "58F7ECDDADD22512FF292CE9E121AFA4": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/highlights-top-events/ahrntaler-graukaesetage/rid-58F7ECDDADD22512FF292CE9E121AFA4-p-goasroscht-hofladen.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "7ED15DD958EAD68A52608621A23FF0B3": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/highlights-top-events/ahrntaler-graukaesetage/rid-7ED15DD958EAD68A52608621A23FF0B3-p-hochgruberhof-hofkaeserei.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "011889E74C5C7C5DBDFB7101AB8D75F2": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/highlights-top-events/ahrntaler-graukaesetage/rid-011889E74C5C7C5DBDFB7101AB8D75F2-p-mittermair-hofkaeserei.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "8A32EA72570E109532BFE59B7F2D1CA2": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/highlights-top-events/ahrntaler-graukaesetage/rid-8A32EA72570E109532BFE59B7F2D1CA2-p-moarhof-hofkaeserei.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "BA17705E0EF6D6A4BCE42E9DCA6343F6": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/highlights-top-events/ahrntaler-graukaesetage/rid-BA17705E0EF6D6A4BCE42E9DCA6343F6-p-neuhaus-hof-hofkaeserei.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "AB464D29377548618C9D90A11FF8D069": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/highlights-top-events/ahrntaler-graukaesetage/rid-AB464D29377548618C9D90A11FF8D069-p-zz-kleinstahlhof-hofkaeserei.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "F98EE4B05B2F4C10B11A256293F6C3E0": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/mit-allen-sinnen/bedachtes-ahrntal/naturpark-rieserferner-ahrn/rid-F98EE4B05B2F4C10B11A256293F6C3E0-p-naturparkhaus-rieserferner-ahrn.html"
+   },
+   "site": "ahrntal.com"
+  },
+  "5A2969D27A964A7EB1BAA43BCE6386AB": {
+   "loc": {
+    "de": "https://www.ahrntal.com/de/urlaub-im-ahrntal/veranstaltungen/rid-5A2969D27A964A7EB1BAA43BCE6386AB-internationales-ahrntaler-holzbildhauer-symposium-in-steinhaus.html"
+   },
+   "site": "ahrntal.com"
   }
  },
  "odh-EC82D387": {
@@ -763,6 +1291,87 @@
   },
   "site": "sterzing.com",
   "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "_ultimaScansione": {
+  "natalealana.it": "2026-12-04",
+  "dreizinnen.com": "2026-12-04",
+  "klausen.it": "2026-12-04",
+  "sterzing.com": "2026-12-04",
+  "ratschings.info": "2026-12-04",
+  "gossensass.org": "2026-12-04",
+  "caldaro.info": "2026-12-04",
+  "gsieser-tal.com": "2026-12-04",
+  "kastelruth.com": "2026-12-04",
+  "olang.com": "2026-12-04",
+  "antholzertal.com": "2026-12-04",
+  "bruneck.com": "2026-12-04",
+  "kiens.bz": "2026-12-04",
+  "ahrntal.com": "2026-12-04",
+  "gitschberg-jochtal.com": "2026-12-04"
+ },
+ "odh-377152C8": {
+  "loc": {
+   "it": "https://www.dreizinnen.com/it/eventi/natale-nelle-dolomiti-mercatino-di-natale_10061"
+  },
+  "site": "dreizinnen.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-827D901A": {
+  "loc": {
+   "it": "https://www.dreizinnen.com/it/eventi/make-a-wish-2027-una-serata-tanti-sogni_32091"
+  },
+  "site": "dreizinnen.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-82A09DF3": {
+  "loc": {
+   "it": "https://www.dreizinnen.com/it/eventi/slitta-trainata-da-cavalli-al-lago-di-dobbiaco_83820"
+  },
+  "site": "dreizinnen.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-7CC3CCB8": {
+  "loc": {
+   "it": "https://www.dreizinnen.com/it/eventi/sepp-111-mostra-fotografica-nelle-haus-der-berge_57928"
+  },
+  "site": "dreizinnen.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-7DCD1CC9": {
+  "loc": {
+   "it": "https://www.dreizinnen.com/it/eventi/benvenuto-2027_24937"
+  },
+  "site": "dreizinnen.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-630BD3BD": {
+  "loc": {
+   "it": "https://www.antholzertal.com/it/eventi/nordic-ski-test-day_179924"
+  },
+  "site": "antholzertal.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-91941808": {
+  "loc": {
+   "it": "https://www.bruneck.com/it/eventi/guida-alla-citt-di-brunico-dinverno-in-lingua-tedesca_13001"
+  },
+  "site": "bruneck.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-C65FC92F": {
+  "loc": {
+   "it": "https://www.bruneck.com/it/eventi/guida-alla-citt-di-brunico-dinverno_43281"
+  },
+  "site": "bruneck.com",
+  "s": 1,
   "d": "2026-12-04"
  }
 }
