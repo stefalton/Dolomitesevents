@@ -1,1 +1,530 @@
-{}
+{
+ "odh-D76473FB": {
+  "loc": {
+   "de": "https://www.merano-suedtirol.it/de/weihnachten-in-lana/adventserlebnisse/familien-und-kinderprogramm/rid-D76473FB1AB94A0BB54679053130C41F-e-krampusumzug-in-lana.html"
+  },
+  "site": "natalealana.it",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-5E83EE9C": {
+  "loc": {
+   "de": "https://www.merano-suedtirol.it/de/weihnachten-in-lana/adventserlebnisse/familien-und-kinderprogramm/rid-5E83EE9C51E44214BC5E2A329258181A-e-nikolausumzug-mit-kleinen-krampussen.html"
+  },
+  "site": "natalealana.it",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-99CD95D6": {
+  "loc": {
+   "de": "https://www.dreizinnen.com/de/event/der-nikolaus-kommt-zum-pragser-skilift_84325"
+  },
+  "site": "dreizinnen.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-B68122DB": {
+  "loc": {
+   "it": "https://www.dreizinnen.com/it/eventi/helmjet-vip-experience_5139"
+  },
+  "site": "dreizinnen.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-568406D6": {
+  "loc": {
+   "it": "https://www.dreizinnen.com/it/eventi/proseccheria-aperitivo-lounge-chill_5189"
+  },
+  "site": "dreizinnen.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-96625651": {
+  "loc": {
+   "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/966256511C554793A58B76E482AB8086-avventurosa-fiaccolata-sul-monte-cavallo-seguita-da-divertimento-in-slittino.html?date=2027-01-01"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-1D7CC90E": {
+  "loc": {
+   "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/1D7CC90EE6FD4DE2A5601AD1BE50390B-visita-della-torre-parrocchiale-con-campanile.html?date=2026-12-15"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-BAC9E9C4": {
+  "loc": {
+   "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/BAC9E9C423074F4781EECDEE421B6B26-fiaccolata-nella-citta-piu-al-nord-d-italia.html?date=2026-12-08"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-13F2331E": {
+  "loc": {
+   "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/13F2331ED5B24F07846E87C4D1E1B52D-escursione-con-le-ciaspole-sul-monte-cavallo.html?date=2026-12-31"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-33829A81": {
+  "loc": {
+   "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/33829A812FD74021987C5CC1B432E637-magico-viaggio-alla-scoperta-di-campo-trens-passeggiata-con-fiaccole-a-stilves.html?date=2026-12-09"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-73E160D4": {
+  "loc": {
+   "en": "https://www.sterzing.com/en/events/all-events/event-calendar/73E160D413294C6E912D54ED548BA4AC-new-year-s-eve-party-in-piazza-citta.html?date=2026-12-31"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-42EC07AB": {
+  "loc": {
+   "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/42EC07ABDB4647B8AF79288F480393C6-visita-natalizia-alla-torre-delle-dodici.html?date=2026-12-04"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-0A020A2E": {
+  "loc": {
+   "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/0A020A2E518A4551935D09EF3E2C93E0-laboratorio-natalizio-per-bambini-e-pittura-del-viso.html?date=2026-12-04"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-E60A07CB": {
+  "loc": {
+   "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/E60A07CBE4EB454783675EB4D38F7999-tour-guidato-natalizio-per-vipiteno.html?date=2026-12-04"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-74BCFFCB": {
+  "loc": {
+   "en": "https://www.sterzing.com/en/events/all-events/event-calendar/74BCFFCB3BB04865ABEAE93D11772936-christmas-songs-by-the-kindergarten-children.html?date=2026-12-10"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-00C7F0DF": {
+  "loc": {
+   "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/00C7F0DF646E4418A588967F52D501F5-brani-musicali-natalizi.html?date=2026-12-04"
+  },
+  "site": "sterzing.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-337FEE99": {
+  "loc": {
+   "it": "https://www.racines.info/it/attivita-nella-natura/programma-settimanale-guidato/rid-337FEE9951024A428DB7EA22C94E123F-e-lungo-sentieri-silenziosi-escursione-invernale-alla-malga-freundalm.html"
+  },
+  "site": "ratschings.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-0399E2B0": {
+  "loc": {
+   "it": "https://www.racines.info/it/attivita-nella-natura/programma-settimanale-guidato/rid-0399E2B0E597404B83B54EC8F00DEBB7-e-al-ritmo-dell-inverno-alla-scoperta-dello-ski-di-fondo-classico.html"
+  },
+  "site": "ratschings.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-5F60C31D": {
+  "loc": {
+   "it": "https://www.racines.info/it/attivita-nella-natura/programma-settimanale-guidato/rid-5F60C31D7E07486F99A05FC9652BDC0F-e-come-una-volta-una-suggestiva-fiaccolata-natalizia.html"
+  },
+  "site": "ratschings.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-64DC20AE": {
+  "loc": {
+   "de": "https://www.gossensass.org/de/entdecke-gossensass/highlight-events/492-eislaufen-bei-nacht-donnerstagabend.html"
+  },
+  "site": "gossensass.org",
+  "s": 0.6,
+  "d": "2026-12-04"
+ },
+ "odh-E3973991": {
+  "loc": {
+   "de": "https://www.gossensass.org/de/entdecke-gossensass/highlight-events/490-eislaufen-bei-nacht-freitagsabend.html"
+  },
+  "site": "gossensass.org",
+  "s": 0.6,
+  "d": "2026-12-04"
+ },
+ "odh-749564B0": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/kleiner-bauernmarkt-im-zentrum-von-kaltern-1.html?date=05.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-A1F48E36": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/kleiner-bauernmarkt-im-zentrum-von-kaltern-1.html?date=05.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-0C6DF52F": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/nikolausmarkt-am-rottenburgerplatz.html?date=05.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-252E959B": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-0237211B": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-2DCFBB72": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-7BAFF1E7": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-8CA01786": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-B35FF344": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-9C8A0F20": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-1B14ABDB": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-29A94F44": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-9116E776": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-9D5EE15A": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-97EFFEE0": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-A4175E5A": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-C70D9B0C": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-B2EE3CBF": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-D5E4FBC2": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-8E8EE206": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-8822ED72": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-1C39FA31": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-C4A7D1BD": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-F2BA9D74": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-8CCEDB29": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-5-dezember-2026.html?date=05.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-04137E05": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-E21448A6": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-86DB4CDC": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-20E9479D": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-AA80A308": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/rostnbochtuifl-krampuslauf-2026.html?date=07.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-75704593": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/75704593E121401CA199F952205BA992-sci-fondo-classico-perfezionare-la-tecnica-sulle-piste-fondo-della-val-casies.html?date=2026-12-09"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-F81C7DF9": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/F81C7DF93E214B3DB1C8FEE9BC25DD51-sci-di-fondo-classico-affinare-la-tecnica-sulle-piste-da-fondo-della-val-casies.html?date=2026-12-11"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-18E1B8CA": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/18E1B8CA55954E4386C0864E078205E1-sci-di-fondo-skating-imparare-le-basi-sulle-piste-da-fondo-della-val-casies.html?date=2026-12-07"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-0D3F27C3": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/0D3F27C3CE254EC58D14323817EBD66F-sci-fondo-skating-perfezionare-la-tecnica-sulle-piste-da-fondo-della-val-casies.html?date=2026-12-09"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-5ADA3F81": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/5ADA3F81C1A7452E8CED4F7158BD15D1-sci-di-fondo-skating-affinare-la-tecnica-sulle-piste-da-fondo-della-val-casies.html?date=2026-12-11"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-ADDCD07D": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/ADDCD07DA5684C9CA6762F7B60B3AE0C-con-le-ciaspole-in-val-casies-malghe-caratteristiche-e-vista-dolomiti.html?date=2026-12-10"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-34A23DB8": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/34A23DB8716B440A9F93C2C712B94431-sci-notturno-di-fondo-in-val-casies.html?date=2026-12-26"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-02D9BC4C": {
+  "loc": {
+   "de": "https://www.gsieser-tal.com/de/veranstaltungen/02D9BC4C3F454128BA486B3E4D28E5E1-nikolausbesuch-und-krampus-show-in-welsberg.html?date=2026-12-05"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-112FC2EB": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/112FC2EB6D344D7BA73CE2F349599D16-slitte-trainate-dai-cavalli-in-val-casies.html?date=2026-12-23"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-B0998229": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/B0998229B6B14A42BF58D87B21777DE1-esperienza-con-le-ciaspole-alla-scoperta-dell-inverno-in-tutta-tranquilita.html?date=2026-12-08"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-BB6EA61A": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/BB6EA61A821A450F9DF5D128CD4755DA-ski-show-party-a-tesido.html?date=2026-12-31"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-BE00A1B6": {
+  "loc": {
+   "it": "https://www.gsieser-tal.com/it/eventi/BE00A1B6B94D43269CE171152E6F3524-romanticismo-invernale-a-monguelfo-luce-delle-lanterne-falo-magia.html?date=2026-12-11"
+  },
+  "site": "gsieser-tal.com",
+  "s": 0.9,
+  "d": "2026-12-04"
+ },
+ "odh-B0E0418F": {
+  "loc": {
+   "en": "https://www.olang.com/en/events/farm-experience-at-pittola-pigs-organic-quality-insights-into-farm-life_199392"
+  },
+  "site": "olang.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-7664A847": {
+  "loc": {
+   "it": "https://www.olang.com/it/eventi/lacerta-prima-passeggiata-invernale-guidata_236064"
+  },
+  "site": "olang.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-20F828C0": {
+  "loc": {
+   "de": "https://www.olang.com/de/event/snow-tubing-by-night_12610"
+  },
+  "site": "olang.com",
+  "s": 1,
+  "d": "2026-12-04"
+ }
+}
