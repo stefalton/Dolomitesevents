@@ -1,9 +1,32 @@
 {
- "valgardena-active.com": {"v": "dir", "d": "2026-12-03"},
- "altabadia.org": {"v": "dir", "d": "2026-12-03"},
- "xceed.me": {"v": "dir", "d": "2026-12-03"},
- "natalealana.it": {"v": "scan", "d": "2026-12-03", "n": "gli eventi ci sono ma li mettono non su eventi ma dentro a titoli nel menu che cambiano in base al periodo del anno, per esempio \"avento\" o capodanno\""},
- "valgardena.it": {"v": "dir", "d": "2026-12-03"},
- "eggental.com": {"v": "dir", "d": "2026-12-03"},
- "sancandido.info": {"v": "scan", "d": "2026-12-03", "n": "qui ho trovato gli eventi"}
+ "valgardena-active.com": {
+  "v": "dir",
+  "d": "2026-12-03"
+ },
+ "altabadia.org": {
+  "v": "dir",
+  "d": "2026-12-03"
+ },
+ "xceed.me": {
+  "v": "dir",
+  "d": "2026-12-03"
+ },
+ "natalealana.it": {
+  "v": "scan",
+  "d": "2026-12-03",
+  "n": "gli eventi ci sono ma li mettono non su eventi ma dentro a titoli nel menu che cambiano in base al periodo del anno, per esempio \"avento\" o capodanno\""
+ },
+ "valgardena.it": {
+  "v": "dir",
+  "d": "2026-12-03"
+ },
+ "eggental.com": {
+  "v": "dir",
+  "d": "2026-12-03"
+ },
+ "sancandido.info": {
+  "v": "scan",
+  "d": "2026-12-03",
+  "n": "Pagina eventi: https://www.dreizinnen.com/it/la-zona/localita-di-vacanze/san-candido/eventi%20san%20candido (sito Tre Cime, ogni evento ha la sua pagina /it/eventi/nome_ID)"
+ }
 }
