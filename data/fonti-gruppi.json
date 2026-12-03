@@ -1,4 +1,21 @@
 {
  "_nota": "Siti dello stesso ente: nella lista fonti compaiono come una sola riga (la chiave è il sito principale). Le coppie italiano/tedesco dello stesso evento vengono unite anche in automatico.",
- "dreizinnen.com": ["sancandido.info", "innichen.it", "dobbiaco.info", "toblach.info", "sesto.it", "sexten.it", "valledibraies.info", "pragsertal.info", "tre-cime.info", "drei-zinnen.info"]
+ "dreizinnen.com": [
+  "sancandido.info",
+  "innichen.it",
+  "dobbiaco.info",
+  "toblach.info",
+  "sesto.it",
+  "sexten.it",
+  "valledibraies.info",
+  "pragsertal.info",
+  "tre-cime.info",
+  "drei-zinnen.info"
+ ],
+ "_separati": [
+  [
+   "algund.info",
+   "forst.it"
+  ]
+ ]
 }

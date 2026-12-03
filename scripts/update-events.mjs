@@ -317,7 +317,7 @@ async function main() {
         if (!/^https?:/i.test(u)) u = "https://" + u.replace(/^\/+/, "");
         u = u.replace(/^http:/i, "https:");
         let h; try { h = new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { continue; }
-        if (!h.includes(".") || seen.has(u)) continue; seen.add(u);
+        if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h) || seen.has(u)) continue; seen.add(u);
         fonti.push({ h, u, id, t: tIt, v: e.v, p: e.p, spec: specificUrl(u), d: (e.dates?.[0]?.d) || e.per?.from || "", ev: e });
       }
       if (!seen.size) senzaFonte.push({ id, t: tIt, v: e.v, p: e.p });
@@ -405,7 +405,8 @@ async function main() {
   for (const hs of perEvento.values()) { const L = [...hs].sort(); for (const h of L) nEv[h] = (nEv[h] || 0) + 1; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const k = L[i] + " " + L[j]; pair.set(k, (pair.get(k) || 0) + 1); } }
   const best = {};
   for (const [k, n] of pair) { const [a, b] = k.split(" "); const sc = n / Math.min(nEv[a], nEv[b]); if (n < 2 || sc < 0.6) continue; for (const [x, y] of [[a, b], [b, a]]) if (!best[x] || best[x].n < n) best[x] = { y, n }; }
-  for (const [a, { y }] of Object.entries(best)) if (best[y]?.y === a && a < y) { if (!par.has(a)) par.set(a, a); if (!par.has(y)) par.set(y, y); union(a, y); }
+  const separati = new Set((gruppi._separati || []).map(([a, b]) => [a, b].sort().join(" ")));
+  for (const [a, { y }] of Object.entries(best)) if (best[y]?.y === a && a < y && !separati.has([a, y].sort().join(" "))) { if (!par.has(a)) par.set(a, a); if (!par.has(y)) par.set(y, y); union(a, y); }
   const manualMain = new Set(Object.keys(gruppi).filter(k => !k.startsWith("_")));
   // il sito principale di un gruppo: quello scritto a mano, altrimenti quello con più eventi
   const cnt = {}; for (const f of fonti) cnt[f.h] = (cnt[f.h] || 0) + 1;
