@@ -99,7 +99,7 @@ function abSlug(t) {
   return s.replace(/-+/g, "-").replace(/^-|-$/g, "");
 }
 // Il link dell'organizzatore vale solo se porta a una pagina dedicata all'evento.
-const GENERIC = /^(events?|eventi|veranstaltungen|manifestazioni|news|home|index\.html?|programm[ae]?|wochenprogramm|programma-settimanale.*|highlights?|top-events|tutte-le-manifestazioni|alle-veranstaltungen|all-events|eventi-e-esperienze|events-erlebnisse|events-experiences|calendario|kalender|calendar|agenda)$/i;
+const GENERIC = /^(events?|eventi|veranstaltungen|manifestazioni|news|home|index\.html?|programm[ae]?|wochenprogramm|weekly-program(me)?|weekly-programme|programma-settimanale.*|highlights?|top-events|tutte-le-manifestazioni|alle-veranstaltungen|all-events|eventi-e-esperienze|events-erlebnisse|events-experiences|calendario|kalender|calendar|agenda)$/i;
 const BAD_HOST = /(^|\.)(facebook\.com|instagram\.com|forms\.gle|docs\.google\.com|feverup\.com|wa\.me|linktr\.ee|youtube\.com|tiktok\.com)$/i;
 function specificUrl(u) {
   try {
