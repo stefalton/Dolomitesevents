@@ -437,11 +437,13 @@ async function main() {
     }
     const scanEnd = Date.now() + 7 * 60 * 1000;
     log(`Scansione siti locali: ${sites.map(x => x.main).join(", ")}`);
-    stats.scan = await scanSites({ sites, candidates, saved: scanSaved, timeLeft: () => Date.now() < scanEnd, log, today: T });
+    const idLinks = scanSaved._perCodice || (scanSaved._perCodice = {});
+    stats.scan = await scanSites({ sites, candidates, saved: scanSaved, idLinks, timeLeft: () => Date.now() < scanEnd, log, today: T });
     // applica i link trovati (anche quelli delle notti precedenti)
     let applied = 0;
     for (const e of final) {
-      const sv = scanSaved[e.id]; if (!sv || e.src?.loc) continue;
+      const byId = e.src?.lts && idLinks[e.src.lts.replace(/-/g, "").toUpperCase()];
+      const sv = byId ? { ...byId, s: "id" } : scanSaved[e.id]; if (!sv || e.src?.loc) continue;
       e.src = { ...(e.src || {}), loc: sv.loc, n: sv.site, u: Object.values(sv.loc)[0] }; delete e.src.lt; applied++;
     }
     stats.scanApplicati = applied;

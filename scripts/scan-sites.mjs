@@ -49,6 +49,21 @@ function datesIn(s, year) {
   return out;
 }
 
+// data scritta nel link stesso (?date=05.12.2026 oppure "am-4-dezember-2026", "10-dicembre-2026")
+const MESI = { gennaio: 1, januar: 1, january: 1, febbraio: 2, februar: 2, february: 2, marzo: 3, maerz: 3, marz: 3, march: 3, aprile: 4, april: 4, maggio: 5, mai: 5, may: 5, giugno: 6, juni: 6, june: 6, luglio: 7, juli: 7, july: 7, agosto: 8, august: 8, settembre: 9, september: 9, ottobre: 10, oktober: 10, october: 10, novembre: 11, november: 11, dicembre: 12, dezember: 12, december: 12 };
+function linkDate(u, year) {
+  const out = new Set();
+  try {
+    const x = new URL(u);
+    for (const v of x.searchParams.values()) for (const d of datesIn(v, year)) out.add(d);
+    const p = norm(decodeURIComponent(x.pathname));
+    const re = /(\d{1,2})[-_.](gennaio|januar|january|febbraio|februar|february|marzo|maerz|marz|march|aprile|april|maggio|mai|may|giugno|juni|june|luglio|juli|july|agosto|august|settembre|september|ottobre|oktober|october|novembre|november|dicembre|dezember|december)(?:[-_.](\d{4}))?/g;
+    let m; while ((m = re.exec(p))) out.add(`${m[3] || year}-${String(MESI[m[2]]).padStart(2, "0")}-${String(+m[1]).padStart(2, "0")}`);
+  } catch {}
+  return out;
+}
+const LTS_ID = /([0-9A-F]{32})/i;
+
 function extract(html, base, host) {
   const links = [];
   const re = /<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
@@ -73,7 +88,7 @@ function extract(html, base, host) {
  * @param {Function} o.timeLeft
  * @param {Function} o.log
  */
-export async function scanSites({ sites, candidates, saved, timeLeft, log, today }) {
+export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLeft, log, today }) {
   const year = +today.slice(0, 4);
   const report = [];
   for (const site of sites) {
@@ -95,7 +110,7 @@ export async function scanSites({ sites, candidates, saved, timeLeft, log, today
         let p; try { p = new URL(l.u); } catch { continue; }
         const path = decodeURIComponent(p.pathname);
         const last = path.split("/").filter(Boolean).at(-1) || "";
-        const isDetail = EVENT_PATH.test(path) && (/[_-]\d{3,}(\.html?)?$/.test(last) || (last.split(/[-_]/).length >= 3 && !LIST_WORDS.test(last.replace(/\.(html?)$/, "")))) ;
+        const isDetail = LTS_ID.test(path) || EVENT_PATH.test(path) && (/[_-]\d{3,}(\.html?)?$/.test(last) || (last.split(/[-_]/).length >= 3 && !LIST_WORDS.test(last.replace(/\.(html?)$/, "")))) ;
         if (isDetail) {
           const prev = found.get(l.u);
           const t = BAD_TEXT.test(l.t) ? "" : l.t;
@@ -109,15 +124,19 @@ export async function scanSites({ sites, candidates, saved, timeLeft, log, today
     }
     // abbinamento
     let matched = 0, ambigui = 0;
-    const links = [...found.entries()].map(([u, v]) => ({ u, t: v.t, ctx: v.ctx, lang: langOf(u), sw: slugWords(u), tw: words(v.t), dates: datesIn(v.ctx, year) }));
+    const links = [...found.entries()].map(([u, v]) => ({ u, t: v.t, ctx: v.ctx, lang: langOf(u), sw: slugWords(u), tw: words(v.t), dates: datesIn(v.ctx, year), own: linkDate(u, year), lts: (decodeURIComponent(u).match(LTS_ID) || [])[1]?.toUpperCase() }));
+    // 1) link che contengono il codice ufficiale dell'evento: abbinamento sicuro, per qualsiasi evento
+    for (const l of links) if (l.lts && !idLinks[l.lts]) idLinks[l.lts] = { loc: { [l.lang || "it"]: l.u }, site: site.main };
     for (const c of cands) {
       if (c.hasLink) continue;
       const tws = c.titles.filter(Boolean).map(words);
       const scored = [];
       for (const l of links) {
+        if (l.lts) continue; // già abbinati per codice
+        if (l.own.size && ![...l.own].some(d => c.dates.has(d))) continue; // il link è per un altro giorno
         let s = 0;
         for (const w of tws) s = Math.max(s, jacc(w, l.tw), jacc(w, l.sw), 0.9 * cover(w, l.sw) * (w.size >= 2 ? 1 : 0.5));
-        if (s >= 0.5) scored.push({ l, s, dateOk: [...l.dates].some(d => c.dates.has(d)) });
+        if (s >= 0.5) scored.push({ l, s, dateOk: [...l.own].some(d => c.dates.has(d)) || [...l.dates].some(d => c.dates.has(d)) });
       }
       if (!scored.length) continue;
       scored.sort((a, b) => (b.dateOk - a.dateOk) || (b.s - a.s));
@@ -130,7 +149,8 @@ export async function scanSites({ sites, candidates, saved, timeLeft, log, today
         matched++;
       } else if (strong) ambigui++;
     }
-    report.push(`${site.main}: ${pages} pagine lette, ${found.size} pagine evento trovate, ${matched} eventi collegati su ${cands.filter(c => !c.hasLink).length} senza link${ambigui ? `, ${ambigui} incerti` : ""}${blocked ? `, BLOCCATO (${blocked})` : errors ? `, ${errors} pagine non lette` : ""}`);
+    const nId = links.filter(l => l.lts).length;
+    report.push(`${site.main}: ${pages} pagine lette, ${found.size} pagine evento trovate${nId ? ` (${nId} con codice ufficiale)` : ""}, ${matched} eventi collegati su ${cands.filter(c => !c.hasLink).length} senza link${ambigui ? `, ${ambigui} incerti` : ""}${blocked ? `, BLOCCATO (${blocked})` : errors ? `, ${errors} pagine non lette` : ""}`);
     log(report.at(-1));
   }
   return report;
