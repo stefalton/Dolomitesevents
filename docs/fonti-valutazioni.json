@@ -67,5 +67,15 @@
   "v": "lts",
   "d": "2026-12-03",
   "n": "per gli eventi che iniziano con il sito \"algund.info\" usa suedtirol.info. quelli con forst dovrebbero andare bene"
+ },
+ "gsieser-tal.com": {
+  "v": "scan",
+  "d": "2026-12-03",
+  "n": "eventi sono qui: https://www.gsieser-tal.com/it/eventi"
+ },
+ "kastelruth.com": {
+  "v": "scan",
+  "d": "2026-12-03",
+  "n": "eventi in italiano sono qui: https://www.castelrotto.com/alle-events-in-kastelruth-veranstaltungskalender.html"
  }
 }
