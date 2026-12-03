@@ -14,6 +14,7 @@
 import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { scanSites } from "./scan-sites.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = f => path.join(ROOT, f);
@@ -204,7 +205,7 @@ function buildDetail(it, when) {
 }
 
 // ---------- main ----------
-setTimeout(() => { log("Tempo scaduto: interrompo (vedi l'ultimo passaggio sopra)"); process.exit(1); }, 16 * 60 * 1000).unref();
+setTimeout(() => { log("Tempo scaduto: interrompo (vedi l'ultimo passaggio sopra)"); process.exit(1); }, 26 * 60 * 1000).unref();
 async function main() {
   const T = today(), END = addDays(T, DAYS);
   const prev = await readJson("docs/events.json", []);
@@ -414,8 +415,38 @@ async function main() {
   const mainOf = new Map();
   for (const [r, hs] of members) { const m = hs.find(h => manualMain.has(h)) || (manualMain.has(r) ? r : hs.sort((a, b) => cnt[b] - cnt[a])[0]); for (const h of hs) mainOf.set(h, m); }
   for (const f of fonti) { f.orig = f.h; f.h = mainOf.get(f.h) || f.h; }
-  // eccezioni decise nella lista fonti: per questi siti l'evento senza link specifico va su suedtirol.info
   const valut = await readJson("docs/fonti-valutazioni.json", {});
+  // scansione dei siti segnati "da scansionare": cerca la pagina di ogni evento sul sito locale
+  const scanSaved = await readJson("data/scan-links.json", {});
+  {
+    const groupHosts = new Map(); for (const [h, m] of mainOf) { if (!groupHosts.has(m)) groupHosts.set(m, [m]); if (h !== m) groupHosts.get(m).push(h); }
+    const sites = [], doneMain = new Set();
+    for (const [k, v] of Object.entries(valut)) {
+      if (v?.v !== "scan") continue;
+      const main = mainOf.get(k) || k; if (doneMain.has(main)) continue; doneMain.add(main);
+      const start = [...new Set(Object.entries(valut).filter(([kk]) => (mainOf.get(kk) || kk) === main).flatMap(([, vv]) => String(vv.n || "").match(/https?:\/\/[^\s"'),]+/g) || []))];
+      if (!start.length) start.push("https://www." + main + "/");
+      sites.push({ main, hosts: groupHosts.get(main) || [main], start });
+    }
+    const candidates = new Map();
+    for (const f of fonti) {
+      const e = f.ev; if (!candidates.has(f.h)) candidates.set(f.h, []);
+      const L = candidates.get(f.h); if (L.some(c => c.id === e.id)) continue;
+      const ds = new Set((e.dates || []).map(d => d.d)); if (e.per) for (let d = e.per.from; d <= e.per.to && ds.size < 120; d = addDays(d, 1)) ds.add(d);
+      L.push({ id: e.id, titles: [e.t?.it, e.t?.de, e.t?.en], dates: ds, hasLink: !!(e.src?.loc || (e.src?.u && !e.src?.lt)) || !!scanSaved[e.id] });
+    }
+    const scanEnd = Date.now() + 7 * 60 * 1000;
+    log(`Scansione siti locali: ${sites.map(x => x.main).join(", ")}`);
+    stats.scan = await scanSites({ sites, candidates, saved: scanSaved, timeLeft: () => Date.now() < scanEnd, log, today: T });
+    // applica i link trovati (anche quelli delle notti precedenti)
+    let applied = 0;
+    for (const e of final) {
+      const sv = scanSaved[e.id]; if (!sv || e.src?.loc) continue;
+      e.src = { ...(e.src || {}), loc: sv.loc, n: sv.site, u: Object.values(sv.loc)[0] }; delete e.src.lt; applied++;
+    }
+    stats.scanApplicati = applied;
+  }
+  // eccezioni decise nella lista fonti: per questi siti l'evento senza link specifico va su suedtirol.info
   const usaLts = h => valut[h]?.v === "lts";
   for (const f of fonti) {
     const e = f.ev;
@@ -475,6 +506,7 @@ async function main() {
     `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, solo pagina nostra ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
     `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}, non attivi ${drop.inattivo}, senza date nel periodo ${drop.senzaDate}, senza titolo ${drop.senzaTitolo}`,
     `Titoli DE uguali all'IT: ${odhSame}`,
+    `Scansione siti locali (eventi con link trovato: ${stats.scanApplicati || 0}):\n  ${(stats.scan || []).join("\n  ")}`,
     `Eventi su suedtirol.info per scelta (eccezioni nella lista fonti): ${stats.ltsEccezioni || 0}`,
     `Fonti (domini): ${stats.fonti}, nuove questa settimana: ${fontiOut.filter(f => f.nuovo).length}`,
     `Eventi con Id nel formato nuovo (con trattini): ${final.filter(e => /-/.test(e.src?.lts || "")).length}`,
@@ -497,6 +529,7 @@ async function main() {
   await writeFile(P("data/link-cache.json"), JSON.stringify(cache, null, 1));
   await writeFile(P("data/link-check.json"), JSON.stringify(checks, null, 1));
   await writeFile(P("data/fonti-storia.json"), JSON.stringify(storia, null, 1));
+  await writeFile(P("data/scan-links.json"), JSON.stringify(scanSaved, null, 1));
   await writeFile(P("docs/fonti.json"), JSON.stringify({ aggiornato: T, fonti: fontiOut, senzaFonte }));
 }
 
