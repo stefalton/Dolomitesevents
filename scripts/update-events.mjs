@@ -444,10 +444,12 @@ async function main() {
     stats.scan = await scanSites({ sites, candidates, saved: scanSaved, idLinks, timeLeft: () => Date.now() < scanEnd, endAt: scanEnd, lastScan, siteStats, log, today: T });
     // applica i link trovati (anche quelli delle notti precedenti)
     let applied = 0;
+    // un link messo dalla scansione che non è più confermato (né per codice né per titolo) si toglie e si rivaluta
+    for (const e of final) if (e.src?.sc && !scanSaved[e.id] && !(e.src.lts && idLinks[e.src.lts.replace(/-/g, "").toUpperCase()])) { delete e.src.loc; delete e.src.sc; e.src.n = ""; e.src.u = ""; }
     for (const e of final) {
       const byId = e.src?.lts && idLinks[e.src.lts.replace(/-/g, "").toUpperCase()];
       const sv = byId ? { ...byId, s: "id" } : scanSaved[e.id]; if (!sv || e.src?.loc) continue;
-      e.src = { ...(e.src || {}), loc: sv.loc, n: sv.site, u: Object.values(sv.loc)[0] }; delete e.src.lt; applied++;
+      e.src = { ...(e.src || {}), loc: sv.loc, n: sv.site, u: Object.values(sv.loc)[0], sc: 1 }; delete e.src.lt; applied++;
       // novità per la lista fonti: evento appena collegato a questo sito
       const st = scanStoria[sv.site] || (scanStoria[sv.site] = { nuovi: [] });
       if (!st.nuovi.some(x => x.id === e.id)) st.nuovi.unshift({ d: T, id: e.id, t: e.t?.it || "", u: e.src.u, quando: e.dates?.[0]?.d || e.per?.from || "" });
