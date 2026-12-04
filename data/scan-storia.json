@@ -32,25 +32,25 @@
   ],
   "ultima": {
    "d": "2026-12-04",
-   "pagine": 35,
-   "trovate": 269,
-   "conCodice": 242,
+   "pagine": 1,
+   "trovate": 0,
+   "conCodice": 0,
    "perTitolo": 0,
    "incerti": 0,
-   "bloccato": false,
-   "errori": 6
+   "bloccato": true,
+   "errori": 1
   },
   "storico": [
    {
     "d": "2026-12-04",
     "collegatiOggi": 4,
-    "pagine": 35,
-    "trovate": 269,
-    "conCodice": 242,
+    "pagine": 1,
+    "trovate": 0,
+    "conCodice": 0,
     "perTitolo": 0,
     "incerti": 0,
-    "bloccato": false,
-    "errori": 6
+    "bloccato": true,
+    "errori": 1
    }
   ]
  },
@@ -110,12 +110,113 @@
   "nuovi": [],
   "ultima": {
    "d": "2026-12-04",
+   "pagine": 35,
+   "trovate": 18,
+   "conCodice": 0,
+   "perTitolo": 0,
+   "incerti": 0,
+   "bloccato": false,
+   "errori": 3
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 35,
+    "trovate": 18,
+    "conCodice": 0,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 3
+   }
+  ]
+ },
+ "sterzing.com": {
+  "nuovi": [
+   {
+    "d": "2026-12-04",
+    "id": "odh-91876336",
+    "t": "Presentazione del libro: \"Vipiteno ieri e oggi\"",
+    "u": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/91876336B6624D80B44E5C853A69E5BD-presentazione-del-libro-vipiteno-ieri-e-oggi.html?date=2026-12-18",
+    "quando": "2026-12-18"
+   },
+   {
+    "d": "2026-12-04",
+    "id": "odh-AF8DC80D",
+    "t": "EVENTO INAUGURALE 750 giorni 750 anni di Vipiteno",
+    "u": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/AF8DC80DBC7543FA89A7C3F58E6E8DF1-evento-inaugurale-750-giorni-750-anni-di-vipiteno.html?date=2026-12-11",
+    "quando": "2026-12-11"
+   }
+  ],
+  "ultima": {
+   "d": "2026-12-04",
+   "pagine": 11,
+   "trovate": 760,
+   "conCodice": 742,
+   "perTitolo": 0,
+   "incerti": 0,
+   "bloccato": false,
+   "errori": 0
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 2,
+    "pagine": 11,
+    "trovate": 760,
+    "conCodice": 742,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 0
+   }
+  ]
+ },
+ "ratschings.info": {
+  "nuovi": [
+   {
+    "d": "2026-12-04",
+    "id": "odh-342A351D",
+    "t": "Presentazione del libro: \"Cime e pionieri: storia dei padri fondatori\"",
+    "u": "https://www.ratschings.info/de/aktiv-in-der-natur/events/rid-342A351D4DF84CF68738734115B92D33-e-buchvorstellung-gipfel-und-pioniere-geschichte-der-gruendervaeter.html",
+    "quando": "2026-12-12"
+   }
+  ],
+  "ultima": {
+   "d": "2026-12-04",
    "pagine": 1,
    "trovate": 0,
    "conCodice": 0,
    "perTitolo": 0,
    "incerti": 0,
-   "bloccato": false,
+   "bloccato": true,
+   "errori": 1
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 1,
+    "pagine": 1,
+    "trovate": 0,
+    "conCodice": 0,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": true,
+    "errori": 1
+   }
+  ]
+ },
+ "gossensass.org": {
+  "nuovi": [],
+  "ultima": {
+   "d": "2026-12-04",
+   "pagine": 1,
+   "trovate": 0,
+   "conCodice": 0,
+   "perTitolo": 0,
+   "incerti": 0,
+   "bloccato": true,
    "errori": 1
   },
   "storico": [
@@ -127,94 +228,8 @@
     "conCodice": 0,
     "perTitolo": 0,
     "incerti": 0,
-    "bloccato": false,
+    "bloccato": true,
     "errori": 1
-   }
-  ]
- },
- "sterzing.com": {
-  "nuovi": [
-   {
-    "d": "2026-12-04",
-    "id": "odh-AF8DC80D",
-    "t": "EVENTO INAUGURALE 750 giorni 750 anni di Vipiteno",
-    "u": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/AF8DC80DBC7543FA89A7C3F58E6E8DF1-evento-inaugurale-750-giorni-750-anni-di-vipiteno.html?date=2026-12-11",
-    "quando": "2026-12-11"
-   }
-  ],
-  "ultima": {
-   "d": "2026-12-04",
-   "pagine": 25,
-   "trovate": 773,
-   "conCodice": 752,
-   "perTitolo": 0,
-   "incerti": 0,
-   "bloccato": false,
-   "errori": 0
-  },
-  "storico": [
-   {
-    "d": "2026-12-04",
-    "collegatiOggi": 1,
-    "pagine": 25,
-    "trovate": 773,
-    "conCodice": 752,
-    "perTitolo": 0,
-    "incerti": 0,
-    "bloccato": false,
-    "errori": 0
-   }
-  ]
- },
- "ratschings.info": {
-  "nuovi": [],
-  "ultima": {
-   "d": "2026-12-04",
-   "pagine": 35,
-   "trovate": 158,
-   "conCodice": 158,
-   "perTitolo": 0,
-   "incerti": 0,
-   "bloccato": false,
-   "errori": 0
-  },
-  "storico": [
-   {
-    "d": "2026-12-04",
-    "collegatiOggi": 0,
-    "pagine": 35,
-    "trovate": 158,
-    "conCodice": 158,
-    "perTitolo": 0,
-    "incerti": 0,
-    "bloccato": false,
-    "errori": 0
-   }
-  ]
- },
- "gossensass.org": {
-  "nuovi": [],
-  "ultima": {
-   "d": "2026-12-04",
-   "pagine": 29,
-   "trovate": 19,
-   "conCodice": 0,
-   "perTitolo": 0,
-   "incerti": 0,
-   "bloccato": false,
-   "errori": 0
-  },
-  "storico": [
-   {
-    "d": "2026-12-04",
-    "collegatiOggi": 0,
-    "pagine": 29,
-    "trovate": 19,
-    "conCodice": 0,
-    "perTitolo": 0,
-    "incerti": 0,
-    "bloccato": false,
-    "errori": 0
    }
   ]
  },
@@ -261,7 +276,7 @@
    "pagine": 13,
    "trovate": 14,
    "conCodice": 0,
-   "perTitolo": 5,
+   "perTitolo": 0,
    "incerti": 0,
    "bloccato": false,
    "errori": 0
@@ -273,7 +288,7 @@
     "pagine": 13,
     "trovate": 14,
     "conCodice": 0,
-    "perTitolo": 5,
+    "perTitolo": 0,
     "incerti": 0,
     "bloccato": false,
     "errori": 0

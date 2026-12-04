@@ -1,1 +1,729 @@
-{}
+{
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/sede_34#Sede-Societa-Incremento-Turistico-Canazei-S.p.A": {
+  "n": "Sede Società Incremento Turistico Canazei S.p.A.",
+  "lat": 46.474318,
+  "lon": 11.775311,
+  "a": "Strèda de Pareda, 67 - 38032 Canazei (TN)"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/88d85cc7f0009f02a73deef45390f967#Teatro-Cinema-Marmolada": {
+  "n": "Teatro Cinema \"Marmolada\"",
+  "lat": 46.476748,
+  "lon": 11.769151,
+  "a": "Cinema Teatro Marmolada,  Via Roma 38032 Canazei"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/b0ec2f28c8a38f30e9a3c2ca6b90cc8c#Stadio-del-Ghiaccio-G.-Scola": {
+  "n": "Stadio del Ghiaccio G. Scola",
+  "lat": 46.468473,
+  "lon": 11.808886,
+  "a": "38032 Canazei"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/9e0b7b5bb0cd6fbd505e739dfefb3997#Parco-Giochi-Canazei": {
+  "n": "Parco Giochi Canazei",
+  "lat": 46.475766,
+  "lon": 11.769243,
+  "a": "Via Roma 38032 Canazei"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/4976dd6fa287466a883d7e7fab81abc9#Piazza-G.-Marconi": {
+  "n": "Piazza G. Marconi",
+  "lat": 46.476924,
+  "lon": 11.770809,
+  "a": "38032 Canazei"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/63a4680ed526d6dabaa47377600fd23f#Tendone-Pian-de-Pareda": {
+  "n": "Tendone Pian de Pareda",
+  "lat": 46.475587,
+  "lon": 11.772116,
+  "a": "Via Parèda - Strèda de Parèda 38036 Canazei"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/1770525fb400af3a594c0f6a46c5625e#Sia-segheria-veneziana-Penia": {
+  "n": "\"Sia\" - segheria veneziana Penia",
+  "lat": 46.45683,
+  "lon": 11.802228,
+  "a": "Strada di Pian Trevisan - Strèda de Ciamp Trujan 38032 Canazei"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/7ad7451d33fa9fa002c7d01b0e4e9cbf#Bait-de-Ca-Bar-la-Baita": {
+  "n": "Bait de Ca - Bar la Baita",
+  "lat": 46.472606,
+  "lon": 11.771522,
+  "a": "Bait De Ca',  Via del Piz 38032 Canazei"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/servizio:1992:place#Sede-Biblioteca": null,
+ "https://www.comune.mazzin.tn.it/api/openapi/vivere-il-comune/luoghi/luoghi_21#Padiglione-PalaDolomites": {
+  "n": "Padiglione PalaDolomites",
+  "lat": 46.460628,
+  "lon": 11.715803,
+  "a": "Strada de Palua 38030 Mazzin"
+ },
+ "https://www.comune.sangiovannidifassasenjan.tn.it/api/openapi/vivere-il-comune/luoghi/5800e7b59b821a78bfedf640fa2dd309#Oratorio-e-Teatro-dell-Oratorio": {
+  "n": "Oratorio e Teatro dell’Oratorio",
+  "lat": 46.428893,
+  "lon": 11.688256,
+  "a": "Strada Madona da l'aiut, 10 - frazione Pozza di Fassa - 38036 San Giovanni di Fassa-Sèn Jan (TN)"
+ },
+ "https://www.comune.sangiovannidifassasenjan.tn.it/api/openapi/vivere-il-comune/luoghi/organo_politico:8386:place#Sede-Consiglio-Comunale": null,
+ "https://www.comune.soraga.tn.it/api/openapi/vivere-il-comune/luoghi/LUOGO_5#APT-Val-di-Fassa-Soraga": {
+  "n": "APT Val di Fassa - Soraga",
+  "lat": 46.393732,
+  "lon": 11.666056,
+  "a": "Piaz Bepo Roch, 1 - 38030 Soraga di Fassa (TN)"
+ },
+ "https://www.comune.soraga.tn.it/api/openapi/vivere-il-comune/luoghi/LUOGO_18#Gran-Ciasa": {
+  "n": "Gran Ciasa",
+  "lat": 46.393717,
+  "lon": 11.666046,
+  "a": "Piaz de Bepo Roch, 1 - 38030 Soraga di Fassa (TN)"
+ },
+ "https://www.comune.soraga.tn.it/api/openapi/vivere-il-comune/luoghi/5eaa58346bc3ac30e45e73c370619b40#Parco-giochi-di-Soraga": {
+  "n": "Parco giochi di Soraga",
+  "lat": 46.39643,
+  "lon": 11.670079,
+  "a": "Stradon de Fascia , 38030 Soraga di Fassa Italia"
+ },
+ "https://www.comune.soraga.tn.it/api/openapi/vivere-il-comune/luoghi/LUOGO_11#Chiesa-parrocchiale": {
+  "n": "Chiesa parrocchiale",
+  "lat": 46.395004,
+  "lon": 11.667072,
+  "a": "Strada de Gejia, 1 - 38030 Soraga di Fassa (TN)"
+ },
+ "https://www.comune.moena.tn.it/api/openapi/vivere-il-comune/luoghi/2b26450ab4d53ac493fd58fcf6c61df2#Piaz-de-Ramon": {
+  "n": "Piaz de Ramon",
+  "lat": 46.376477,
+  "lon": 11.661268,
+  "a": "Ramon,  Piaz de Ramon 57 38035 Moena"
+ },
+ "https://www.comune.moena.tn.it/api/openapi/vivere-il-comune/luoghi/91fb0dcae3b08395fa71cac4770a4180#Sala-Minicivica-Sala-Rovisi": {
+  "n": "Sala Minicivica - Sala Rovisi",
+  "lat": 46.376627,
+  "lon": 11.659828,
+  "a": "Piaz de Sotegrava 19 38035 Moena"
+ },
+ "https://www.comune.moena.tn.it/api/openapi/vivere-il-comune/luoghi/sede_68#Sede-S.i.f.-Impianti-Funiviari-Lusia-S.p.a": {
+  "n": "Sede S.i.f. Impianti Funiviari - Lusia S.p.a. ",
+  "lat": 46.379314,
+  "lon": 11.688383,
+  "a": "Località I Ronc, 4 - 38035 Moena (TN)"
+ },
+ "https://www.comune.cavalese.tn.it/api/openapi/vivere-il-comune/luoghi/ufficio:1341:place#Sede-Biblioteca": null,
+ "https://www.comune.cavalese.tn.it/api/openapi/vivere-il-comune/luoghi/3696f2b165c52e2fc6854c8cd766dce6#Istituto-La-Rosa-Bianca-Weisse-Rose": {
+  "n": "Istituto La Rosa Bianca - Weisse Rose",
+  "lat": 46.289458,
+  "lon": 11.467138,
+  "a": "Via Gandhi 1 38033 Cavalese"
+ },
+ "https://www.comune.cavalese.tn.it/api/openapi/vivere-il-comune/luoghi/6da93633a4d89a962f0ef5ee7778d57b#Piazza-Italia": {
+  "n": "Piazza Italia",
+  "lat": 46.290756,
+  "lon": 11.462981,
+  "a": "Via Fratelli Bronzetti - 38033 Cavalese (TN)"
+ },
+ "https://www.comune.tesero.tn.it/api/openapi/vivere-il-comune/luoghi/30482a5f5b4c811757c270c59e841609#Chiesa-di-S.-Eliseo": {
+  "n": "Chiesa di S. Eliseo",
+  "lat": 46.288208,
+  "lon": 11.512599,
+  "a": "Piazza della Chiesa - 38038 Tesero (TN)"
+ },
+ "https://www.comune.tesero.tn.it/api/openapi/vivere-il-comune/luoghi/f38b9ca016c8be50e998347e648b98e3#Biblioteca-comunale": {
+  "n": "Biblioteca comunale",
+  "lat": 46.288786,
+  "lon": 11.514509,
+  "a": "Via Noval, 5 - 38038 Tesero (TN)"
+ },
+ "https://www.comune.tesero.tn.it/api/openapi/vivere-il-comune/luoghi/b4ac26c6a879dc5430f62290f9b2e69e#Centro-fondo-Lago-di-Tesero": {
+  "n": "Centro fondo Lago di Tesero",
+  "lat": 46.282535,
+  "lon": 11.522678,
+  "a": "Via Stazione, 4 - 38038 Tesero (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/03d917f7650ba75e446c956a51ac09c4#Il-Palazzo-delle-Miniere": {
+  "n": "Il Palazzo delle Miniere",
+  "lat": 46.174918,
+  "lon": 11.827048,
+  "a": "Piazzetta del Dazio, 2 - 38054 Primiero San Martino di Castrozza (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/356cbe91730abc59585e1926aadb37fb#Tonadico": {
+  "n": "Tonadico",
+  "lat": 46.179587,
+  "lon": 11.833514,
+  "a": "38054 Primiero San Martino di Castrozza (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/e06f349187e5608fff488a22df6f3317#Fiera-di-Primiero": {
+  "n": "Fiera di Primiero",
+  "lat": 46.176248,
+  "lon": 11.828842,
+  "a": "38054 Primiero San Martino di Castrozza (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/533dc1f9fdf8c5c88450051b029a3cd8#Pieve": {
+  "n": "Pieve",
+  "lat": 46.172211,
+  "lon": 11.823681,
+  "a": "38054 Primiero San Martino di Castrozza (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/6d3af6bba4222fd06f3f6f87a5b76372#San-Martino-di-Castrozza": {
+  "n": "San Martino di Castrozza",
+  "lat": 46.261833,
+  "lon": 11.801155,
+  "a": "38054 Primiero San Martino di Castrozza (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/95e0af3ff76283c40c50fd6418b530b7#Siror": {
+  "n": "Siror",
+  "lat": 46.187816,
+  "lon": 11.830038,
+  "a": "38054 Primiero San Martino di Castrozza (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/87baade2c5f329fa5218724a557bf38e#Piazza-Cesare-Battisti": {
+  "n": "Piazza Cesare Battisti",
+  "lat": 46.176822,
+  "lon": 11.829317,
+  "a": "Piazza Cesare Battisti - 38054 Fiera di Primiero (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/f630da3f6ea94a086d96dda5cb03471f#Scuola-Materna-di-Tonadico": {
+  "n": "Scuola Materna di Tonadico",
+  "lat": 46.181321,
+  "lon": 11.838301,
+  "a": "Via Fuganti, 6 Tonadico - 38054 Primiero San Martino di Castrozza (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/6929d804024769f1cb8345d133d0fa59#Transacqua": null,
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/fbf17905e349bccd0647bacc1c6e1428#Palazzo-Scopoli": null,
+ "https://www.comune.mezzano.tn.it/api/openapi/vivere-il-comune/luoghi/d1c517b9d6413815b8e66892120bf765#Palazzo-del-Municipio": {
+  "n": "Palazzo del Municipio",
+  "lat": 46.154674,
+  "lon": 11.806703,
+  "a": "Via Roma, 87 - 38050 Mezzano (TN)"
+ },
+ "https://www.comune.canalsanbovo.tn.it/api/openapi/vivere-il-comune/luoghi/68a17f010b1ddd4beed6cf97e11b7018#Ecomuseo-del-Vanoi": {
+  "n": "Ecomuseo del Vanoi",
+  "lat": 46.154951,
+  "lon": 11.732649,
+  "a": "Piazza Vittorio Emanuele III, 9 - 38050 Canal San Bovo (TN)"
+ },
+ "https://www.comune.canalsanbovo.tn.it/api/openapi/vivere-il-comune/luoghi/92669bf60ea046cfbf55aabf986fb5ee#Sede-Biblioteca": {
+  "n": "Sede Biblioteca",
+  "lat": 46.156168,
+  "lon": 11.731763,
+  "a": "Via Roma, 58 - 38050 Canal San Bovo (TN)"
+ },
+ "https://www.comune.canalsanbovo.tn.it/api/openapi/vivere-il-comune/luoghi/15eda828a7814dde1e1e8c8d4d01869f#Chiesa-parrocchiale-di-Canal-San-Bovo": {
+  "n": "Chiesa parrocchiale di Canal San Bovo",
+  "lat": 46.155742,
+  "lon": 11.732937,
+  "a": ""
+ },
+ "https://www.comune.canalsanbovo.tn.it/api/openapi/vivere-il-comune/luoghi/0d697178da388fd44f32901467d1971b#Area-feste-Caoria": {
+  "n": "Area feste Caoria",
+  "lat": 46.196438,
+  "lon": 11.679647,
+  "a": "38050 Caoria"
+ },
+ "https://www.comune.trento.it/api/openapi/vivere-il-comune/luoghi/30fe7f6e765edfd302458a3d5b19a8f9#Cantine-di-Torre-Mirana": {
+  "n": "Cantine di Torre Mirana",
+  "lat": 46.069461,
+  "lon": 11.121479,
+  "a": "Via Rodolfo Belenzani 38122 Trento"
+ },
+ "https://www.comune.trento.it/api/openapi/vivere-il-comune/luoghi/Museo_Caproni#Museo-dell-aeronautica-Gianni-Caproni": {
+  "n": "Museo dell'aeronautica Gianni Caproni",
+  "lat": 46.020382,
+  "lon": 11.127099,
+  "a": "Via Lidorno 3, 38123 Trento"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/ff6b3ed97a35ebd184f6438d1105c21e#Biblioteca-civica-Girolamo-Tartarotti": {
+  "n": "Biblioteca civica \"Girolamo Tartarotti\"",
+  "lat": 45.894123,
+  "lon": 11.043965,
+  "a": "Corso Bettini, 43 - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/1d34aea6689ea9f4dbcfdbcd17a983eb#Teatro-comunale-Riccardo-Zandonai": {
+  "n": "Teatro comunale Riccardo Zandonai",
+  "lat": 45.893115,
+  "lon": 11.043454,
+  "a": "Corso Bettini, 78 - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/20c153f8e02f48e0ee9394e9b0ffd632#Corso-Bettini": {
+  "n": "Corso Bettini",
+  "lat": 45.893585,
+  "lon": 11.043642,
+  "a": "Corso Bettini 38068 Rovereto"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/a74298dfb4c46b67ec82766bc779042e#Casa-d-Arte-Futurista-Depero": {
+  "n": "Casa d'Arte Futurista Depero",
+  "lat": 45.886853,
+  "lon": 11.044983,
+  "a": "Via Portici, 38 - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/0ab317155e32eecd08535bdc861526aa#Parco-Alle-Pozze": {
+  "n": "Parco Alle Pozze",
+  "lat": 45.884818,
+  "lon": 11.065582,
+  "a": "Via alle Pozze Noriglio - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/65c9d34c9835363e448cb6db57ad2ed9#Palazzo-Pretorio": {
+  "n": "Palazzo Pretorio",
+  "lat": 45.886517,
+  "lon": 11.045331,
+  "a": "Piazza Podestà,11 - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/6555aca1866755284f8f84fe3a487ba7#Bosco-della-Citta": {
+  "n": "Bosco della Città",
+  "lat": 45.904359,
+  "lon": 11.052375,
+  "a": "Via Vallunga 1&deg; 38068 Rovereto"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/5e5bbd7afe6bf229d20903229b3255cd#Mart": {
+  "n": "Mart",
+  "lat": 45.893981,
+  "lon": 11.044586,
+  "a": "Corso Bettini, 43 - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/1270233d70c17763f31230b269c9e10c#Palazzo-Alberti-Poja": {
+  "n": "Palazzo Alberti Poja",
+  "lat": 45.893657,
+  "lon": 11.043828,
+  "a": "Corso Bettini, 41 - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/befb1693285547eda8faa3ac4fdff4c1#Stadio-Quercia": {
+  "n": "Stadio Quercia",
+  "lat": 45.901388,
+  "lon": 11.037483,
+  "a": "Via Palestrina, 3 - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/b3944e975132a061218521563186d312#Museo-della-Citta": {
+  "n": "Museo della Città",
+  "lat": 45.886827,
+  "lon": 11.044704,
+  "a": "Via Calcinari, 18 - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/93b5460eb4720bd810ddf14d4dbf334d#Casa-natale-di-Antonio-Rosmini": {
+  "n": "Casa natale di Antonio Rosmini",
+  "lat": 45.890777,
+  "lon": 11.042188,
+  "a": "Corso Antonio Rosmini 28 38068 Rovereto"
+ },
+ "https://www.comune.rovereto.tn.it/api/openapi/vivere-il-comune/luoghi/e90dda2a662b9911724b67ce2a64ab52#Teatro-alla-Cartiera": {
+  "n": "Teatro alla Cartiera",
+  "lat": 45.886692,
+  "lon": 11.054629,
+  "a": "Via Cartiera - 38068 Rovereto (TN)"
+ },
+ "https://www.comune.ala.tn.it/api/openapi/vivere-il-comune/luoghi/fd726b06badd46e02d43affcdbfe96fb#Palazzi-de-Pizzini-Von-Hochenbrunn": {
+  "n": "Palazzi de’ Pizzini Von Hochenbrunn",
+  "lat": 45.75728,
+  "lon": 11.0031,
+  "a": "Via Santa Caterina, 2 - 38061 Ala (TN)"
+ },
+ "https://www.comune.ala.tn.it/api/openapi/vivere-il-comune/luoghi/45f0a67ed04071e9e44c1e5c647691bf#Palazzo-del-Municipio-di-Ala": {
+  "n": "Palazzo del Municipio di Ala",
+  "lat": 45.75653,
+  "lon": 11.00525,
+  "a": "Piazza San Giovanni, 1 - 38061 Ala (TN)"
+ },
+ "https://www.comune.ala.tn.it/api/openapi/vivere-il-comune/luoghi/f787c10f958b33196e62b369aa8a4f89#Teatro-G.-Sartori": {
+  "n": "Teatro G. Sartori",
+  "lat": 45.75843,
+  "lon": 11.00475,
+  "a": "Via Teatro, 8 - 38061 Ala (TN)"
+ },
+ "https://www.comune.ala.tn.it/api/openapi/vivere-il-comune/luoghi/6376cf7f32191004d7c4f12f4abec3c8#Chiesetta-di-San-Pietro-in-Bosco": {
+  "n": "Chiesetta di San Pietro in Bosco",
+  "lat": 45.7472,
+  "lon": 10.99,
+  "a": "Corso Verona &ndash; Strada Statale 12 - 38061 Ala (TN)"
+ },
+ "https://www.comune.folgaria.tn.it/api/openapi/vivere-il-comune/luoghi/a28ab12297ff1de91cf8a2fa397f0aa5#Maso-Spilzi": {
+  "n": "Maso Spilzi",
+  "lat": 45.917763,
+  "lon": 11.198123,
+  "a": "Strada Statale 350 di Folgaria e Val d'Astico , 38064 San Sebastiano Italia"
+ },
+ "https://www.comune.folgaria.tn.it/api/openapi/vivere-il-comune/luoghi/0337ef3a787be86ee10a3e35ee4f0c8d#Azienda-per-il-Turismo": {
+  "n": "Azienda per il Turismo",
+  "lat": 45.916274,
+  "lon": 11.171249,
+  "a": "Via Roma, 67 - 38064 Folgaria (TN)"
+ },
+ "https://www.comune.folgaria.tn.it/api/openapi/vivere-il-comune/luoghi/ce583311a8eea05dbea6b7c9802c93a6#Palazzo-del-Municipio": {
+  "n": "Palazzo del Municipio",
+  "lat": 45.916377,
+  "lon": 11.170367,
+  "a": "Via Roma, 60 - 38064 Folgaria (TN)"
+ },
+ "https://www.comune.lavarone.tn.it/api/openapi/vivere-il-comune/luoghi/16aa1a4464b1baf2e840acc9b7848a7e#Parco-Palu": {
+  "n": "Parco Palù",
+  "lat": 45.934542,
+  "lon": 11.276999,
+  "a": "Fraz. Cappella - 38046 Lavarone (TN)"
+ },
+ "https://www.comune.lavarone.tn.it/api/openapi/vivere-il-comune/luoghi/servizio:1795:place#Sede-Biblioteca-Comunale-Sigmund-Freud": null,
+ "https://www.comune.lavarone.tn.it/api/openapi/vivere-il-comune/luoghi/d4ac0fdf36aff73861abb1c89b79c023#Centro-Congressi-Lavarone": {
+  "n": "Centro Congressi Lavarone ",
+  "lat": 45.939862,
+  "lon": 11.269661,
+  "a": "Fraz. Gionghi, 107 - 38046 Lavarone (TN)"
+ },
+ "https://www.comune.lavarone.tn.it/api/openapi/vivere-il-comune/luoghi/521ef88f3fff75941843c8d53551f3e9#Palazzo-del-Municipio": {
+  "n": "Palazzo del Municipio",
+  "lat": 45.939769,
+  "lon": 11.269167,
+  "a": "Fraz. Gionghi, 107 - 38046 Lavarone (TN)"
+ },
+ "https://www.comune.rivadelgarda.tn.it/api/openapi/vivere-il-comune/luoghi/84b4cd1d88af215e28bad8371802d23c#Biblioteca-civica-Riva-del-Garda": {
+  "n": "Biblioteca civica Riva del Garda",
+  "lat": 45.885225,
+  "lon": 10.841553,
+  "a": "Piazza Garibaldi, 5 - 38066 Riva del Garda (TN)"
+ },
+ "https://www.comune.rivadelgarda.tn.it/api/openapi/vivere-il-comune/luoghi/9ccd3bdaf3caf08e38e6f270687920da#Auditorium-Conservatorio": {
+  "n": "Auditorium Conservatorio",
+  "lat": 45.889105,
+  "lon": 10.843377,
+  "a": "Largo Marconi"
+ },
+ "https://www.comune.rivadelgarda.tn.it/api/openapi/vivere-il-comune/luoghi/68addf567ebd0658f0f7a9dffdffd910#Centro-storico-del-Comune-di-Riva-del-Garda": {
+  "n": "Centro storico del Comune di Riva del Garda",
+  "lat": 45.884771,
+  "lon": 10.839694,
+  "a": "38066 Riva del Garda"
+ },
+ "https://www.comune.arco.tn.it/api/openapi/vivere-il-comune/luoghi/luogo_5#Biblioteca": {
+  "n": "Biblioteca",
+  "lat": 45.920544,
+  "lon": 10.88916,
+  "a": "Via Giovanni Segantini 9 38062 Arco"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/e5274a826814b2d0b6b3936eeb006831#Il-Forte-di-Nago": {
+  "n": "Il Forte di Nago",
+  "lat": 45.877991,
+  "lon": 10.886872,
+  "a": "Via al Castel Penede - 38069 Nago-Torbole (TN)"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/731673f448068eaa2313eb12503a5880#Foci-della-Sarca": {
+  "n": "Foci della Sarca",
+  "lat": 45.873009,
+  "lon": 10.867581,
+  "a": "Passeggiata dell'Ora 38069 Torbole"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/ef16791d5f3a2ecdc8f431b493195874#Teatro-Casa-della-comunita-di-Nago": {
+  "n": "Teatro Casa della comunità di Nago",
+  "lat": 45.877528,
+  "lon": 10.889334,
+  "a": "Via Piazzola 38069 Nago"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/44f7960f776bf292d8bcdde3e0260d32#Il-Casello-del-Dazio": {
+  "n": "Il Casello del Dazio",
+  "lat": 45.868811,
+  "lon": 10.876165,
+  "a": "Via Benaco - 38069 Nago-Torbole (TN)"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/808fb8f928e2ca32cab54f3976f3f81e#Parrocchiale-di-San-Vigilio": {
+  "n": "Parrocchiale di San Vigilio",
+  "lat": 45.877276,
+  "lon": 10.890091,
+  "a": "Via San Vigilio, 9 - 38069 Nago-Torbole (TN)"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/70416c0c3e41aba694c15836f357fe70#Parrocchia-San-Vigilio-Nago": {
+  "n": "Parrocchia San Vigilio - Nago",
+  "lat": 45.877276,
+  "lon": 10.890091,
+  "a": "Via San Vigilio n. 9 - 38069 Nago-Torbole (TN)"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/512deed42e63f335a4ff36bd06e753f6#Chiesa-di-Sant-Andrea": {
+  "n": "Chiesa di Sant'Andrea",
+  "lat": 45.869208,
+  "lon": 10.878952,
+  "a": "Via della Chiesa - 38069 Nago-Torbole (TN)"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/216f2c9d8ed71dac23de3f60e1d54496#Piazzola": {
+  "n": "Piazzòla ",
+  "lat": 45.8771,
+  "lon": 10.8894,
+  "a": "Piazzòla - 38069 Nago (TN)"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/4cecc0734d01c1625bbffa0f6809233d#Piazza-Lietzmann": {
+  "n": "Piazza Lietzmann",
+  "lat": 45.869323,
+  "lon": 10.874689,
+  "a": "Piazza Lietzmann 38069 Torbole"
+ },
+ "https://www.comune.tioneditrento.tn.it/api/openapi/vivere-il-comune/luoghi/30b9b5eb60cca64aa22bc2795428baba#Scuola-Secondaria-di-Primo-Grado": {
+  "n": "Scuola Secondaria di Primo Grado ",
+  "lat": 46.036735,
+  "lon": 10.727695,
+  "a": "Via Circonvallazione, 44 - 38079 Tione di Trento (TN)"
+ },
+ "https://www.comune.comanoterme.tn.it/api/openapi/vivere-il-comune/luoghi/02a76e059c9600166477e055335cbf48#Piazza-del-Mercato": {
+  "n": "Piazza del Mercato",
+  "lat": 46.036379,
+  "lon": 10.869362,
+  "a": "Piazza Mercato 38077 Comano Terme TN"
+ },
+ "https://www.comune.comanoterme.tn.it/api/openapi/vivere-il-comune/luoghi/2359c7fdeb17b0539d14d2ad9554f27b#Comunita-delle-Giudicarie": {
+  "n": "Comunità delle Giudicarie",
+  "lat": 46.031719,
+  "lon": 10.723489,
+  "a": "Via Padre Gnesotti 2 - Tione di Trento"
+ },
+ "https://www.comune.molveno.tn.it/api/openapi/vivere-il-comune/luoghi/78b371883e5ccfd186101a5654014d31#Molveno-Holiday": {
+  "n": "Molveno Holiday",
+  "lat": 46.14283,
+  "lon": 0,
+  "a": "Piazza Marconi, 3 – 38018 Molveno (TN)"
+ },
+ "https://www.comune.molveno.tn.it/api/openapi/vivere-il-comune/luoghi/f52c99f90ccc06ec799e1fc4c19d1342#Acquapark-e-Piscina-Olimpionica-Lago-di-Molveno": {
+  "n": "Acquapark e Piscina Olimpionica Lago di Molveno",
+  "lat": 46.139486,
+  "lon": 10.960842,
+  "a": "Via Lungolago , 38018 Molveno Italia"
+ },
+ "https://www.comune.molveno.tn.it/api/openapi/vivere-il-comune/luoghi/3d6bee270136a224fb78257ef4cde14a#Via-Lungolago-Parcheggio-loc.-Ischia": {
+  "n": "MERCATO Via Lungolago - loc. Ischia",
+  "lat": 46.140426,
+  "lon": 10.960287,
+  "a": "Via Lungolago , 38018 Molveno Italia"
+ },
+ "https://www.comune.faidellapaganella.tn.it/api/openapi/vivere-il-comune/luoghi/996ef76cdb794ebc9f7d36695b989e72#Palazzetto-dello-Sport": {
+  "n": "Palazzetto dello Sport",
+  "lat": 46.177416,
+  "lon": 11.070938,
+  "a": ""
+ },
+ "https://www.comune.faidellapaganella.tn.it/api/openapi/vivere-il-comune/luoghi/b4b0e0cda282b22bd2493537fe34a66d#Palazzo-del-Municipio": {
+  "n": "Palazzo del Municipio",
+  "lat": 46.177814,
+  "lon": 11.069538,
+  "a": "Via Villa - 38097 Fai della Paganella (TN)"
+ },
+ "https://www.comune.faidellapaganella.tn.it/api/openapi/vivere-il-comune/luoghi/44bcdad90c2291072ba57958945f4804#Parco-del-Respiro": {
+  "n": "Parco del Respiro ",
+  "lat": 46.174794,
+  "lon": 11.081589,
+  "a": "Sentiero Crone - Pian de la Loré , 38097 Italia"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/cfaf152d4c7db68aa70b1f40da24ce8d#Palazzo-Assessorile": {
+  "n": "Palazzo Assessorile",
+  "lat": 46.364766,
+  "lon": 11.033787,
+  "a": "Piazza Municipio, 21"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/1b20e6cba6c265470550138c67fac375#Corso-Dante": {
+  "n": "Corso Dante",
+  "lat": 46.364947,
+  "lon": 11.034833,
+  "a": "Bar Centrale,  Corso Dante 10 38023 Cles"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/85d660877e8c35c4a3b7b3402d9d40ac#Piazza-Cesare-Battisti": {
+  "n": "Piazza Cesare Battisti",
+  "lat": 46.364707,
+  "lon": 11.03427,
+  "a": "Piazza Cesare Battisti 38023 Cles"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/6d0e2cf038b48bc07c4b40bb92474cde#Batiboi-Gallery": {
+  "n": "Batibōi Gallery",
+  "lat": 46.365017,
+  "lon": 11.034152,
+  "a": "38023 Cles"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/ufficio:4006:place#Sede-Biblioteca": null,
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/9ced213bf08f00f33c731224d030f7e5#Localita-Bersaglio": {
+  "n": "Località Bersaglio",
+  "lat": 46.368116,
+  "lon": 11.020312,
+  "a": "Al Bersaglio,  Località Piani , 38023 Cles Italia"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/7504a25358a6cf64ae2d33d38192ee82#Chiesa-di-San-Vito": {
+  "n": "Chiesa di San Vito",
+  "lat": 46.350888,
+  "lon": 11.010923,
+  "a": "Salita della Chiesa 38023 Cles"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/71ee2211cb6f57e26d8d889b3fb2a3e5#Centro-per-lo-Sport-e-del-Tempo-Libero": {
+  "n": "Centro per lo Sport e del Tempo Libero",
+  "lat": 46.34339,
+  "lon": 11.027334,
+  "a": "Viale Degasperi, 163 - 38023 Cles (TN)"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/c61dd8d26b80708023abc540aaaccfb2#DAE-Frazione-Caltron": {
+  "n": "DAE Frazione Caltron",
+  "lat": 46.373609,
+  "lon": 11.027261,
+  "a": "Frazione Caltron - 38023 Cles (TN)"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/a5d9dc3952d2b39b6e408e82177d1f19#Palazzo-del-Municipio": {
+  "n": "Palazzo del Municipio",
+  "lat": 46.364991,
+  "lon": 11.034661,
+  "a": "Corso Dante 28 38023 Cles"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/3ddd4f32b86eca931f8bd2a9a48fe088#Ex-Farmacia-via-Pilati": {
+  "n": "Ex Farmacia via Pilati",
+  "lat": 46.364703,
+  "lon": 11.033546,
+  "a": "Via Carlo Antonio Pilati 11 38023 Cles"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/f0669d93d00bc5088020aecdd4b0061d#Casa-Juffmann": {
+  "n": "Casa Juffmann",
+  "lat": 46.363573,
+  "lon": 11.036611,
+  "a": "Via Romana 38023 Cles"
+ },
+ "https://www.comune.cles.tn.it/api/openapi/vivere-il-comune/luoghi/3d5d0a3626ab033d69f08c6bcd791209#DAE-Frazione-Mechel": {
+  "n": "DAE Frazione Mechel",
+  "lat": 46.349008,
+  "lon": 11.017825,
+  "a": "Frazione Mechel - 38023 Cles (TN)"
+ },
+ "https://www.comune.male.tn.it/api/openapi/vivere-il-comune/luoghi/0fecb74d96587860b0febe1b1bb52e85#Piazza-Regina-Elena": {
+  "n": "Piazza Regina Elena",
+  "lat": 46.352415,
+  "lon": 10.912997,
+  "a": "38027 Malé"
+ },
+ "https://www.comune.dimarofolgarida.tn.it/api/openapi/vivere-il-comune/luoghi/cf90b33aa12c4bee2255064e0a8589e7#Sala-Mostre-presso-Teatro-Comunale-di-Dimaro-Folgarida": {
+  "n": "Sala Mostre presso Teatro Comunale di Dimaro Folgarida",
+  "lat": 46.326913,
+  "lon": 10.87551,
+  "a": "Teatro Comunale, Piazza Madonna della Pace , 38027 Dimaro Italia"
+ },
+ "https://www.comune.dimarofolgarida.tn.it/api/openapi/vivere-il-comune/luoghi/04124f4208a20d2729c4c56ca3fe1177#Chiesa-di-S.-Lorenzo": {
+  "n": "Chiesa di S. Lorenzo",
+  "lat": 46.326,
+  "lon": 10.87563,
+  "a": "Via alla Chiesa, 8 - Dimaro - 38025 Dimaro Folgarida (TN)"
+ },
+ "https://www.comune.dimarofolgarida.tn.it/api/openapi/vivere-il-comune/luoghi/93f1f40bfa67fd86c93dba04b7728b23#Teatro-Comunale-di-Dimaro-Folgarida": {
+  "n": "Teatro Comunale di Dimaro Folgarida",
+  "lat": 46.326809,
+  "lon": 10.875344,
+  "a": "Teatro Comunale, Piazza Madonna della Pace 38027 Dimaro"
+ },
+ "https://www.comune.dimarofolgarida.tn.it/api/openapi/vivere-il-comune/luoghi/ba2774b7b105de3cc01ce32107a1f9f1#Sala-conferenze-2-Piano-Municipio-di-Dimaro-Folgarida": {
+  "n": "Sala conferenze, 2° Piano Municipio di Dimaro Folgarida",
+  "lat": 46.32615,
+  "lon": 10.874185,
+  "a": "Via Campiglio - Strada Statale 239 di Campiglio , 38027 Dimaro Italia"
+ },
+ "https://www.comune.dimarofolgarida.tn.it/api/openapi/vivere-il-comune/luoghi/d52d61da4f4ee25f151bf401e891b482#Piazza-Madonna-della-Pace-Dimaro": {
+  "n": "Piazza Madonna della Pace, Dimaro.",
+  "lat": 46.32648,
+  "lon": 10.875483,
+  "a": "Via Caduti , 38027 Dimaro Italia"
+ },
+ "https://www.comune.peio.tn.it/api/openapi/vivere-il-comune/luoghi/0fdb55475adda3de3e2e444a301f4d23#Comunita-della-Valle-di-Sole": {
+  "n": "Comunità della Valle di Sole",
+  "lat": 46.35136,
+  "lon": 10.910353,
+  "a": "Via della Gana 10 38027 Malé"
+ },
+ "https://www.comune.peio.tn.it/api/openapi/vivere-il-comune/luoghi/fcfcf3e3f316fcb3771278f8e3aea630#Casa-dela-Bega-a-Strombiano": {
+  "n": "Casa dela Bèga a Strombiano",
+  "lat": 46.32327,
+  "lon": 10.7221,
+  "a": "Via alla Casacia, 7 - 38024 Peio (TN)"
+ },
+ "https://www.comune.vermiglio.tn.it/api/openapi/vivere-il-comune/luoghi/83e94cc19b5cfc45a446520f6951b2cb#Mercato": {
+  "n": "Mercato",
+  "lat": 46.298619,
+  "lon": 10.692682,
+  "a": "Piazza Giovanni XXIII - 38026 Vermiglio (TN)"
+ },
+ "https://www.comune.pergine.tn.it/api/openapi/vivere-il-comune/luoghi/a7ee9189e927d760b66aadceae90cb05#Biblioteca-sovracomunale-di-Pergine-Valsugana-e-Valle-del-Fersina-Ibergamoa-bibliotek-va-Persn-ont-van-Bersntol": {
+  "n": "Biblioteca sovracomunale di Pergine Valsugana e Valle del Fersina - Ibergamoa'bibliotek va Persn ont van Bersntol",
+  "lat": 46.062281,
+  "lon": 11.23945,
+  "a": "Biblioteca Comunale, Piazza Garibaldi, 7, 38057 Pergine Valsugana Italia"
+ },
+ "https://www.comune.pergine.tn.it/api/openapi/vivere-il-comune/luoghi/e6a9ab614840b8ac692bb7707cac03a5#Castello-di-Pergine": {
+  "n": "Castello di Pergine",
+  "lat": 46.059176,
+  "lon": 11.249303,
+  "a": "Castello di Pergine, Via al Castello 38057 Pergine Valsugana"
+ },
+ "https://www.comune.pergine.tn.it/api/openapi/vivere-il-comune/luoghi/26d2d428054a2ccc570fc06e9fbf664f#Teatro-comunale-di-Pergine": {
+  "n": "Teatro comunale di Pergine",
+  "lat": 46.06218,
+  "lon": 11.23901,
+  "a": "Piazza Garibaldi, 5/G, 38057 Pergine Valsugana (TN)"
+ },
+ "https://www.comune.pergine.tn.it/api/openapi/vivere-il-comune/luoghi/97dcbd3e78d7f65ee0eb8a7b62c35095#Sala-pubblica-ex-biblioteca-comunale": {
+  "n": "Sala pubblica ex biblioteca comunale",
+  "lat": 46.060479,
+  "lon": 11.238788,
+  "a": "Piazza Serra con entrata da Vicolo della Roggia, 38057 Pergine Valsugana"
+ },
+ "https://www.comune.pergine.tn.it/api/openapi/vivere-il-comune/luoghi/48d9cd167613e1675f5d7770bbf71669#Sala-Maier": {
+  "n": "Sala Maier",
+  "lat": 46.060572,
+  "lon": 11.239062,
+  "a": "Piazza Giovanni Serra, 14, 38057 Pergine Valsugana"
+ },
+ "https://www.comune.pergine.tn.it/api/openapi/vivere-il-comune/luoghi/5392269b3966d8eb5aeecd1d5737354c#Parco-Tre-Castagni": {
+  "n": "Parco Tre Castagni",
+  "lat": 46.06302,
+  "lon": 11.24962,
+  "a": "38057 Pergine Valsugana (TN)"
+ },
+ "https://www.comune.levico-terme.tn.it/api/openapi/vivere-il-comune/luoghi/luogo_2#Palazzo-del-Municipio": {
+  "n": "Palazzo del Municipio",
+  "lat": 46.01108,
+  "lon": 11.30247,
+  "a": "Via Marconi, 6 - 38056 Levico Terme (TN)"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/4cd34fc76d38de68ad24f5c26bf77256#Centro-d-arte-la-Fonte": {
+  "n": "Centro d'arte la Fonte",
+  "lat": 45.992355,
+  "lon": 11.261657,
+  "a": "Via Siccone 38052 Caldonazzo"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/b62a998094fb9b76956dde187244264c#Casa-della-Cultura": {
+  "n": "Casa della Cultura ",
+  "lat": 45.992338,
+  "lon": 11.262701,
+  "a": "Viale Stazione, 6 - 38052 Caldonazzo (TN)"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/f5c79f1c2b0deb7990909d1e1cb6b579#Oratorio-San-Sisto-e-Teatro-Parrocchiale": {
+  "n": "Oratorio San Sisto e Teatro Parrocchiale",
+  "lat": 45.991375,
+  "lon": 11.261083,
+  "a": "Via Monte Rive 38052 Caldonazzo"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/da22c2063a4dbf6aeb6cfe2b73a15862#Chiesa-di-San-Sisto-2024": {
+  "n": "Chiesa di San Sisto 2024",
+  "lat": 45.989963,
+  "lon": 11.264323,
+  "a": "chiesa di San Sisto, Piazza della Chiesa 38052 Caldonazzo"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/6d55425eee441c88cadba4e954a0f75c#Chiesa-di-San-Sisto-2024": {
+  "n": "Chiesa di San Sisto 2024",
+  "lat": 45.989963,
+  "lon": 11.264323,
+  "a": "chiesa di San Sisto,  Piazza della Chiesa 38052 Caldonazzo"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/51879be920b614cc51a489f8af5d059f#Teatro-tenda": {
+  "n": "Teatro tenda",
+  "lat": 45.992393,
+  "lon": 11.262553,
+  "a": "Viale Stazione - 38052 Caldonazzo (TN)"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/3d8e5eae073e23edf8d82d0be0cd5240#Palazzo-del-Municipio": {
+  "n": "Palazzo del Municipio",
+  "lat": 45.991334,
+  "lon": 11.261973,
+  "a": "Piazza del Municipio, 1 - 38052 Caldonazzo (TN)"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/8797a680aac9eed6bd785ff83ce38970#Piazza-del-Municipio": {
+  "n": "Piazza del Municipio",
+  "lat": 45.991728,
+  "lon": 11.261888,
+  "a": "Piazza Municipio 38052 Caldonazzo"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/1fe2edea705656d8039eb1eae11e65b8#Lago-di-Caldonazzo": {
+  "n": "Lago di Caldonazzo",
+  "lat": 46.017798,
+  "lon": 11.243407,
+  "a": "38052 Caldonazzo (TN)"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/43a644a88cd47a382fdd95b62b282149#Vigili-del-Fuoco-Volontari-di-Caldonazzo": {
+  "n": "Vigili del Fuoco Volontari di Caldonazzo",
+  "lat": 45.993255,
+  "lon": 11.260649,
+  "a": "Via Marconi, 7/a - 38052 Caldonazzo (TN)"
+ }
+}
