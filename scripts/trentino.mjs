@@ -72,12 +72,16 @@ export function occurrences(ti, from, to, max = 60) {
 
 const SKIP_TYPE = /riunion|consiglio|assemblea|bando|seduta|commissione|webinar|conferenza dei servizi/i;
 
-async function getJson(url) {
-  try {
-    const r = await fetch(url, { headers: { Accept: "application/json", "User-Agent": "eventi-dolomiti (open data)" }, signal: AbortSignal.timeout(20000) });
-    if (!r.ok) return { err: "HTTP " + r.status };
-    return { j: await r.json() };
-  } catch (e) { return { err: e.message }; }
+// i Comuni stanno sullo stesso server OpenCity: richieste lente e, se risponde "troppe richieste" (429), si aspetta e si riprova
+async function getJson(url, tries = 3) {
+  for (let i = 1; i <= tries; i++) {
+    try {
+      const r = await fetch(url, { headers: { Accept: "application/json", "User-Agent": "eventi-dolomiti (open data)" }, signal: AbortSignal.timeout(20000) });
+      if (r.status === 429 && i < tries) { await sleep(8000 * i); continue; }
+      if (!r.ok) return { err: "HTTP " + r.status };
+      return { j: await r.json() };
+    } catch (e) { if (i === tries) return { err: e.message }; await sleep(3000); }
+  }
 }
 
 /** Scarica gli eventi dei Comuni trentini tra from e to. Restituisce { events, details, report } */
@@ -102,7 +106,7 @@ export async function fetchTrentino({ from, to, placesCache, log, timeLeft }) {
         let lat = +it.geo?.latitude || 0, lon = +it.geo?.longitude || 0, addr = it.geo?.address || "", place = "", prec = "esatta";
         const pl = it.takes_place_in?.[0]?.uri;
         if (pl) {
-          if (placesCache[pl] === undefined && timeLeft()) { const r = await getJson(pl.split("#")[0]); placesCache[pl] = r.j ? { n: r.j.name || "", lat: +r.j.has_address?.latitude || 0, lon: +r.j.has_address?.longitude || 0, a: strip(r.j.has_address?.address || "").trim() } : null; await sleep(150); }
+          if (placesCache[pl] === undefined && timeLeft()) { const r = await getJson(pl.split("#")[0]); placesCache[pl] = r.j ? { n: r.j.name || "", lat: +r.j.has_address?.latitude || 0, lon: +r.j.has_address?.longitude || 0, a: strip(r.j.has_address?.address || "").trim() } : null; await sleep(500); }
           const P = placesCache[pl];
           if (P) { place = P.n; if (!lat && P.lat) { lat = P.lat; lon = P.lon; } if (!addr) addr = P.a; }
         }
@@ -127,7 +131,7 @@ export async function fetchTrentino({ from, to, placesCache, log, timeLeft }) {
         kept++;
       }
       url = j.next || null;
-      await sleep(200);
+      await sleep(900);
     }
     report.push(`${key}: ${err ? "non raggiungibile (" + err + ")" : `${got} letti, ${kept} nel periodo`}`);
     log && log(report.at(-1));

@@ -350,7 +350,7 @@ async function main() {
   // 5a) Trentino: API aperte dei Comuni
   {
     const placesCache = await readJson("data/tn-luoghi.json", {});
-    const tEnd = Date.now() + 5 * 60 * 1000;
+    const tEnd = Date.now() + 7 * 60 * 1000;
     const tn = await fetchTrentino({ from: T, to: END, placesCache, log, timeLeft: () => Date.now() < tEnd });
     const keyOf = e => (e.t?.it || "").toLowerCase().replace(/[^a-z0-9]+/g, "") + "|" + (e.dates?.[0]?.d || e.per?.from || "");
     const tnKeys = new Set();
