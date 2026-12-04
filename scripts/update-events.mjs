@@ -15,6 +15,7 @@ import { readFile, writeFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { scanSites } from "./scan-sites.mjs";
+import { fetchTrentino } from "./trentino.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = f => path.join(ROOT, f);
@@ -346,6 +347,24 @@ async function main() {
   const future = e => e.per ? e.per.to >= T : (e.dates || []).some(d => d.d >= T);
   const keepDates = e => e.per ? e : { ...e, dates: (e.dates || []).filter(d => d.d >= T) };
   const byId = new Map(out.map(e => [e.id, e]));
+  // 5a) Trentino: API aperte dei Comuni
+  {
+    const placesCache = await readJson("data/tn-luoghi.json", {});
+    const tEnd = Date.now() + 5 * 60 * 1000;
+    const tn = await fetchTrentino({ from: T, to: END, placesCache, log, timeLeft: () => Date.now() < tEnd });
+    const keyOf = e => (e.t?.it || "").toLowerCase().replace(/[^a-z0-9]+/g, "") + "|" + (e.dates?.[0]?.d || e.per?.from || "");
+    const tnKeys = new Set();
+    for (const e of tn.events) {
+      const old = prevById.get(e.id);
+      e.c = old?.c || cats(`${e.t.it} ${e._typ || ""}`); delete e._typ;
+      if (old?.v) e.v = old.v;
+      byId.set(e.id, e); details.set(e.id, tn.details.get(e.id)); tnKeys.add(keyOf(e));
+    }
+    // gli eventi trentini presi prima dai siti turistici (scansione AI) che ora arrivano dal Comune non si ripetono
+    for (let i = extra.length - 1; i >= 0; i--) if (tnKeys.has(keyOf(extra[i]))) extra.splice(i, 1);
+    stats.trentino = tn.events.length; stats.trentinoReport = tn.report;
+    await writeFile(P("data/tn-luoghi.json"), JSON.stringify(placesCache, null, 1)).catch(() => {});
+  }
   for (const e of extra) if (future(e) && !byId.has(e.id)) byId.set(e.id, keepDates(e));
   for (const e of manual) if (future(e)) byId.set(e.id, keepDates(e)); // il manuale vince
   // 6) annullamenti / nascosti
@@ -523,6 +542,7 @@ async function main() {
     `Data: ${T} (+${DAYS} giorni)`,
     `Eventi totali: ${final.length} (Open Data Hub ${stats.odh}, altre fonti/manuali ${final.length - stats.odh})`,
     `Nuovi da Open Data Hub: ${stats.nuovi}`,
+    `Trentino (Comuni, open data): ${stats.trentino || 0} eventi\n  ${(stats.trentinoReport || []).join("\n  ")}`,
     `Link: Alta Badia ${stats.badia}, Val Gardena ${stats.gardena}, organizzatore ${stats.org}, solo pagina nostra ${stats.lts} (Alta Badia non verificati: ${stats.abFalliti})`,
     `Scartati: senza coordinate/fuori area ${stats.senzaCoord}, licenza non CC0 ${stats.nonCC0}, non attivi ${drop.inattivo}, senza date nel periodo ${drop.senzaDate}, senza titolo ${drop.senzaTitolo}`,
     `Titoli DE uguali all'IT: ${odhSame}`,
