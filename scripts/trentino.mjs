@@ -10,12 +10,12 @@ const oneLine = (h, max = 170) => { const s = paras(h).join(" "); if (!s) return
 
 // Comuni turistici: dominio, valle (codice dell'app), centro del paese (se l'evento non ha coordinate)
 export const COMUNI = [
-  ["canazei", "comune.canazei.tn.it", "fassa", 46.4766, 11.7707], ["campitello", "comune.campitello.tn.it", "fassa", 46.4745, 11.7406],
-  ["mazzin", "comune.mazzin.tn.it", "fassa", 46.4580, 11.7020], ["sangiovannidifassa", "comune.sangiovannidifassa.tn.it", "fassa", 46.4338, 11.6838],
+  ["canazei", "comune.canazei.tn.it", "fassa", 46.4766, 11.7707], ["campitello", "comune.campitellodifassa.tn.it", "fassa", 46.4745, 11.7406],
+  ["mazzin", "comune.mazzin.tn.it", "fassa", 46.4580, 11.7020], ["sangiovannidifassa", "comune.senjandifassa.tn.it", "fassa", 46.4338, 11.6838],
   ["soraga", "comune.soraga.tn.it", "fassa", 46.3952, 11.6680], ["moena", "comune.moena.tn.it", "fassa", 46.3767, 11.6604],
   ["predazzo", "comune.predazzo.tn.it", "fiemme", 46.3108, 11.6010], ["cavalese", "comune.cavalese.tn.it", "fiemme", 46.2908, 11.4600],
-  ["tesero", "comune.tesero.tn.it", "fiemme", 46.2912, 11.5098], ["ziano", "comune.zianodifiemme.tn.it", "fiemme", 46.2858, 11.5650],
-  ["castello-molina", "comune.castello-molinadifiemme.tn.it", "fiemme", 46.2817, 11.4322],
+  ["tesero", "comune.tesero.tn.it", "fiemme", 46.2912, 11.5098], ["ziano", "comune.ziano.tn.it", "fiemme", 46.2858, 11.5650],
+  ["castello-molina", "comune.castello-molina.tn.it", "fiemme", 46.2817, 11.4322],
   ["primiero", "comune.primierosanmartinodicastrozza.tn.it", "primiero", 46.1767, 11.8291], ["imer", "comune.imer.tn.it", "primiero", 46.1489, 11.7957],
   ["mezzano", "comune.mezzano.tn.it", "primiero", 46.1539, 11.8077], ["canalsanbovo", "comune.canalsanbovo.tn.it", "primiero", 46.1559, 11.7316],
   ["trento", "comune.trento.it", "trento", 46.0679, 11.1211],
@@ -23,7 +23,7 @@ export const COMUNI = [
   ["folgaria", "comune.folgaria.tn.it", "vallagarina", 45.9156, 11.1709], ["lavarone", "comune.lavarone.tn.it", "vallagarina", 45.9367, 11.2525],
   ["rivadelgarda", "comune.rivadelgarda.tn.it", "garda", 45.8853, 10.8417], ["arco", "comune.arco.tn.it", "garda", 45.9175, 10.8866],
   ["nago-torbole", "comune.nago-torbole.tn.it", "garda", 45.8750, 10.8780],
-  ["pinzolo", "comune.pinzolo.tn.it", "giudicarie", 46.1597, 10.7647], ["tione", "comune.tione.tn.it", "giudicarie", 46.0355, 10.7271],
+  ["pinzolo", "comune.pinzolo.tn.it", "giudicarie", 46.1597, 10.7647], ["tione", "comune.tionediTrento.tn.it", "giudicarie", 46.0355, 10.7271],
   ["comano-terme", "comune.comanoterme.tn.it", "giudicarie", 46.0300, 10.8700],
   ["andalo", "comune.andalo.tn.it", "paganella", 46.1663, 11.0035], ["molveno", "comune.molveno.tn.it", "paganella", 46.1418, 10.9649],
   ["fai-della-paganella", "comune.faidellapaganella.tn.it", "paganella", 46.1795, 11.0688],
@@ -86,8 +86,8 @@ export async function fetchTrentino({ from, to, placesCache, log, timeLeft }) {
   for (const [key, host, v, clat, clon] of COMUNI) {
     if (!timeLeft()) { report.push(`${key}: rimandato (tempo)`); continue; }
     const base = `https://www.${host}`;
-    let url = `${base}/api/openapi/vivere-il-comune/eventi?limit=100&offset=0&sort=published&order=desc`, got = 0, kept = 0, err = "";
-    for (let page = 0; url && page < 8; page++) {
+    let url = `${base}/api/openapi/vivere-il-comune/eventi?limit=50&offset=0`, got = 0, kept = 0, err = "";
+    for (let page = 0; url && page < 14; page++) {
       const { j, err: e } = await getJson(url);
       if (e) { err = e; break; }
       const items = j.items || [];
