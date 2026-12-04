@@ -32,6 +32,8 @@ jobs:
           h = open("page.html", encoding="utf-8", errors="replace").read()
           h = re.sub(r"\s+", " ", h)
           pat = os.environ.get("PAT", "_")
+          if pat == "FULL":
+              print("....", h[:30000]); raise SystemExit
           n = 0
           for m in re.finditer(re.escape(pat), h):
               print("....", h[max(0, m.start() - 1200): m.end() + 800], "\n")
