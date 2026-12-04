@@ -49,6 +49,18 @@ main{padding:12px 16px 60px;max-width:1100px;margin:0 auto}
 .empty{color:var(--mut);padding:30px;text-align:center}
 dialog{border:0;border-radius:16px;max-width:640px;width:92%;padding:16px}
 dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tab{padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--bg);color:var(--ink);font-size:12px;text-align:center}
+.tab.on .cnt{background:#fff}
+.bell{background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8}
+.news{background:var(--card);border:1px solid #fbcfe8;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.news h3{margin:0 0 6px;font-size:15px}
+.news .it{font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.news .it:last-child{border-bottom:0}
+.why{font-size:12px;color:var(--warn);margin-top:4px}
+.scanbox{font-size:13px;margin:8px 0;padding:8px 10px;border-radius:10px;background:#f4f8ff;border:1px solid #dbe6fb}
 .help{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
 </style>
 </head>
@@ -66,10 +78,12 @@ dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:
     <button id="exp" class="pri">Esporta valutazioni</button>
     <button id="imp">Importa</button>
   </div>
+  <div class="tabs" id="tabs"></div>
   <div class="bar chips" id="chips"></div>
 </header>
 <main>
-  <div class="help">Ogni riga è un sito che il sistema turistico indica come fonte di uno o più eventi. La lista si aggiorna da sola ogni notte. Apri un sito, prova i link e scegli una <b>valutazione</b>: resta salvata in questo browser. Con <b>Esporta valutazioni</b> la copi e me la mandi, così la salvo per sempre nel progetto e lo script ne tiene conto.</div>
+  <div class="help"><b>✅ Funzionanti</b>: siti già provati che danno link giusti (link diretti, scansione che collega eventi, o eccezione suedtirol.info). <b>🔎 Da controllare</b>: siti ancora da valutare e siti segnati "da scansionare" che per ora non danno risultati, con il motivo. <b>🔔 Novità</b>: gli eventi che la scansione notturna ha appena collegato a un sito funzionante (ultimi 7 giorni). Le valutazioni restano salvate in questo browser: con <b>Esporta valutazioni</b> me le mandi e le salvo nel progetto.</div>
+  <div id="newsBox"></div>
   <div class="stats" id="stats"></div>
   <div id="list"></div>
 </main>
@@ -89,19 +103,37 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const VAL={"":"Da valutare",scan:"Funziona – da scansionare con AI",dir:"Funziona – link diretti agli eventi",no:"Non funziona / non utile",lts:"Usa suedtirol.info (eccezione)",ign:"Ignora (home, generico)"};
 const VCLS={"":"v-da",scan:"v-scan",dir:"v-dir",no:"v-no",ign:"v-ign",lts:"v-ign"};
 const VALLI={badia:"Val Badia",gardena:"Val Gardena",fassa:"Val di Fassa",arabba:"Arabba",pusteria:"Val Pusteria",isarco:"Valle Isarco",bolzano:"Bolzano",cortina:"Cortina",siusi:"Alpe di Siusi",ega:"Val d'Ega",fiemme:"Val di Fiemme",primiero:"Primiero",agordino:"Agordino",zoldo:"Val di Zoldo",cadore:"Cadore",belluno:"Belluno",venosta:"Val Venosta",merano:"Merano",vipiteno:"Vipiteno",aurina:"Valle Aurina",oltradige:"Oltradige",trento:"Trento",paganella:"Paganella",nonsole:"Non e Sole",giudicarie:"Giudicarie",valsugana:"Valsugana",garda:"Garda",vallagarina:"Vallagarina",comelico:"Comelico"};
-let DATA={fonti:[]},SAVED={},FILTER="tutte";
+let DATA={fonti:[]},SAVED={},FILTER="tutte",TAB="ok";
+function cat(f){const v=valOf(f.dominio).v||"";
+ if(v==="no"||v==="ign")return["esclusi",""];
+ if(v==="dir"||v==="lts")return["ok",""];
+ if(v==="scan"){const sc=f.scan,u=sc&&sc.ultima;
+  if(sc&&sc.collegati>0)return["ok",""];
+  if(!u)return["check","In attesa della prima scansione"];
+  if(u.bloccato)return["check","Il sito blocca la scansione automatica"];
+  if(!u.trovate)return["check","La scansione non trova pagine evento: serve un'altra pagina di partenza o un metodo diverso"];
+  return["check",`Trovate ${u.trovate} pagine evento, ma nessuna abbinata ai nostri eventi`]}
+ return["check","Da valutare"]}
+const TABS=[["novita","🔔 Novità"],["ok","✅ Funzionanti"],["check","🔎 Da controllare"],["esclusi","Esclusi"],["tutte","Tutte"]];
+function newsList(){const out=[];for(const f of DATA.fonti){if(cat(f)[0]!=="ok")continue;for(const n of (f.scan&&f.scan.nuovi)||[])out.push({...n,site:f.dominio})}return out.sort((a,b)=>b.d.localeCompare(a.d))}
 const KEY="fonti-valutazioni-v1";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}};
 let LOCAL=store.get();
 let ALIAS={};const valOf=d=>(LOCAL[d]||SAVED[d]||(ALIAS[d]||[]).map(a=>LOCAL[a]||SAVED[a]).find(Boolean)||{});
 function homeTag(f){const s=f.homeStato;if(s==null)return`<span class="tag">sito: da controllare</span>`;if(s>=200&&s<400)return`<span class="tag ok">sito raggiungibile</span>`;if(s===404||s===410)return`<span class="tag ko">sito: pagina non trovata</span>`;return`<span class="tag warn">sito: non risponde al controllo (${s||"rete"})</span>`}
-const FILTERS=[["tutte","Tutte"],["nuove","Nuove (7 giorni)"],["davalutare","Da valutare"],["specifici","Con link a eventi"],["costruiti","Link più precisi nell'app"],["generici","Solo home / elenchi"],["rotti","Con link rotti"],["altre","Altre fonti (non LTS)"],["scan","Da scansionare"],["dir","Link diretti"],["no","Non funziona"]];
+const FILTERS=[["tutte","Tutte"],["nuove","Siti nuovi (7 giorni)"],["davalutare","Da valutare"],["scan","Scansione"],["dir","Link diretti"],["specifici","Con link a eventi"],["generici","Solo home / elenchi"],["rotti","Con link rotti"],["altre","Altre fonti"]];
 function pass(f){const v=valOf(f.dominio).v||"";switch(FILTER){
  case"nuove":return f.nuovo;case"davalutare":return!v;case"specifici":return f.specifici>0;case"costruiti":return f.costruiti>0;case"generici":return f.specifici===0&&!f.costruiti;
  case"rotti":return f.linkRotti>0||f.homeStato===404;case"altre":return f.altra;case"scan":case"dir":case"no":return v===FILTER;default:return true}}
 function render(){
   const q=$("q").value.trim().toLowerCase(),srt=$("sort").value;
-  let L=DATA.fonti.filter(pass).filter(f=>!q||f.dominio.includes(q)||(f.anche||[]).some(a=>a.includes(q))||f.esempi.some(x=>(x.t||"").toLowerCase().includes(q)||(x.u||"").toLowerCase().includes(q))||(f.valle||[]).some(v=>(VALLI[v]||v).toLowerCase().includes(q)));
+  const news=newsList();
+  const counts={novita:news.length,ok:0,check:0,esclusi:0,tutte:DATA.fonti.length};for(const f of DATA.fonti)counts[cat(f)[0]]++;
+  $("tabs").innerHTML=TABS.map(([k,t])=>`<span class="tab${TAB===k?" on":""}${k==="novita"&&news.length?" bell":""}" data-t="${k}">${t}<span class="cnt">${counts[k]}</span></span>`).join("");
+  if(TAB==="novita"){$("chips").innerHTML="";$("stats").innerHTML="";const byD={};for(const n of news)(byD[n.d]=byD[n.d]||[]).push(n);
+   $("newsBox").innerHTML="";$("list").innerHTML=news.length?Object.entries(byD).map(([d,L])=>`<div class="news"><h3>Scansione del ${esc(d)}: ${L.length} eventi collegati</h3>${L.map(n=>`<div class="it"><b>${esc(n.t)}</b>${n.quando?` · ${esc(n.quando)}`:""} · <span class="sub">${esc(n.site)}</span><br><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.u)}</a> · <a href="./#e=${encodeURIComponent(n.id)}" target="_blank">vedi nell'app</a></div>`).join("")}</div>`).join(""):`<div class="empty">Nessuna novità negli ultimi 7 giorni.</div>`;return}
+  $("newsBox").innerHTML=news.length&&TAB!=="esclusi"?`<div class="news"><h3>🔔 ${news.length} eventi collegati di recente dai siti funzionanti</h3><span class="sub">Ultima: ${esc(news[0].d)} · apri la scheda "Novità" per vederli</span></div>`:"";
+  let L=DATA.fonti.filter(f=>TAB==="tutte"||cat(f)[0]===TAB).filter(pass).filter(f=>!q||f.dominio.includes(q)||(f.anche||[]).some(a=>a.includes(q))||f.esempi.some(x=>(x.t||"").toLowerCase().includes(q)||(x.u||"").toLowerCase().includes(q))||(f.valle||[]).some(v=>(VALLI[v]||v).toLowerCase().includes(q)));
   if(srt==="dominio")L.sort((a,b)=>a.dominio.localeCompare(b.dominio));
   else if(srt==="nuove")L.sort((a,b)=>(b.nuovo-a.nuovo)||String(b.dal).localeCompare(String(a.dal))||b.eventi-a.eventi);
   const all=DATA.fonti,cnt=k=>all.filter(f=>(valOf(f.dominio).v||"")===k).length;
@@ -111,14 +143,15 @@ function render(){
    <div class="top"><div><div class="dom"><a href="${esc(f.home)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(f.dominio)}</a></div>
     ${(f.anche||[]).length?`<div class="meta">stesso ente: ${f.anche.map(esc).join(", ")}</div>`:""}
     <div class="meta">${(f.valle||[]).map(x=>esc(VALLI[x]||x)).join(", ")}${f.dal&&f.dal!=="inizio"?` · vista dal ${esc(f.dal)}`:""}</div>
-    <div class="tags">${f.nuovo?`<span class="tag new">nuova</span>`:""}${f.altra?`<span class="tag">altra fonte</span>`:""}${f.costruiti?`<span class="tag ok">l'app usa un link più preciso: ${f.costruiti} eventi</span>`:""}${f.specifici?`<span class="tag ok">${f.specifici} link a eventi</span>`:""}${f.generici?`<span class="tag">${f.generici} link generici</span>`:""}${f.linkRotti?`<span class="tag ko">${f.linkRotti} link rotti</span>`:""}${homeTag(f)}<span class="vs ${VCLS[v.v||""]}">${esc(VAL[v.v||""])}</span></div></div>
+    <div class="tags">${f.nuovo?`<span class="tag new">nuova</span>`:""}${f.altra?`<span class="tag">altra fonte</span>`:""}${f.costruiti?`<span class="tag ok">l'app usa un link più preciso: ${f.costruiti} eventi</span>`:""}${f.specifici?`<span class="tag ok">${f.specifici} link a eventi</span>`:""}${f.generici?`<span class="tag">${f.generici} link generici</span>`:""}${f.linkRotti?`<span class="tag ko">${f.linkRotti} link rotti</span>`:""}${homeTag(f)}<span class="vs ${VCLS[v.v||""]}">${esc(VAL[v.v||""])}</span>${f.scan&&f.scan.collegati?`<span class="tag ok">${f.scan.collegati} eventi collegati dalla scansione</span>`:""}${f.scan&&f.scan.nuovi&&f.scan.nuovi.length&&cat(f)[0]==="ok"?`<span class="tag bell">🔔 ${f.scan.nuovi.length} nuovi</span>`:""}</div>${cat(f)[1]&&cat(f)[1]!=="Da valutare"?`<div class="why">⚠ ${esc(cat(f)[1])}</div>`:""}</div>
     <div class="right"><div class="n">${f.eventi}</div><div class="sub">eventi</div></div></div>
-   <div class="det">${f.esempi.map(x=>`<div class="ex">${x.spec?"🔗":"🏠"} <b>${esc(x.t)}</b>${x.d?` · ${esc(x.d)}`:""}<br><span class="sub">fonte:</span> <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u)}</a>${x.app?`<br><span class="sub">link usato dall'app:</span> <a href="${esc(x.app)}" target="_blank" rel="noopener">${esc(x.app)}</a>`:""} · <a href="./#e=${encodeURIComponent(x.id)}" target="_blank">vedi nell'app</a></div>`).join("")}
+   <div class="det">${f.scan&&f.scan.ultima?`<div class="scanbox">Ultima scansione ${esc(f.scan.ultima.d)}: ${f.scan.ultima.pagine} pagine lette, ${f.scan.ultima.trovate} pagine evento trovate${f.scan.ultima.conCodice?` (${f.scan.ultima.conCodice} con codice ufficiale)`:""}${f.scan.ultima.incerti?`, ${f.scan.ultima.incerti} abbinamenti incerti`:""}${f.scan.ultima.bloccato?", sito bloccato":""} · ${f.scan.collegati} eventi collegati in tutto</div>`:""}${f.esempi.map(x=>`<div class="ex">${x.spec?"🔗":"🏠"} <b>${esc(x.t)}</b>${x.d?` · ${esc(x.d)}`:""}<br><span class="sub">fonte:</span> <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u)}</a>${x.app?`<br><span class="sub">link usato dall'app:</span> <a href="${esc(x.app)}" target="_blank" rel="noopener">${esc(x.app)}</a>`:""} · <a href="./#e=${encodeURIComponent(x.id)}" target="_blank">vedi nell'app</a></div>`).join("")}
     <div class="eval"><select data-k="v">${Object.entries(VAL).map(([k,t])=>`<option value="${k}"${(v.v||"")===k?" selected":""}>${esc(t)}</option>`).join("")}</select>
     <input data-k="n" placeholder="Nota (es. pagina eventi: /veranstaltungen, locandine…)" value="${esc(v.n||"")}"></div></div></div>`}).join(""):`<div class="empty">Nessuna fonte con questi filtri.</div>`;
 }
 $("list").addEventListener("click",e=>{const top=e.target.closest(".top");if(top)top.parentNode.classList.toggle("open")});
 $("list").addEventListener("change",e=>{const el=e.target.closest("[data-k]");if(!el)return;const d=el.closest(".row").dataset.d;const cur={...valOf(d)};cur[el.dataset.k]=el.value;cur.d=new Date().toISOString().slice(0,10);LOCAL[d]=cur;store.set(LOCAL);if(el.dataset.k==="v"){const open=[...document.querySelectorAll(".row.open")].map(r=>r.dataset.d);render();open.forEach(x=>{const r=document.querySelector(`.row[data-d="${CSS.escape(x)}"]`);if(r)r.classList.add("open")})}});
+$("tabs").addEventListener("click",e=>{const c=e.target.closest(".tab");if(!c)return;TAB=c.dataset.t;FILTER="tutte";render()});
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;FILTER=c.dataset.f;render()});
 $("q").addEventListener("input",render);$("sort").addEventListener("change",render);
 $("exp").onclick=()=>{const all={...SAVED,...LOCAL};$("dlgT").textContent="Esporta valutazioni";$("dlgP").textContent="Copia questo testo e mandamelo in chat: lo salvo nel progetto.";$("dlgX").value=JSON.stringify(all,null,1);$("dlgCopy").hidden=false;$("dlgOk").hidden=true;$("dlg").showModal()};

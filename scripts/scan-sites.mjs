@@ -91,7 +91,7 @@ function extract(html, base, host) {
  * @param {Function} o.timeLeft
  * @param {Function} o.log
  */
-export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLeft, log, today, lastScan = {}, endAt }) {
+export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLeft, log, today, lastScan = {}, endAt, siteStats = {} }) {
   const year = +today.slice(0, 4);
   const report = [];
   // prima i siti scansionati da più tempo; ognuno ha una sua parte del tempo
@@ -161,6 +161,7 @@ export async function scanSites({ sites, candidates, saved, idLinks = {}, timeLe
     const nId = links.filter(l => l.lts).length;
     const perCodice = cands.filter(c => c.lts && idLinks[c.lts]).length;
     lastScan[site.main] = today;
+    siteStats[site.main] = { d: today, pagine: pages, trovate: found.size, conCodice: nId, perTitolo: matched, incerti: ambigui, bloccato: blocked > 0, errori: errors };
     report.push(`${site.main}: ${pages} pagine lette, ${found.size} pagine evento trovate${nId ? ` (${nId} con codice ufficiale)` : ""}, ${matched + perCodice} eventi collegati (${perCodice} per codice, ${matched} per titolo) su ${cands.filter(c => !c.hasLink).length} senza link${ambigui ? `, ${ambigui} incerti` : ""}${blocked ? `, BLOCCATO (${blocked})` : errors ? `, ${errors} pagine non lette` : ""}`);
     log(report.at(-1));
   }

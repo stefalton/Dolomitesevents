@@ -418,6 +418,7 @@ async function main() {
   const valut = await readJson("docs/fonti-valutazioni.json", {});
   // scansione dei siti segnati "da scansionare": cerca la pagina di ogni evento sul sito locale
   const scanSaved = await readJson("data/scan-links.json", {});
+  const scanStoria = await readJson("data/scan-storia.json", {}), siteStats = {}, scanSitesList = new Set();
   {
     const groupHosts = new Map(); for (const [h, m] of mainOf) { if (!groupHosts.has(m)) groupHosts.set(m, [m]); if (h !== m) groupHosts.get(m).push(h); }
     const sites = [], doneMain = new Set();
@@ -436,18 +437,27 @@ async function main() {
       L.push({ id: e.id, lts: (e.src?.lts || "").replace(/-/g, "").toUpperCase(), titles: [e.t?.it, e.t?.de, e.t?.en], dates: ds, hasLink: !!(e.src?.loc || (e.src?.u && !e.src?.lt)) || !!scanSaved[e.id] });
     }
     const scanEnd = Date.now() + 12 * 60 * 1000;
+    for (const x of sites) scanSitesList.add(x.main);
     const lastScan = scanSaved._ultimaScansione || (scanSaved._ultimaScansione = {});
     log(`Scansione siti locali: ${sites.map(x => x.main).join(", ")}`);
     const idLinks = scanSaved._perCodice || (scanSaved._perCodice = {});
-    stats.scan = await scanSites({ sites, candidates, saved: scanSaved, idLinks, timeLeft: () => Date.now() < scanEnd, endAt: scanEnd, lastScan, log, today: T });
+    stats.scan = await scanSites({ sites, candidates, saved: scanSaved, idLinks, timeLeft: () => Date.now() < scanEnd, endAt: scanEnd, lastScan, siteStats, log, today: T });
     // applica i link trovati (anche quelli delle notti precedenti)
     let applied = 0;
     for (const e of final) {
       const byId = e.src?.lts && idLinks[e.src.lts.replace(/-/g, "").toUpperCase()];
       const sv = byId ? { ...byId, s: "id" } : scanSaved[e.id]; if (!sv || e.src?.loc) continue;
       e.src = { ...(e.src || {}), loc: sv.loc, n: sv.site, u: Object.values(sv.loc)[0] }; delete e.src.lt; applied++;
+      // novità per la lista fonti: evento appena collegato a questo sito
+      const st = scanStoria[sv.site] || (scanStoria[sv.site] = { nuovi: [] });
+      if (!st.nuovi.some(x => x.id === e.id)) st.nuovi.unshift({ d: T, id: e.id, t: e.t?.it || "", u: e.src.u, quando: e.dates?.[0]?.d || e.per?.from || "" });
     }
     stats.scanApplicati = applied;
+    for (const [k, v] of Object.entries(scanStoria)) {
+      v.nuovi = (v.nuovi || []).filter(x => x.d >= addDays(T, -14)).slice(0, 60);
+      if (siteStats[k]) { v.ultima = siteStats[k]; v.storico = [{ d: T, collegatiOggi: v.nuovi.filter(x => x.d === T).length, ...siteStats[k] }, ...(v.storico || []).filter(x => x.d !== T)].slice(0, 14); }
+    }
+    for (const k of scanSitesList) if (!scanStoria[k]) scanStoria[k] = { nuovi: [], ultima: siteStats[k] || null };
   }
   // eccezioni decise nella lista fonti: per questi siti l'evento senza link specifico va su suedtirol.info
   const usaLts = h => valut[h]?.v === "lts";
@@ -495,6 +505,11 @@ async function main() {
       linkOk: linkSt.filter(x => x >= 200 && x < 400).length, linkRotti: linkSt.filter(isBroken).length,
       dal: storia[d.dominio], nuovo: storia[d.dominio] !== "inizio" && storia[d.dominio] >= addDays(T, -7), altra: !!d.altra,
       esempi: d.esempi,
+      ...(scanSitesList.has(d.dominio) || scanStoria[d.dominio] ? { scan: {
+        ultima: scanStoria[d.dominio]?.ultima || null,
+        collegati: final.filter(e => e.src?.n === d.dominio).length,
+        nuovi: (scanStoria[d.dominio]?.nuovi || []).filter(x => x.d >= addDays(T, -7)),
+      } } : {}),
     };
   }).sort((a, b) => b.eventi - a.eventi);
   stats.fonti = fontiOut.length;
@@ -533,6 +548,7 @@ async function main() {
   await writeFile(P("data/link-check.json"), JSON.stringify(checks, null, 1));
   await writeFile(P("data/fonti-storia.json"), JSON.stringify(storia, null, 1));
   await writeFile(P("data/scan-links.json"), JSON.stringify(scanSaved, null, 1));
+  await writeFile(P("data/scan-storia.json"), JSON.stringify(scanStoria, null, 1));
   await writeFile(P("docs/fonti.json"), JSON.stringify({ aggiornato: T, fonti: fontiOut, senzaFonte }));
 }
 
