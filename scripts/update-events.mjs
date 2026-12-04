@@ -443,6 +443,7 @@ async function main() {
     const sites = [], doneMain = new Set();
     for (const [k, v] of Object.entries(valut)) {
       if (v?.v !== "scan" && v?.v !== "ok") continue; // "Funziona": decide lo script come collegarsi
+      if (/(^|\.)comune\.[a-z0-9-]+\.tn\.it$|^comune\.trento\.it$/i.test(k)) continue; // Comuni trentini: arrivano già dall'API con il link giusto
       const main = mainOf.get(k) || k; if (doneMain.has(main)) continue; doneMain.add(main);
       const start = [...new Set(Object.entries(valut).filter(([kk]) => (mainOf.get(kk) || kk) === main).flatMap(([, vv]) => String(vv.n || "").match(/https?:\/\/[^\s"'),]+/g) || []))];
       if (!start.length) start.push("https://www." + main + "/");

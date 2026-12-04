@@ -75,8 +75,8 @@
  },
  "kastelruth.com": {
   "v": "scan",
-  "d": "2026-12-03",
-  "n": "eventi in italiano sono qui: https://www.castelrotto.com/alle-events-in-kastelruth-veranstaltungskalender.html"
+  "d": "2026-12-04",
+  "n": "https://www.castelrotto.com/alle-events-in-kastelruth-veranstaltungskalender.html"
  },
  "olang.com": {
   "v": "scan",
@@ -107,5 +107,55 @@
   "v": "scan",
   "d": "2026-12-04",
   "n": "Da provare: https://www.gitschberg-jochtal.com/it/eventi (il sito blocca alcuni programmi automatici)"
+ },
+ "comune.pergine.tn.it": {
+  "n": "https://www.comune.pergine.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "scan"
+ },
+ "comune.cles.tn.it": {
+  "v": "scan",
+  "d": "2026-12-04",
+  "n": "https://www.comune.cles.tn.it/Vivere-il-Comune/Eventi"
+ },
+ "comune.rovereto.tn.it": {
+  "v": "scan",
+  "d": "2026-12-04",
+  "n": "https://www.comune.rovereto.tn.it/Vivere-il-Comune/Eventi"
+ },
+ "comune.primierosanmartinodicastrozza.tn.it": {
+  "v": "scan",
+  "d": "2026-12-04",
+  "n": "https://www.comune.primierosanmartinodicastrozza.tn.it/Vivere-il-Comune/Eventi"
+ },
+ "comune.caldonazzo.tn.it": {
+  "n": "https://www.comune.caldonazzo.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "scan"
+ },
+ "comune.tesero.tn.it": {
+  "v": "scan",
+  "d": "2026-12-04",
+  "n": "https://www.comune.tesero.tn.it/Vivere-il-Comune/Eventi"
+ },
+ "comune.campitellodifassa.tn.it": {
+  "n": "https://www.comune.campitellodifassa.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "scan"
+ },
+ "comune.rivadelgarda.tn.it": {
+  "v": "scan",
+  "d": "2026-12-04",
+  "n": "https://www.comune.rivadelgarda.tn.it/Vivere-il-Comune/Eventi"
+ },
+ "comune.ziano.tn.it": {
+  "n": "https://www.comune.ziano.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "scan"
+ },
+ "comune.nago-torbole.tn.it": {
+  "v": "scan",
+  "d": "2026-12-04",
+  "n": "https://www.comune.nago-torbole.tn.it/Vivere-il-Comune/Eventi"
  }
 }
