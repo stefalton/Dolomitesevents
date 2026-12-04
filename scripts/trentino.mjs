@@ -57,7 +57,7 @@ export function occurrences(ti, from, to, max = 60) {
       if (okDay) {
         n++;
         if (spanDays && count === 1) { // un solo evento lungo più giorni → periodo
-          return { per: { from: d < from ? from : d, to: en.d } , s: st.t, e: en?.t || "" };
+          return { per: { from: d < from ? from : d, to: en.d }, start: d, span: spanDays, s: st.t, e: en?.t || "" };
         }
         if (d >= from) out.push({ d, s: st.t, e: en?.t && en.t !== st.t ? en.t : "" });
         if (out.length >= max) break;
@@ -90,7 +90,7 @@ export async function fetchTrentino({ from, to, placesCache, log, timeLeft }) {
   for (const [key, host, v, clat, clon] of COMUNI) {
     if (!timeLeft()) { report.push(`${key}: rimandato (tempo)`); continue; }
     const base = `https://www.${host}`;
-    let url = `${base}/api/openapi/vivere-il-comune/eventi?limit=50&offset=0`, got = 0, kept = 0, err = "";
+    let url = `${base}/api/openapi/vivere-il-comune/eventi?limit=50&offset=0`, got = 0, kept = 0, err = "", skippedLong = 0;
     for (let page = 0; url && page < 14; page++) {
       const { j, err: e } = await getJson(url);
       if (e) { err = e; break; }
@@ -102,6 +102,10 @@ export async function fetchTrentino({ from, to, placesCache, log, timeLeft }) {
         if (SKIP_TYPE.test(typ + " " + it.event_title)) continue;
         const when = occurrences(it.time_interval, from, to);
         if (!when) continue;
+        // periodi lunghissimi (es. una festa di agosto con fine messa al 2027) sono errori di inserimento:
+        // si tengono solo per mostre ed esposizioni
+        if (when.per && when.span > 45 && !/mostr|esposizion|exhibit|ausstell|presepi|mercatin/i.test(typ + " " + it.event_title)) { skippedLong++; continue; }
+        delete when.start; delete when.span;
         // luogo
         let lat = +it.geo?.latitude || 0, lon = +it.geo?.longitude || 0, addr = it.geo?.address || "", place = "", prec = "esatta";
         const pl = it.takes_place_in?.[0]?.uri;
@@ -133,7 +137,7 @@ export async function fetchTrentino({ from, to, placesCache, log, timeLeft }) {
       url = j.next || null;
       await sleep(900);
     }
-    report.push(`${key}: ${err ? "non raggiungibile (" + err + ")" : `${got} letti, ${kept} nel periodo`}`);
+    report.push(`${key}: ${err ? "non raggiungibile (" + err + ")" : `${got} letti, ${kept} nel periodo${skippedLong ? `, ${skippedLong} scartati (periodo troppo lungo)` : ""}`}`);
     log && log(report.at(-1));
   }
   // doppioni tra Comuni: stesso titolo e stessa prima data

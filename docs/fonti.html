@@ -44,6 +44,11 @@ main{padding:12px 16px 60px;max-width:1100px;margin:0 auto}
 .ex a{word-break:break-all}
 .eval{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .eval input{flex:1 1 220px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.vb{font:inherit;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer}
+.vb.ok{font-weight:650;padding:12px 18px}
+.vb.ok.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.vb.sm{font-size:13px;padding:8px 10px;color:var(--mut)}
+.vb.sm.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .vs{font-size:12px;padding:2px 8px;border-radius:999px}
 .v-scan{background:#e8f0fe;color:#1a56db}.v-dir{background:#effaf3;color:var(--ok)}.v-no{background:#fdf1f0;color:var(--ko)}.v-ign{background:#eee;color:#555}.v-da{background:#fdf8ea;color:var(--warn)}
 .empty{color:var(--mut);padding:30px;text-align:center}
@@ -100,8 +105,8 @@ dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const VAL={"":"Da valutare",scan:"Funziona – da scansionare con AI",dir:"Funziona – link diretti agli eventi",no:"Non funziona / non utile",lts:"Usa suedtirol.info (eccezione)",ign:"Ignora (home, generico)"};
-const VCLS={"":"v-da",scan:"v-scan",dir:"v-dir",no:"v-no",ign:"v-ign",lts:"v-ign"};
+const VAL={"":"Da valutare",ok:"Funziona",scan:"Funziona",dir:"Funziona",no:"Non funziona",ign:"Ignora",lts:"Usa suedtirol.info"};
+const VCLS={"":"v-da",ok:"v-dir",scan:"v-dir",dir:"v-dir",no:"v-no",ign:"v-ign",lts:"v-ign"};
 const VALLI={badia:"Val Badia",gardena:"Val Gardena",fassa:"Val di Fassa",arabba:"Arabba",pusteria:"Val Pusteria",isarco:"Valle Isarco",bolzano:"Bolzano",cortina:"Cortina",siusi:"Alpe di Siusi",ega:"Val d'Ega",fiemme:"Val di Fiemme",primiero:"Primiero",agordino:"Agordino",zoldo:"Val di Zoldo",cadore:"Cadore",belluno:"Belluno",venosta:"Val Venosta",merano:"Merano",vipiteno:"Vipiteno",aurina:"Valle Aurina",oltradige:"Oltradige",trento:"Trento",paganella:"Paganella",nonsole:"Non e Sole",giudicarie:"Giudicarie",valsugana:"Valsugana",garda:"Garda",vallagarina:"Vallagarina",comelico:"Comelico"};
 let DATA={fonti:[]},SAVED={},FILTER="tutte",TAB="ok";
 function cat(f){const v=valOf(f.dominio).v||"";
@@ -121,10 +126,10 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(
 let LOCAL=store.get();
 let ALIAS={};const valOf=d=>(LOCAL[d]||SAVED[d]||(ALIAS[d]||[]).map(a=>LOCAL[a]||SAVED[a]).find(Boolean)||{});
 function homeTag(f){const s=f.homeStato;if(s==null)return`<span class="tag">sito: da controllare</span>`;if(s>=200&&s<400)return`<span class="tag ok">sito raggiungibile</span>`;if(s===404||s===410)return`<span class="tag ko">sito: pagina non trovata</span>`;return`<span class="tag warn">sito: non risponde al controllo (${s||"rete"})</span>`}
-const FILTERS=[["tutte","Tutte"],["nuove","Siti nuovi (7 giorni)"],["davalutare","Da valutare"],["scan","Scansione"],["dir","Link diretti"],["specifici","Con link a eventi"],["generici","Solo home / elenchi"],["rotti","Con link rotti"],["altre","Altre fonti"]];
+const FILTERS=[["tutte","Tutte"],["nuove","Siti nuovi (7 giorni)"],["davalutare","Da valutare"],["funz","Funziona"],["no","Non funziona"],["specifici","Con link a eventi"],["generici","Solo home / elenchi"],["rotti","Con link rotti"],["altre","Altre fonti"]];
 function pass(f){const v=valOf(f.dominio).v||"";switch(FILTER){
  case"nuove":return f.nuovo;case"davalutare":return!v;case"specifici":return f.specifici>0;case"costruiti":return f.costruiti>0;case"generici":return f.specifici===0&&!f.costruiti;
- case"rotti":return f.linkRotti>0||f.homeStato===404;case"altre":return f.altra;case"scan":case"dir":case"no":return v===FILTER;default:return true}}
+ case"rotti":return f.linkRotti>0||f.homeStato===404;case"altre":return f.altra;case"funz":return v==="ok"||v==="scan"||v==="dir";case"no":return v===FILTER;default:return true}}
 function render(){
   const q=$("q").value.trim().toLowerCase(),srt=$("sort").value;
   const news=newsList();
@@ -146,10 +151,11 @@ function render(){
     <div class="tags">${f.nuovo?`<span class="tag new">nuova</span>`:""}${f.altra?`<span class="tag">altra fonte</span>`:""}${f.costruiti?`<span class="tag ok">l'app usa un link più preciso: ${f.costruiti} eventi</span>`:""}${f.specifici?`<span class="tag ok">${f.specifici} link a eventi</span>`:""}${f.generici?`<span class="tag">${f.generici} link generici</span>`:""}${f.linkRotti?`<span class="tag ko">${f.linkRotti} link rotti</span>`:""}${homeTag(f)}<span class="vs ${VCLS[v.v||""]}">${esc(VAL[v.v||""])}</span>${f.scan&&f.scan.collegati?`<span class="tag ok">${f.scan.collegati} eventi collegati dalla scansione</span>`:""}${f.scan&&f.scan.nuovi&&f.scan.nuovi.length&&cat(f)[0]==="ok"?`<span class="tag bell">🔔 ${f.scan.nuovi.length} nuovi</span>`:""}</div>${cat(f)[1]&&cat(f)[1]!=="Da valutare"?`<div class="why">⚠ ${esc(cat(f)[1])}</div>`:""}</div>
     <div class="right"><div class="n">${f.eventi}</div><div class="sub">eventi</div></div></div>
    <div class="det">${f.scan&&f.scan.ultima?`<div class="scanbox">Ultima scansione ${esc(f.scan.ultima.d)}: ${f.scan.ultima.pagine} pagine lette, ${f.scan.ultima.trovate} pagine evento trovate${f.scan.ultima.conCodice?` (${f.scan.ultima.conCodice} con codice ufficiale)`:""}${f.scan.ultima.incerti?`, ${f.scan.ultima.incerti} abbinamenti incerti`:""}${f.scan.ultima.bloccato?", sito bloccato":""} · ${f.scan.collegati} eventi collegati in tutto</div>`:""}${f.esempi.map(x=>`<div class="ex">${x.spec?"🔗":"🏠"} <b>${esc(x.t)}</b>${x.d?` · ${esc(x.d)}`:""}<br><span class="sub">fonte:</span> <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u)}</a>${x.app?`<br><span class="sub">link usato dall'app:</span> <a href="${esc(x.app)}" target="_blank" rel="noopener">${esc(x.app)}</a>`:""} · <a href="./#e=${encodeURIComponent(x.id)}" target="_blank">vedi nell'app</a></div>`).join("")}
-    <div class="eval"><select data-k="v">${Object.entries(VAL).map(([k,t])=>`<option value="${k}"${(v.v||"")===k?" selected":""}>${esc(t)}</option>`).join("")}</select>
-    <input data-k="n" placeholder="Nota (es. pagina eventi: /veranstaltungen, locandine…)" value="${esc(v.n||"")}"></div></div></div>`}).join(""):`<div class="empty">Nessuna fonte con questi filtri.</div>`;
+    <div class="eval">${(()=>{const cur=v.v||"",isOk=cur==="ok"||cur==="scan"||cur==="dir";return `<button class="vb ok${isOk?" on":""}" data-v="ok">✅ Funziona</button><button class="vb sm${cur==="no"?" on":""}" data-v="no">❌ Non funziona</button><button class="vb sm${cur==="ign"?" on":""}" data-v="ign">Ignora</button><button class="vb sm${cur==="lts"?" on":""}" data-v="lts">Usa suedtirol.info</button>${cur?`<button class="vb sm" data-v="">↺</button>`:""}`})()}</div>
+    <div class="eval"><input data-k="n" placeholder="Link della pagina eventi (e, se vuoi, una nota)" value="${esc(v.n||"")}"></div></div></div>`}).join(""):`<div class="empty">Nessuna fonte con questi filtri.</div>`;
 }
-$("list").addEventListener("click",e=>{const top=e.target.closest(".top");if(top)top.parentNode.classList.toggle("open")});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".vb");if(b){const d=b.closest(".row").dataset.d;const cur={...valOf(d)};const nv=b.dataset.v;cur.v=(nv==="ok"&&(cur.v==="scan"||cur.v==="dir"))?cur.v:nv;cur.d=new Date().toISOString().slice(0,10);LOCAL[d]=cur;store.set(LOCAL);const open=[...document.querySelectorAll(".row.open")].map(r=>r.dataset.d);render();open.forEach(x=>{const r=document.querySelector(`.row[data-d="${CSS.escape(x)}"]`);if(r)r.classList.add("open")});return}
+ const top=e.target.closest(".top");if(top)top.parentNode.classList.toggle("open")});
 $("list").addEventListener("change",e=>{const el=e.target.closest("[data-k]");if(!el)return;const d=el.closest(".row").dataset.d;const cur={...valOf(d)};cur[el.dataset.k]=el.value;cur.d=new Date().toISOString().slice(0,10);LOCAL[d]=cur;store.set(LOCAL);if(el.dataset.k==="v"){const open=[...document.querySelectorAll(".row.open")].map(r=>r.dataset.d);render();open.forEach(x=>{const r=document.querySelector(`.row[data-d="${CSS.escape(x)}"]`);if(r)r.classList.add("open")})}});
 $("tabs").addEventListener("click",e=>{const c=e.target.closest(".tab");if(!c)return;TAB=c.dataset.t;FILTER="tutte";render()});
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;FILTER=c.dataset.f;render()});

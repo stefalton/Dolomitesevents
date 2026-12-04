@@ -442,7 +442,7 @@ async function main() {
     const groupHosts = new Map(); for (const [h, m] of mainOf) { if (!groupHosts.has(m)) groupHosts.set(m, [m]); if (h !== m) groupHosts.get(m).push(h); }
     const sites = [], doneMain = new Set();
     for (const [k, v] of Object.entries(valut)) {
-      if (v?.v !== "scan") continue;
+      if (v?.v !== "scan" && v?.v !== "ok") continue; // "Funziona": decide lo script come collegarsi
       const main = mainOf.get(k) || k; if (doneMain.has(main)) continue; doneMain.add(main);
       const start = [...new Set(Object.entries(valut).filter(([kk]) => (mainOf.get(kk) || kk) === main).flatMap(([, vv]) => String(vv.n || "").match(/https?:\/\/[^\s"'),]+/g) || []))];
       if (!start.length) start.push("https://www." + main + "/");
