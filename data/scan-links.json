@@ -1613,6 +1613,24 @@
     "it": "https://www.ahrntal.com/it/vacanza-in-valle-aurina/manifestazioni/rid-FE980722096B40AFB33D31D56E749137-bambini-tra-loro-avventura-con-i-lama.html?date=2026-12-12"
    },
    "site": "ahrntal.com"
+  },
+  "AF8DC80DBC7543FA89A7C3F58E6E8DF1": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/AF8DC80DBC7543FA89A7C3F58E6E8DF1-evento-inaugurale-750-giorni-750-anni-di-vipiteno.html?date=2026-12-11"
+   },
+   "site": "sterzing.com"
+  },
+  "91876336B6624D80B44E5C853A69E5BD": {
+   "loc": {
+    "it": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/91876336B6624D80B44E5C853A69E5BD-presentazione-del-libro-vipiteno-ieri-e-oggi.html?date=2026-12-18"
+   },
+   "site": "sterzing.com"
+  },
+  "342A351D4DF84CF68738734115B92D33": {
+   "loc": {
+    "de": "https://www.ratschings.info/de/aktiv-in-der-natur/events/rid-342A351D4DF84CF68738734115B92D33-e-buchvorstellung-gipfel-und-pioniere-geschichte-der-gruendervaeter.html"
+   },
+   "site": "ratschings.info"
   }
  },
  "odh-EC82D387": {
@@ -1701,6 +1719,46 @@
    "it": "https://www.bruneck.com/it/eventi/guida-alla-citt-di-brunico-dinverno_43281"
   },
   "site": "bruneck.com",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-A1F48E36": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/kleiner-bauernmarkt-im-zentrum-von-kaltern-1.html?date=05.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-0C6DF52F": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/nikolausmarkt-am-rottenburgerplatz.html?date=05.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-F2BA9D74": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-8CCEDB29": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-5-dezember-2026.html?date=05.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-04"
+ },
+ "odh-AA80A308": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/rostnbochtuifl-krampuslauf-2026.html?date=07.12.2026"
+  },
+  "site": "caldaro.info",
   "s": 1,
   "d": "2026-12-04"
  }

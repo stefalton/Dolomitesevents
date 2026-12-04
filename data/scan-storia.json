@@ -33,8 +33,8 @@
   "ultima": {
    "d": "2026-12-04",
    "pagine": 35,
-   "trovate": 270,
-   "conCodice": 243,
+   "trovate": 269,
+   "conCodice": 242,
    "perTitolo": 0,
    "incerti": 0,
    "bloccato": false,
@@ -45,8 +45,8 @@
     "d": "2026-12-04",
     "collegatiOggi": 4,
     "pagine": 35,
-    "trovate": 270,
-    "conCodice": 243,
+    "trovate": 269,
+    "conCodice": 242,
     "perTitolo": 0,
     "incerti": 0,
     "bloccato": false,
@@ -65,7 +65,20 @@
    "incerti": 0,
    "bloccato": false,
    "errori": 0
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 35,
+    "trovate": 107,
+    "conCodice": 107,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 0
+   }
+  ]
  },
  "dreizinnen.com": {
   "nuovi": [],
@@ -78,46 +91,106 @@
    "incerti": 0,
    "bloccato": false,
    "errori": 4
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 35,
+    "trovate": 32,
+    "conCodice": 17,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 4
+   }
+  ]
  },
  "klausen.it": {
   "nuovi": [],
   "ultima": {
    "d": "2026-12-04",
-   "pagine": 35,
-   "trovate": 18,
+   "pagine": 1,
+   "trovate": 0,
    "conCodice": 0,
    "perTitolo": 0,
    "incerti": 0,
    "bloccato": false,
-   "errori": 3
-  }
+   "errori": 1
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 1,
+    "trovate": 0,
+    "conCodice": 0,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 1
+   }
+  ]
  },
  "sterzing.com": {
-  "nuovi": [],
+  "nuovi": [
+   {
+    "d": "2026-12-04",
+    "id": "odh-AF8DC80D",
+    "t": "EVENTO INAUGURALE 750 giorni 750 anni di Vipiteno",
+    "u": "https://www.vipiteno.com/it/eventi/tutti-gli-eventi/calendario-eventi/AF8DC80DBC7543FA89A7C3F58E6E8DF1-evento-inaugurale-750-giorni-750-anni-di-vipiteno.html?date=2026-12-11",
+    "quando": "2026-12-11"
+   }
+  ],
   "ultima": {
    "d": "2026-12-04",
-   "pagine": 11,
-   "trovate": 759,
-   "conCodice": 741,
+   "pagine": 25,
+   "trovate": 773,
+   "conCodice": 752,
    "perTitolo": 0,
    "incerti": 0,
    "bloccato": false,
    "errori": 0
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 1,
+    "pagine": 25,
+    "trovate": 773,
+    "conCodice": 752,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 0
+   }
+  ]
  },
  "ratschings.info": {
   "nuovi": [],
   "ultima": {
    "d": "2026-12-04",
    "pagine": 35,
-   "trovate": 153,
-   "conCodice": 153,
+   "trovate": 158,
+   "conCodice": 158,
    "perTitolo": 0,
    "incerti": 0,
    "bloccato": false,
    "errori": 0
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 35,
+    "trovate": 158,
+    "conCodice": 158,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 0
+   }
+  ]
  },
  "gossensass.org": {
   "nuovi": [],
@@ -130,20 +203,82 @@
    "incerti": 0,
    "bloccato": false,
    "errori": 0
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 29,
+    "trovate": 19,
+    "conCodice": 0,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 0
+   }
+  ]
  },
  "caldaro.info": {
-  "nuovi": [],
+  "nuovi": [
+   {
+    "d": "2026-12-04",
+    "id": "odh-0C6DF52F",
+    "t": "Mercato di San Nicolò in Piazza Rottenburg",
+    "u": "https://www.kaltern.com/de/events/nikolausmarkt-am-rottenburgerplatz.html?date=05.12.2026",
+    "quando": "2026-12-05"
+   },
+   {
+    "d": "2026-12-04",
+    "id": "odh-8CCEDB29",
+    "t": "Programma Mercatino di Natale 5 dicembre 2026",
+    "u": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-5-dezember-2026.html?date=05.12.2026",
+    "quando": "2026-12-05"
+   },
+   {
+    "d": "2026-12-04",
+    "id": "odh-F2BA9D74",
+    "t": "Programma Mercatino di Natale 4 dicembre 2026",
+    "u": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-4-dezember-2026.html?date=04.12.2026",
+    "quando": "2026-12-04"
+   },
+   {
+    "d": "2026-12-04",
+    "id": "odh-A1F48E36",
+    "t": "Mercatino del contadino nel centro storico",
+    "u": "https://www.kaltern.com/de/events/kleiner-bauernmarkt-im-zentrum-von-kaltern-1.html?date=05.12.2026",
+    "quando": "2026-12-05"
+   },
+   {
+    "d": "2026-12-04",
+    "id": "odh-AA80A308",
+    "t": "Sfilata dei \"Krampus\" dei Rostnbochtuifl 2026",
+    "u": "https://www.kaltern.com/de/events/rostnbochtuifl-krampuslauf-2026.html?date=07.12.2026",
+    "quando": "2026-12-07"
+   }
+  ],
   "ultima": {
    "d": "2026-12-04",
    "pagine": 13,
    "trovate": 14,
    "conCodice": 0,
-   "perTitolo": 0,
+   "perTitolo": 5,
    "incerti": 0,
    "bloccato": false,
    "errori": 0
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 5,
+    "pagine": 13,
+    "trovate": 14,
+    "conCodice": 0,
+    "perTitolo": 5,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 0
+   }
+  ]
  },
  "gsieser-tal.com": {
   "nuovi": [],
@@ -156,7 +291,20 @@
    "incerti": 0,
    "bloccato": false,
    "errori": 0
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 35,
+    "trovate": 203,
+    "conCodice": 202,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 0
+   }
+  ]
  },
  "kastelruth.com": {
   "nuovi": [],
@@ -169,7 +317,20 @@
    "incerti": 0,
    "bloccato": false,
    "errori": 0
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 1,
+    "trovate": 0,
+    "conCodice": 0,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 0
+   }
+  ]
  },
  "olang.com": {
   "nuovi": [],
@@ -182,7 +343,20 @@
    "incerti": 1,
    "bloccato": false,
    "errori": 7
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 35,
+    "trovate": 72,
+    "conCodice": 29,
+    "perTitolo": 0,
+    "incerti": 1,
+    "bloccato": false,
+    "errori": 7
+   }
+  ]
  },
  "antholzertal.com": {
   "nuovi": [],
@@ -195,7 +369,20 @@
    "incerti": 0,
    "bloccato": false,
    "errori": 3
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 35,
+    "trovate": 46,
+    "conCodice": 35,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 3
+   }
+  ]
  },
  "bruneck.com": {
   "nuovi": [],
@@ -208,7 +395,20 @@
    "incerti": 0,
    "bloccato": false,
    "errori": 0
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 35,
+    "trovate": 27,
+    "conCodice": 26,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 0
+   }
+  ]
  },
  "kiens.bz": {
   "nuovi": [],
@@ -221,7 +421,20 @@
    "incerti": 0,
    "bloccato": false,
    "errori": 2
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 29,
+    "trovate": 0,
+    "conCodice": 0,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 2
+   }
+  ]
  },
  "gitschberg-jochtal.com": {
   "nuovi": [],
@@ -234,6 +447,19 @@
    "incerti": 0,
    "bloccato": false,
    "errori": 1
-  }
+  },
+  "storico": [
+   {
+    "d": "2026-12-04",
+    "collegatiOggi": 0,
+    "pagine": 1,
+    "trovate": 0,
+    "conCodice": 0,
+    "perTitolo": 0,
+    "incerti": 0,
+    "bloccato": false,
+    "errori": 1
+   }
+  ]
  }
 }
