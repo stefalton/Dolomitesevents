@@ -136,10 +136,23 @@ function cats(text) {
 
 // ---------- valle: quella del punto noto più vicino ----------
 let VREF = [];
-function valley(lat, lon) {
+const PROV_VALLI = { bz: ["badia", "gardena", "siusi", "ega", "pusteria", "aurina", "isarco", "vipiteno", "bolzano", "merano", "venosta", "oltradige"],
+  tn: ["fassa", "fiemme", "primiero", "trento", "paganella", "nonsole", "giudicarie", "valsugana", "garda", "vallagarina"],
+  bl: ["arabba", "cortina", "agordino", "zoldo", "cadore", "belluno", "comelico"] };
+function valley(lat, lon, prov) {
   let best = null, bd = 1e9;
-  for (const [a, b, v] of VREF) { const d = km(lat, lon, a, b); if (d < bd) { bd = d; best = v; } }
-  return best || "bolzano";
+  for (const [a, b, v] of VREF) { if (prov && !PROV_VALLI[prov].includes(v)) continue; const d = km(lat, lon, a, b); if (d < bd) { bd = d; best = v; } }
+  return prov ? (bd <= 12 ? best : null) : (best || "bolzano");
+}
+// provincia dal CAP dell'indirizzo del luogo (38… Trento, 39… Bolzano, 32… Belluno): ogni paese appartiene alla sua provincia
+function provFromZip(it) {
+  for (const L of ["it", "de", "en"]) { const z = String(it.ContactInfos?.[L]?.ZipCode || "").trim(); if (/^38\d{3}$/.test(z)) return "tn"; if (/^39\d{3}$/.test(z)) return "bz"; if (/^32\d{3}$/.test(z)) return "bl"; }
+  return null;
+}
+function valleyOf(it, lat, lon) {
+  const base = valley(lat, lon), pz = provFromZip(it);
+  if (!pz || PROV_VALLI[pz].includes(base)) return base;
+  return valley(lat, lon, pz) || base; // il CAP dice un'altra provincia e il luogo è vicino al confine: vale la provincia del CAP
 }
 
 // ---------- date ----------
@@ -284,7 +297,7 @@ async function main() {
     const e = {
       id,
       t: { it: tIt, de: tDe, en: tEn },
-      v: old?.v || valley(lat, lon),
+      v: valleyOf(it, lat, lon),
       p: old?.p || it.LocationInfo?.MunicipalityInfo?.Name?.it || "",
       lat: +lat.toFixed(4), lon: +lon.toFixed(4),
       c: old?.c || cats(`${tIt} ${tDe} ${tEn}`),
