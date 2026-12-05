@@ -538,6 +538,10 @@ async function main() {
     if (!storia[d.dominio]) storia[d.dominio] = primaVolta ? "inizio" : T;
     if (recheck(d.home) && timeLeft()) { checks[d.home] = { s: await pageStatus(d.home), d: T }; await sleep(150); }
   }
+  // ultima data in cui ogni sito aveva eventi collegati alla pagina giusta (serve per lo stato "Da rivedere")
+  const connessi = await readJson("data/fonti-connessi.json", {});
+  for (const d of dom.values()) if (d.specifici > 0 || d.costruiti > 0 || final.some(e => e.src?.n === d.dominio && e.src?.loc)) connessi[d.dominio] = T;
+  await writeFile(P("data/fonti-connessi.json"), JSON.stringify(connessi, null, 1)).catch(() => {});
   const fontiOut = [...dom.values()].map(d => {
     const linkSt = d.esempi.map(x => checks[x.u]?.s).filter(x => x !== undefined);
     return {
@@ -546,7 +550,7 @@ async function main() {
       home: d.home, homeStato: checks[d.home]?.s ?? null,
       linkOk: linkSt.filter(x => x >= 200 && x < 400).length, linkRotti: linkSt.filter(isBroken).length,
       dal: storia[d.dominio], nuovo: storia[d.dominio] !== "inizio" && storia[d.dominio] >= addDays(T, -7), altra: !!d.altra,
-      esempi: d.esempi,
+      esempi: d.esempi, eraConnesso: connessi[d.dominio] || null,
       ...(scanSitesList.has(d.dominio) || scanStoria[d.dominio] ? { scan: {
         ultima: scanStoria[d.dominio]?.ultima || null,
         collegati: final.filter(e => e.src?.n === d.dominio).length,
