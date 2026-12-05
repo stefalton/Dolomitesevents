@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { scanSites } from "./scan-sites.mjs";
 import { fetchTrentino } from "./trentino.mjs";
+import { linkFromSitemaps } from "./apt-sitemap.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = f => path.join(ROOT, f);
@@ -376,6 +377,13 @@ async function main() {
     final.push(e);
   }
   final.sort((a, b) => km(CORVARA[0], CORVARA[1], a.lat, a.lon) - km(CORVARA[0], CORVARA[1], b.lat, b.lon));
+
+  // 6a) link alla pagina dell'evento sul sito dell'APT (es. fassa.com), trovata tramite la sitemap pubblica
+  try {
+    const aptCache = await readJson("data/apt-date.json", {});
+    stats.apt = await linkFromSitemaps({ events: final, cache: aptCache, log, endAt: Date.now() + 4 * 60 * 1000, today: T });
+    await writeFile(P("data/apt-date.json"), JSON.stringify(aptCache, null, 1)).catch(() => {});
+  } catch (err) { log("APT sitemap: errore " + (err?.message || err)); }
 
   // 6b) controllo di tutti i link che NON sono suedtirol.info (ogni link ricontrollato ogni 7 giorni)
   const checks = await readJson("data/link-check.json", {});
