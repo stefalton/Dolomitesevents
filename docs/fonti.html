@@ -59,6 +59,7 @@ dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:
 .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tab .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--bg);color:var(--ink);font-size:12px;text-align:center}
 .tab.on .cnt{background:#fff}
+.prov .tab{font-weight:600}.prov .tab.on{background:#1d6b3a;border-color:#1d6b3a}
 .bell{background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8}
 .news{background:var(--card);border:1px solid #fbcfe8;border-radius:14px;padding:10px 12px;margin-bottom:12px}
 .news h3{margin:0 0 6px;font-size:15px}
@@ -83,6 +84,7 @@ dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:
     <button id="exp" class="pri">Esporta valutazioni</button>
     <button id="imp">Importa</button>
   </div>
+  <div class="tabs prov" id="prov"></div>
   <div class="tabs" id="tabs"></div>
   <div class="bar chips" id="chips"></div>
 </header>
@@ -109,6 +111,11 @@ const VAL={"":"Da valutare",ok:"Funziona",scan:"Funziona",dir:"Funziona",no:"Non
 const VCLS={"":"v-da",ok:"v-dir",scan:"v-dir",dir:"v-dir",no:"v-no",ign:"v-ign",lts:"v-ign"};
 const VALLI={badia:"Val Badia",gardena:"Val Gardena",fassa:"Val di Fassa",arabba:"Arabba",pusteria:"Val Pusteria",isarco:"Valle Isarco",bolzano:"Bolzano",cortina:"Cortina",siusi:"Alpe di Siusi",ega:"Val d'Ega",fiemme:"Val di Fiemme",primiero:"Primiero",agordino:"Agordino",zoldo:"Val di Zoldo",cadore:"Cadore",belluno:"Belluno",venosta:"Val Venosta",merano:"Merano",vipiteno:"Vipiteno",aurina:"Valle Aurina",oltradige:"Oltradige",trento:"Trento",paganella:"Paganella",nonsole:"Non e Sole",giudicarie:"Giudicarie",valsugana:"Valsugana",garda:"Garda",vallagarina:"Vallagarina",comelico:"Comelico"};
 let DATA={fonti:[]},SAVED={},FILTER="tutte",TAB="ok";
+const PROVV={bz:["badia","gardena","siusi","ega","pusteria","aurina","isarco","vipiteno","bolzano","merano","venosta","oltradige"],tn:["fassa","fiemme","primiero","trento","paganella","nonsole","giudicarie","valsugana","garda","vallagarina"],bl:["arabba","cortina","agordino","zoldo","cadore","belluno","comelico"]};
+const PROVS=[["tutte","Tutte le province"],["bz","Alto Adige"],["tn","Trentino"],["bl","Bellunese"]];
+let PROV=(()=>{try{return localStorage.getItem("fonti-prov")||"tutte"}catch(_){return"tutte"}})();
+function provOf(f){const s=new Set();for(const v of f.valle||[])for(const[k,L]of Object.entries(PROVV))if(L.includes(v))s.add(k);if(/\.tn\.it$/.test(f.dominio))s.add("tn");return s}
+const FONTI=()=>PROV==="tutte"?DATA.fonti:DATA.fonti.filter(f=>provOf(f).has(PROV));
 function cat(f){const v=valOf(f.dominio).v||"";
  if(v==="no"||v==="ign")return["esclusi",""];
  if(v==="dir"||v==="lts")return["ok",""];
@@ -120,7 +127,7 @@ function cat(f){const v=valOf(f.dominio).v||"";
   return["check",`Trovate ${u.trovate} pagine evento, ma nessuna abbinata ai nostri eventi`]}
  return["check","Da valutare"]}
 const TABS=[["novita","🔔 Novità"],["ok","✅ Funzionanti"],["check","🔎 Da controllare"],["esclusi","Esclusi"],["tutte","Tutte"]];
-function newsList(){const out=[];for(const f of DATA.fonti){if(cat(f)[0]!=="ok")continue;for(const n of (f.scan&&f.scan.nuovi)||[])out.push({...n,site:f.dominio})}return out.sort((a,b)=>b.d.localeCompare(a.d))}
+function newsList(){const out=[];for(const f of FONTI()){if(cat(f)[0]!=="ok")continue;for(const n of (f.scan&&f.scan.nuovi)||[])out.push({...n,site:f.dominio})}return out.sort((a,b)=>b.d.localeCompare(a.d))}
 const KEY="fonti-valutazioni-v1";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(_){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}};
 let LOCAL=store.get();
@@ -133,15 +140,16 @@ function pass(f){const v=valOf(f.dominio).v||"";switch(FILTER){
 function render(){
   const q=$("q").value.trim().toLowerCase(),srt=$("sort").value;
   const news=newsList();
-  const counts={novita:news.length,ok:0,check:0,esclusi:0,tutte:DATA.fonti.length};for(const f of DATA.fonti)counts[cat(f)[0]]++;
+  const FF=FONTI(),counts={novita:news.length,ok:0,check:0,esclusi:0,tutte:FF.length};for(const f of FF)counts[cat(f)[0]]++;
+  $("prov").innerHTML=PROVS.map(([k,t])=>{const n=k==="tutte"?DATA.fonti.length:DATA.fonti.filter(f=>provOf(f).has(k)).length;return`<span class="tab${PROV===k?" on":""}" data-p="${k}">${t}<span class="cnt">${n}</span></span>`}).join("");
   $("tabs").innerHTML=TABS.map(([k,t])=>`<span class="tab${TAB===k?" on":""}${k==="novita"&&news.length?" bell":""}" data-t="${k}">${t}<span class="cnt">${counts[k]}</span></span>`).join("");
   if(TAB==="novita"){$("chips").innerHTML="";$("stats").innerHTML="";const byD={};for(const n of news)(byD[n.d]=byD[n.d]||[]).push(n);
    $("newsBox").innerHTML="";$("list").innerHTML=news.length?Object.entries(byD).map(([d,L])=>`<div class="news"><h3>Scansione del ${esc(d)}: ${L.length} eventi collegati</h3>${L.map(n=>`<div class="it"><b>${esc(n.t)}</b>${n.quando?` · ${esc(n.quando)}`:""} · <span class="sub">${esc(n.site)}</span><br><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.u)}</a> · <a href="./#e=${encodeURIComponent(n.id)}" target="_blank">vedi nell'app</a></div>`).join("")}</div>`).join(""):`<div class="empty">Nessuna novità negli ultimi 7 giorni.</div>`;return}
   $("newsBox").innerHTML=news.length&&TAB!=="esclusi"?`<div class="news"><h3>🔔 ${news.length} eventi collegati di recente dai siti funzionanti</h3><span class="sub">Ultima: ${esc(news[0].d)} · apri la scheda "Novità" per vederli</span></div>`:"";
-  let L=DATA.fonti.filter(f=>TAB==="tutte"||cat(f)[0]===TAB).filter(pass).filter(f=>!q||f.dominio.includes(q)||(f.anche||[]).some(a=>a.includes(q))||f.esempi.some(x=>(x.t||"").toLowerCase().includes(q)||(x.u||"").toLowerCase().includes(q))||(f.valle||[]).some(v=>(VALLI[v]||v).toLowerCase().includes(q)));
+  let L=FF.filter(f=>TAB==="tutte"||cat(f)[0]===TAB).filter(pass).filter(f=>!q||f.dominio.includes(q)||(f.anche||[]).some(a=>a.includes(q))||f.esempi.some(x=>(x.t||"").toLowerCase().includes(q)||(x.u||"").toLowerCase().includes(q))||(f.valle||[]).some(v=>(VALLI[v]||v).toLowerCase().includes(q)));
   if(srt==="dominio")L.sort((a,b)=>a.dominio.localeCompare(b.dominio));
   else if(srt==="nuove")L.sort((a,b)=>(b.nuovo-a.nuovo)||String(b.dal).localeCompare(String(a.dal))||b.eventi-a.eventi);
-  const all=DATA.fonti,cnt=k=>all.filter(f=>(valOf(f.dominio).v||"")===k).length;
+  const all=FF,cnt=k=>all.filter(f=>(valOf(f.dominio).v||"")===k).length;
   $("stats").innerHTML=`<div class="stat"><b>${all.length}</b>siti</div><div class="stat"><b>${all.reduce((s,f)=>s+f.eventi,0)}</b>eventi collegati</div><div class="stat"><b>${all.filter(f=>f.nuovo).length}</b>nuovi (7 giorni)</div><div class="stat"><b>${cnt("")}</b>da valutare</div><div class="stat"><b>${cnt("scan")+cnt("dir")}</b>funzionano</div><div class="stat"><b>${(DATA.senzaFonte||[]).length}</b>eventi senza fonte</div>`;
   $("chips").innerHTML=FILTERS.map(([k,t])=>`<span class="chip${FILTER===k?" on":""}" data-f="${k}">${t}</span>`).join("");
   $("list").innerHTML=L.length?L.map(f=>{const v=valOf(f.dominio);return`<div class="row" data-d="${esc(f.dominio)}">
@@ -157,6 +165,7 @@ function render(){
 $("list").addEventListener("click",e=>{const b=e.target.closest(".vb");if(b){const d=b.closest(".row").dataset.d;const cur={...valOf(d)};const nv=b.dataset.v;cur.v=(nv==="ok"&&(cur.v==="scan"||cur.v==="dir"))?cur.v:nv;cur.d=new Date().toISOString().slice(0,10);LOCAL[d]=cur;store.set(LOCAL);const open=[...document.querySelectorAll(".row.open")].map(r=>r.dataset.d);render();open.forEach(x=>{const r=document.querySelector(`.row[data-d="${CSS.escape(x)}"]`);if(r)r.classList.add("open")});return}
  const top=e.target.closest(".top");if(top)top.parentNode.classList.toggle("open")});
 $("list").addEventListener("change",e=>{const el=e.target.closest("[data-k]");if(!el)return;const d=el.closest(".row").dataset.d;const cur={...valOf(d)};cur[el.dataset.k]=el.value;cur.d=new Date().toISOString().slice(0,10);LOCAL[d]=cur;store.set(LOCAL);if(el.dataset.k==="v"){const open=[...document.querySelectorAll(".row.open")].map(r=>r.dataset.d);render();open.forEach(x=>{const r=document.querySelector(`.row[data-d="${CSS.escape(x)}"]`);if(r)r.classList.add("open")})}});
+$("prov").addEventListener("click",e=>{const c=e.target.closest(".tab");if(!c)return;PROV=c.dataset.p;try{localStorage.setItem("fonti-prov",PROV)}catch(_){}render()});
 $("tabs").addEventListener("click",e=>{const c=e.target.closest(".tab");if(!c)return;TAB=c.dataset.t;FILTER="tutte";render()});
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;FILTER=c.dataset.f;render()});
 $("q").addEventListener("input",render);$("sort").addEventListener("change",render);
