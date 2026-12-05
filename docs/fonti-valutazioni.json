@@ -74,7 +74,7 @@
   "n": "eventi sono qui: https://www.gsieser-tal.com/it/eventi"
  },
  "kastelruth.com": {
-  "v": "scan",
+  "v": "lts",
   "d": "2026-12-04",
   "n": "https://www.castelrotto.com/alle-events-in-kastelruth-veranstaltungskalender.html"
  },
@@ -157,5 +157,102 @@
   "v": "scan",
   "d": "2026-12-04",
   "n": "https://www.comune.nago-torbole.tn.it/Vivere-il-Comune/Eventi"
+ },
+ "comune.cavalese.tn.it": {
+  "n": "https://www.comune.cavalese.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "comune.folgaria.tn.it": {
+  "n": "https://www.comune.folgaria.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "merano-suedtirol.it": {
+  "n": "https://www.merano-suedtirol.it/en/vacation-planning/events.html",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "suedtirols-sueden.info": {
+  "n": "https://www.bolzanosurroundings.info/en/events.html",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "facebook.com": {
+  "v": "lts",
+  "d": "2026-12-04"
+ },
+ "comune.canazei.tn.it": {
+  "n": "https://www.comune.canazei.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "lanaregion.it": {
+  "n": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events.html",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "brixen.org": {
+  "n": "https://www.brixen.org/it/la-mia-vacanza/manifestazioni-ed-eventi/calendario-eventi-alto-adige",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "ritten.com": {
+  "n": "https://www.ritten.com/en/3601-program",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "comune.canalsanbovo.tn.it": {
+  "n": "https://www.comune.canalsanbovo.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "christmasvalley.it": {
+  "n": "secondo me si puo buttare perche ala fine è questo che abbiamo gia https://www.valgardena.it/it/calendario-delle-manifestazioni/",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "comune.peio.tn.it": {
+  "n": "https://www.comune.peio.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "comune.dimarofolgarida.tn.it": {
+  "n": "https://www.comune.dimarofolgarida.tn.it/Vivere-il-Comune/Eventi",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "odlesdolomites.com": {
+  "n": "https://www.odlesdolomites.com/en/events/",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "filmtreff-kaltern.it": {
+  "v": "lts",
+  "d": "2026-12-04"
+ },
+ "kloster-neustift.it": {
+  "n": "https://www.kloster-neustift.it/de/erlebnis-kloster/veranstaltungen/",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "hcpustertal.com": {
+  "n": "un link interno mi manda qui: ma questo eviterei, è solo per tentere la panoramica se puo servire: https://calovo.de/f/ice-hockey-league/hc-pustertal-woelfe   calendario eventi qui: https://www.hcpustertal.com/it/ice-league/#calendario",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "christbahnl.it": {
+  "n": "ritten e renon sono la stessa cosa: https://www.ritten.com/de/3601-kalender",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "sanvigilio.com": {
+  "n": "https://www.sanvigilio.com/it/pianifica-prenota/eventi?view=&date=&name=&topEvent=1",
+  "d": "2026-12-04",
+  "v": "ok"
+ },
+ "langlauf-antholz.it": {
+  "v": "lts",
+  "d": "2026-12-04"
  }
 }
