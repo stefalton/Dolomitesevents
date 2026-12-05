@@ -364,6 +364,538 @@
     "en": "New Year’s Eve party in Moena"
    },
    "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/la-parata-di-natale-della-fata": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "times": {
+    "2026-12-06": "17:30"
+   },
+   "name": {
+    "it": "La parata di Natale della Fata",
+    "de": "Der Weihnachtsumzug",
+    "en": "The Christmas parade"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/concerto-di-natale-dell-ensemble-canticum-novum": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-28"
+   ],
+   "times": {
+    "2026-12-28": "21:00"
+   },
+   "name": {
+    "it": "Concerto di Natale dell'Ensemble Canticum Novum",
+    "de": "Weihnachtskonzert des Ensemble Canticum Novum",
+    "en": "Christmas concert by the Ensemble Canticum Novum"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/concerto-della-bohmische-di-vigo": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-23"
+   ],
+   "times": {
+    "2026-12-23": "16:30"
+   },
+   "name": {
+    "it": "Concerto della Böhmische di Vigo",
+    "de": "Konzert der Böhmischen von Vigo",
+    "en": "The Böhmische from Vigo in concert"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/presepe-vivente-itinerante": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-29"
+   ],
+   "times": {
+    "2026-12-29": "21:00"
+   },
+   "name": {
+    "it": "Presepe vivente itinerante",
+    "de": "Wandernde lebende Krippe",
+    "en": "Travelling Live Nativity Scene"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/arriva-babbo-natale": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-26"
+   ],
+   "times": {
+    "2026-12-26": "16:30"
+   },
+   "name": {
+    "it": "Arriva Babbo Natale",
+    "de": "Der Weihnachtsmann kommt ins Dorf",
+    "en": "Santa Claus comes to town"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/sagra-di-san-nicolo": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-06"
+   ],
+   "times": {
+    "2026-12-06": "10:15"
+   },
+   "name": {
+    "it": "Sagra di San Nicolò",
+    "de": "Fest des Hl. Nikolaus",
+    "en": "Feast of San Nicolò"
+   },
+   "luogo": "Pozza di Fassa - Pera (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/vich-freestyle-show": {
+   "f": "2026-12-05",
+   "d": [
+    "2027-01-04"
+   ],
+   "times": {
+    "2027-01-04": "21:15"
+   },
+   "name": {
+    "it": "Vich Freestyle Show",
+    "de": "Vich Freestyle Show",
+    "en": "Vich Freestyle Show"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/i-canti-della-stella": {
+   "f": "2026-12-05",
+   "d": [
+    "2027-01-04"
+   ],
+   "times": {
+    "2027-01-04": "18:00"
+   },
+   "name": {
+    "it": "I canti della stella",
+    "de": "Die Heiligen Drei Könige",
+    "en": "The Three Kings"
+   },
+   "luogo": "Campitello di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/nenie-bucoliche-1": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-28"
+   ],
+   "times": {
+    "2026-12-28": "17:00"
+   },
+   "name": {
+    "it": "Nenie bucoliche",
+    "de": "Hirtengesänge",
+    "en": "Shepherd's songs"
+   },
+   "luogo": "Campitello di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/la-musica-della-vigilia": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-24"
+   ],
+   "times": {
+    "2026-12-24": "21:00"
+   },
+   "name": {
+    "it": "La Musica della Vigilia",
+    "de": "Musik am Vorweihnachtstag",
+    "en": "Music on Christmas Eve"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/babbo-natale-in-piazza-a-campitello": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-24"
+   ],
+   "times": {
+    "2026-12-24": "17:00"
+   },
+   "name": {
+    "it": "Babbo Natale in piazza a Campitello",
+    "de": "Der Weihnachtsmann kommt nach Campitello",
+    "en": "Santa Claus arrives in Campitello"
+   },
+   "luogo": "Campitello di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/babbo-natale-arriva-a-pozza": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-26"
+   ],
+   "times": {
+    "2026-12-26": "18:00"
+   },
+   "name": {
+    "it": "Babbo Natale arriva a Pozza",
+    "de": "Der Weinachtsmann kommt nach Pozza",
+    "en": "Santa Claus comeskommt to Pozza"
+   },
+   "luogo": "Pozza di Fassa - Pera (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/concerto-di-natale": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-20"
+   ],
+   "times": {
+    "2026-12-20": "21:00"
+   },
+   "name": {
+    "it": "Concerto di Natale",
+    "de": "Weihnachtskonzert",
+    "en": "Christmas concert"
+   },
+   "luogo": "Pozza di Fassa - Pera (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/auguri-di-buon-natale": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-25"
+   ],
+   "times": {
+    "2026-12-25": "01:00"
+   },
+   "name": {
+    "it": "Auguri di Buon Natale",
+    "de": "Frohe Weihnachten wünschen",
+    "en": "Merry Christmas wishes"
+   },
+   "luogo": "Pozza di Fassa - Pera (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/visita-guidata-al-museo-ladino-di-fassa": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-23"
+   ],
+   "times": {
+    "2026-12-23": "10:30"
+   },
+   "name": {
+    "it": "Visita guidata al Museo Ladino di Fassa",
+    "de": "Geführte Besichtigung im Ladinischen Museums Fassa",
+    "en": "Guided visit of the Ladin Museum of Fassa"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/giramuseo": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-06"
+   ],
+   "times": {
+    "2026-12-06": "16:00"
+   },
+   "name": {
+    "it": "Giramuseo",
+    "de": "Eine Tour durch das Museum",
+    "en": "A tour through the museum"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/concerto-di-capodanno": {
+   "f": "2026-12-05",
+   "d": [
+    "2027-01-02"
+   ],
+   "times": {
+    "2027-01-02": "21:00"
+   },
+   "name": {
+    "it": "Concerto di Capodanno",
+    "de": "Neujahrskonzert",
+    "en": "New Year's Concert"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/musica-in-movimento-con-banda-storta": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-27"
+   ],
+   "times": {
+    "2026-12-27": "17:00"
+   },
+   "name": {
+    "it": "Musica in movimento con Banda Storta",
+    "de": "Musik in Bewegung mit der Banda Storta",
+    "en": "Music on the move with Banda Storta"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/concerto-natalizio-di-corni-alpini": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-29"
+   ],
+   "times": {
+    "2026-12-29": "16:30"
+   },
+   "name": {
+    "it": "Concerto natalizio di corni alpini",
+    "de": "Weihnachtskonzert der Alphörner",
+    "en": "Alpine horn Christmas concert"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/fiaccolata-di-fine-anno-al-passo-san-pellegrino": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-31"
+   ],
+   "times": {
+    "2026-12-31": "17:30"
+   },
+   "name": {
+    "it": "Fiaccolata di fine anno al Passo San Pellegrino",
+    "de": "Silvester-Fackelzug am San Pellegrino Pass",
+    "en": "New Year’s Eve torchlight procession at San Pellegrino Pass"
+   },
+   "luogo": "Passo San Pellegrino"
+  },
+  "https://www.fassa.com/it/eventi/arriva-san-nicolo": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-05"
+   ],
+   "times": {
+    "2026-12-05": "18:00"
+   },
+   "name": {
+    "it": "Arriva San Nicolò",
+    "de": "Hier kommt der Heilige Nikolaus",
+    "en": "St Nicholas arrives"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/nenie-bucoliche": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-29"
+   ],
+   "times": {
+    "2026-12-29": "17:00"
+   },
+   "name": {
+    "it": "Nenie bucoliche",
+    "de": "Hirtengesänge",
+    "en": "Shepherd's songs"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/trilly-e-la-magia-del-natale-1": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-19"
+   ],
+   "times": {
+    "2026-12-19": "17:00"
+   },
+   "name": {
+    "it": "Trilly e la magia del Natale",
+    "de": "Trilly und der Zauber von Weihnachten",
+    "en": "Trilly and the Magic of Christmas"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/i-krampus-scendono-in-pista": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-06"
+   ],
+   "times": {
+    "2026-12-06": "10:00"
+   },
+   "name": {
+    "it": "I Krampus scendono in pista",
+    "de": "Die Krampusse begeben sich auf die Piste",
+    "en": "The Krampus take to the slopes"
+   },
+   "luogo": "Pozza di Fassa - Pera (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/mercatino-natalizio-di-beneficienza": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-05"
+   ],
+   "times": {
+    "2026-12-05": "15:30"
+   },
+   "name": {
+    "it": "Mercatino natalizio di beneficienza",
+    "de": "Weihnachts-Wohltätigkeitsmarkt",
+    "en": "Charity Christmas market"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/vorrei-un-tempo-lento": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-02"
+   ],
+   "times": {},
+   "name": {
+    "it": "Vorrei un tempo lento"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/carezza-snow-night": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-29"
+   ],
+   "times": {
+    "2026-12-29": "21:30"
+   },
+   "name": {
+    "it": "Carezza Snow Night",
+    "de": "Carezza Snow Night",
+    "en": "Carezza Snow Night"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/fis-coppa-del-mondo-telemark": {
+   "f": "2026-12-05",
+   "d": [
+    "2027-01-14"
+   ],
+   "times": {
+    "2027-01-14": "10:00"
+   },
+   "name": {
+    "it": "FIS Coppa del Mondo Telemark",
+    "de": "FIS Telemark Weltcup",
+    "en": "FIS Telemark World Cup"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/auguri-hygge": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-05"
+   ],
+   "times": {
+    "2026-12-05": "10:00"
+   },
+   "name": {
+    "it": "Auguri Hygge!"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/inaugurazione-in-musica-dei-mercatini": {
+   "f": "2026-12-05",
+   "d": [
+    "2008-11-22",
+    "2026-11-28"
+   ],
+   "times": {},
+   "name": {
+    "it": "Inaugurazione in musica dei mercatini",
+    "de": "Musikalische Eröffnung der Weihnachtsmärkte",
+    "en": "Musical opening of the Christmas markets"
+   },
+   "luogo": "Canazei (Alba - Penia)"
+  },
+  "https://www.fassa.com/it/eventi/capodanno-a-canazei": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-31"
+   ],
+   "times": {
+    "2026-12-31": "23:00"
+   },
+   "name": {
+    "it": "Capodanno a Canazei",
+    "de": "Silvester in Canazei",
+    "en": "New Year's Eve in Canazei"
+   },
+   "luogo": "Canazei (Alba - Penia)"
+  },
+  "https://www.fassa.com/it/eventi/seguendo-la-stella": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-28"
+   ],
+   "times": {
+    "2026-12-28": "21:00"
+   },
+   "name": {
+    "it": "Seguendo la stella",
+    "de": "Dem Kometenstern folgend",
+    "en": "Following the comet"
+   },
+   "luogo": "Soraga di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/museganc-da-zacan": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-21"
+   ],
+   "times": {
+    "2026-12-21": "16:30"
+   },
+   "name": {
+    "it": "Museganc da zacan",
+    "de": "Musikanten von früher",
+    "en": "Musicians of Old Times"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/musica-natalizia-in-compagnia-della-gnuco-alpen-sgnapa-band": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-28"
+   ],
+   "times": {
+    "2026-12-28": "16:30"
+   },
+   "name": {
+    "it": "Musica natalizia in compagnia della Gnuco Alpen Sgnapa Band",
+    "de": "Weihnachtsmusik in Begleitung der Gnuco Alpen Sgnapa Band",
+    "en": "Christmas music in the company of the Gnuco Alpen Sgnapa Band"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/nebbia-duo": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-05"
+   ],
+   "times": {
+    "2026-12-05": "16:30"
+   },
+   "name": {
+    "it": "Nebbia Duo",
+    "de": "Nebbia Duo",
+    "en": "Nebbia Duo"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/musica-con-eros": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-07"
+   ],
+   "times": {
+    "2026-12-07": "16:30"
+   },
+   "name": {
+    "it": "Musica con Eros"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
   }
  }
 }
