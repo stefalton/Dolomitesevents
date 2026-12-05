@@ -10,7 +10,7 @@ const APT = [
       ["san pellegrino", 46.3790, 11.7870], ["pordoi", 46.4880, 11.8120], ["sella", 46.5080, 11.7570], ["fedaia", 46.4600, 11.8700], ["costalunga", 46.4050, 11.6100], ["carezza", 46.4050, 11.6100], ["ciampedie", 46.4280, 11.6500], ["buffaure", 46.4130, 11.7080], ["belvedere", 46.4870, 11.7900], ["col rodella", 46.4980, 11.7480]] },
 ];
 
-const UA = "Mozilla/5.0 (compatible; DolomitesEventsBot/1.0; +https://stefalton.github.io/Dolomitesevents/)";
+const UA = "Mozilla/5.0 (compatible; DolomitesEventsBot/1.0; +https://stefalton.github.io/EventsDolomites/)";
 const MESI = { gennaio: 1, febbraio: 2, marzo: 3, aprile: 4, maggio: 5, giugno: 6, luglio: 7, agosto: 8, settembre: 9, ottobre: 10, novembre: 11, dicembre: 12 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
