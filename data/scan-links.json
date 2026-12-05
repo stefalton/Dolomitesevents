@@ -1631,6 +1631,84 @@
     "de": "https://www.ratschings.info/de/aktiv-in-der-natur/events/rid-342A351D4DF84CF68738734115B92D33-e-buchvorstellung-gipfel-und-pioniere-geschichte-der-gruendervaeter.html"
    },
    "site": "ratschings.info"
+  },
+  "AA8E4AB12A724EBFBCE79F280AE5E184": {
+   "loc": {
+    "it": "https://www.dreizinnen.com/it/eventi/ticket-sci-di-fondo-dolomiti-nordic-ski-2026-2027_82946"
+   },
+   "site": "dreizinnen.com"
+  },
+  "8F283F7C5115422889DE5E26259284CB": {
+   "loc": {
+    "it": "https://www.dreizinnen.com/it/eventi/ticket-sci-di-fondo-valle-di-braies-2026-2027_82948"
+   },
+   "site": "dreizinnen.com"
+  },
+  "436984462C0C45C8AE538C8F9DE1B893": {
+   "loc": {
+    "it": "https://www.dreizinnen.com/it/eventi/ticket-sci-di-fondo-dolomiti-nordic-ski-2026-2027_81435"
+   },
+   "site": "dreizinnen.com"
+  },
+  "D8A0F4FCAE1B4C90BAE1113FDBFE03EB": {
+   "loc": {
+    "it": "https://www.dreizinnen.com/it/eventi/ticket-sci-di-fondo-villabassa-2026-2027_81433"
+   },
+   "site": "dreizinnen.com"
+  },
+  "FB2FCEC4F9624BDCB8C3B56B2982A076": {
+   "loc": {
+    "it": "https://www.dreizinnen.com/it/eventi/ticket-sci-di-fondo-dolomiti-nordic-ski-2026-2027_82158"
+   },
+   "site": "dreizinnen.com"
+  },
+  "26C625CA1FC24B3BB8D6C62214EC147B": {
+   "loc": {
+    "it": "https://www.gsieser-tal.com/it/eventi/26C625CA1FC24B3BB8D6C62214EC147B-festa-per-l-anno-nuovo-con-skishow-in-val-casies.html?date=2027-01-01"
+   },
+   "site": "gsieser-tal.com"
+  },
+  "DE5F1873766D4DF4B8A63E090E5E85B1": {
+   "loc": {
+    "it": "https://www.olang.com/it/eventi/highlight-giorno-davventura-nel-patrimonio-mondiale-unesco_145485"
+   },
+   "site": "olang.com"
+  },
+  "1E1A9E2EDDFE42A18EA58EE22D5C1F81": {
+   "loc": {
+    "it": "https://www.antholzertal.com/it/eventi/corso-di-prova-di-sci-di-fondo-con-la-scuola-di-sci-anterselva-stile-classico_171204"
+   },
+   "site": "antholzertal.com"
+  },
+  "728E41673CBC4B7BA0BC158ACCD44C33": {
+   "loc": {
+    "it": "https://www.bruneck.com/it/eventi/smith-winter-tour_239486"
+   },
+   "site": "bruneck.com"
+  },
+  "07AFBA45F296416881DD3C224D47FD2E": {
+   "loc": {
+    "it": "https://www.bruneck.com/it/eventi/san-nicol-krampus-a-plan-de-corones_234403"
+   },
+   "site": "bruneck.com"
+  },
+  "10B6F963FA9B409F8B3FF6928AA2132C": {
+   "loc": {
+    "it": "https://www.bruneck.com/it/eventi/nordica-dobermann-tour_192701"
+   },
+   "site": "bruneck.com"
+  },
+  "D736B1D8AD9942D98BC0112141FBCB86": {
+   "loc": {
+    "it": "https://www.bruneck.com/it/eventi/mostra-di-presepi_238402"
+   },
+   "site": "bruneck.com"
+  },
+  "C956834625B04A87B436DF54520678DA": {
+   "loc": {
+    "it": "https://www.bruneck.com/it/eventi/concerto-xmas-glow_240190"
+   },
+   "site": "bruneck.com"
   }
  },
  "odh-EC82D387": {
@@ -1642,21 +1720,21 @@
   "d": "2026-12-04"
  },
  "_ultimaScansione": {
-  "natalealana.it": "2026-12-04",
-  "dreizinnen.com": "2026-12-04",
-  "klausen.it": "2026-12-04",
-  "sterzing.com": "2026-12-04",
-  "ratschings.info": "2026-12-04",
-  "gossensass.org": "2026-12-04",
-  "caldaro.info": "2026-12-04",
-  "gsieser-tal.com": "2026-12-04",
-  "kastelruth.com": "2026-12-04",
-  "olang.com": "2026-12-04",
-  "antholzertal.com": "2026-12-04",
-  "bruneck.com": "2026-12-04",
-  "kiens.bz": "2026-12-04",
-  "ahrntal.com": "2026-12-04",
-  "gitschberg-jochtal.com": "2026-12-04"
+  "natalealana.it": "2026-12-05",
+  "dreizinnen.com": "2026-12-05",
+  "klausen.it": "2026-12-05",
+  "sterzing.com": "2026-12-05",
+  "ratschings.info": "2026-12-05",
+  "gossensass.org": "2026-12-05",
+  "caldaro.info": "2026-12-05",
+  "gsieser-tal.com": "2026-12-05",
+  "kastelruth.com": "2026-12-05",
+  "olang.com": "2026-12-05",
+  "antholzertal.com": "2026-12-05",
+  "bruneck.com": "2026-12-05",
+  "kiens.bz": "2026-12-05",
+  "ahrntal.com": "2026-12-05",
+  "gitschberg-jochtal.com": "2026-12-05"
  },
  "odh-377152C8": {
   "loc": {
@@ -1761,5 +1839,13 @@
   "site": "caldaro.info",
   "s": 1,
   "d": "2026-12-04"
+ },
+ "odh-04137E05": {
+  "loc": {
+   "de": "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-6-dezember-2026.html?date=06.12.2026"
+  },
+  "site": "caldaro.info",
+  "s": 1,
+  "d": "2026-12-05"
  }
 }

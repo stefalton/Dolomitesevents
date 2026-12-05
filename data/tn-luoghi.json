@@ -725,5 +725,125 @@
   "lat": 45.993255,
   "lon": 11.260649,
   "a": "Via Marconi, 7/a - 38052 Caldonazzo (TN)"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/b71141f8febed5c392ac44d65758d180#Chiesa-di-Penia": {
+  "n": "Chiesa di Penia",
+  "lat": 46.458576,
+  "lon": 11.79823,
+  "a": "38032 Canazei"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/d4fa72223d132f025ca0487fcd3273e2#Cabinovia-Alba-Ciampac": {
+  "n": "Cabinovia Alba-Ciampac",
+  "lat": 46.457943,
+  "lon": 11.788691,
+  "a": "Streda de Costa, Alba - 38032 Canazei (TN)"
+ },
+ "https://www.comune.canazei.tn.it/api/openapi/vivere-il-comune/luoghi/b4a881fee16cad38b16cad752db69739#Piazzola-di-sosta-Pian-Frataces-de-Sora-Canazei": {
+  "n": "Piazzola di sosta Pian Frataces de Sora, Canazei",
+  "lat": 46.490651,
+  "lon": 11.782941,
+  "a": "Strada del Pordoi 38032 Canazei"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/3a13f3e05c42dce297f15e252f6b69f8#Zona-sportiva-a-San-Martino-di-Castrozza": {
+  "n": "Zona sportiva a San Martino di Castrozza",
+  "lat": 46.260993,
+  "lon": 11.796316,
+  "a": "Via Laghetto - 38054 Primiero San Martino di Castrozza (TN)"
+ },
+ "https://www.comune.primierosanmartinodicastrozza.tn.it/api/openapi/vivere-il-comune/luoghi/5dbade7e6999fdf131c3a6d4dd1188dc#Centro-Sportivo-Intercomunale-di-Primiero-localita-Fossi-a-Transacqua": {
+  "n": "Centro Sportivo Intercomunale di Primiero località \"Fossi\" a Transacqua",
+  "lat": 46.172996,
+  "lon": 11.831307,
+  "a": "Via Fossi, 2 Transacqua - 38054 Primiero San Martino di Castrozza (TN)"
+ },
+ "https://www.comune.imer.tn.it/api/openapi/vivere-il-comune/luoghi/01bbfdf4b4b0a1e3d615f41e4d785201#Palazzo-del-Municipio": {
+  "n": "Palazzo del Municipio",
+  "lat": 46.151118,
+  "lon": 11.79927,
+  "a": "Piazzale dei Piazza, 1 - 38050 Imer (TN)"
+ },
+ "https://www.comune.imer.tn.it/api/openapi/vivere-il-comune/luoghi/4a69d1127cd55fcfccaab9fb4207593f#Sede-Azienda-per-il-Turismo-San-Martino-di-Castrozza-Primiero-e-Vanoi": {
+  "n": "Sede Azienda per il Turismo San Martino di Castrozza, Primiero e Vanoi ",
+  "lat": 46.174266,
+  "lon": 11.828583,
+  "a": "Via Dante, 6 - 38054 Fiera di Primiero (TN)"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/bf2159812e129c464a43d79e429b6bc0#Ex-Colonia-Pavese-Torbole-sul-Garda": {
+  "n": "Ex Colonia Pavese Torbole sul Garda",
+  "lat": 45.869752,
+  "lon": 10.874292,
+  "a": "Passeggiata dell'Ora 38069 Torbole"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/6842079a5aaefb69999e73c491e6f1e0#Lago-di-Garda": {
+  "n": "Lago di Garda",
+  "lat": 45.869232,
+  "lon": 10.865968,
+  "a": "Lago di Garda - 38069 Nago-Torbole (TN)"
+ },
+ "https://www.comune.nago-torbole.tn.it/api/openapi/vivere-il-comune/luoghi/2092cf3a192b34ab146a01b156a50fcb#Piazzola": {
+  "n": "Piazzòla ",
+  "lat": 45.877576,
+  "lon": 10.89004,
+  "a": "Piazzòla Nago, Nago-Torbole, Comunità Alto Garda e Ledro, Provincia di Trento, Trentino-Alto Adige, 38069, Italia"
+ },
+ "https://www.comune.pinzolo.tn.it/api/openapi/vivere-il-comune/luoghi/85784caf99962bc3e52305493215e69a#Paladolomiti": {
+  "n": "Paladolomiti",
+  "lat": 46.159491,
+  "lon": 10.766105,
+  "a": "Paladolomiti,  Viale della pace , 38086 Pinzolo Italia"
+ },
+ "https://www.comune.pinzolo.tn.it/api/openapi/vivere-il-comune/luoghi/c2441f6e1d5778a351bc6fd45f49ea53#PalaDolomiti-di-Pinzolo": {
+  "n": "PalaDolomiti di Pinzolo",
+  "lat": 46.159573,
+  "lon": 10.766113,
+  "a": "Paladolomiti,  Viale della pace 38086 Pinzolo"
+ },
+ "https://www.comune.pinzolo.tn.it/api/openapi/vivere-il-comune/luoghi/d1c86fab38a6ea9afaf8f8b8e846e4f5#Biblioteca-comunale-di-Pinzolo": {
+  "n": "Biblioteca comunale di Pinzolo",
+  "lat": 46.155735,
+  "lon": 10.767985,
+  "a": "Via al Sole, 30 - 38086 Pinzolo (TN)"
+ },
+ "https://www.comune.pinzolo.tn.it/api/openapi/vivere-il-comune/luoghi/sede_38#Sede-Funivie-Pinzolo-S.p.A": {
+  "n": "Sede Funivie Pinzolo S.p.A.",
+  "lat": 46.163623,
+  "lon": 10.765753,
+  "a": "Via Bolognini n. 84 - 38086 Pinzolo (TN)"
+ },
+ "https://www.comune.pinzolo.tn.it/api/openapi/vivere-il-comune/luoghi/f73cb1f8c7824659cad55c423b99d86b#Sede-Comunita-delle-Giudicarie": {
+  "n": "Sede Comunità delle Giudicarie",
+  "lat": 46.031523,
+  "lon": 10.723492,
+  "a": "Via P.Gnesotti 38979 Tione di Trento"
+ },
+ "https://www.comune.pinzolo.tn.it/api/openapi/vivere-il-comune/luoghi/62e39d755ba580a1895865ad3e291e68#Biblioteca-comunale-di-Pinzolo-presso-Parco-Ciclamino": {
+  "n": "Biblioteca comunale di Pinzolo presso Parco Ciclamino",
+  "lat": 46.156019,
+  "lon": 10.76713,
+  "a": "Biblioteca di Pinzolo, Via al Sole 38086 Pinzolo"
+ },
+ "https://www.comune.pinzolo.tn.it/api/openapi/vivere-il-comune/luoghi/3d4cf17112d865ca3ba324580b8fa9a7#Pineta-di-Pinzolo": {
+  "n": "Pineta di Pinzolo",
+  "lat": 46.154753,
+  "lon": 10.757643,
+  "a": ", 38086 Pinzolo Italia"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/3509df0d05fb27c1b288313126f45f56#Via-della-Villa": {
+  "n": "Via della Villa",
+  "lat": 45.993339,
+  "lon": 11.257982,
+  "a": ""
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/540e9cf37ee200dbbbfa2b09f206e54f#Parco-del-lago": {
+  "n": "Parco del lago ",
+  "lat": 46.005264,
+  "lon": 11.262687,
+  "a": "Via Lungo Lago 38052 Caldonazzo"
+ },
+ "https://www.comune.caldonazzo.tn.it/api/openapi/vivere-il-comune/luoghi/9f3e7aa592112f6f3dc28e4f21256956#Campo-da-calcio": {
+  "n": "Campo da calcio",
+  "lat": 45.984346,
+  "lon": 11.267834,
+  "a": "via Pineta - 38052 Caldonazzo (TN)"
  }
 }
