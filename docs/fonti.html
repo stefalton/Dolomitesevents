@@ -119,7 +119,7 @@ let DATA={fonti:[]},SAVED={},FILTER="tutte",TAB="verif";
 const PROVV={bz:["badia","gardena","siusi","ega","pusteria","aurina","isarco","vipiteno","bolzano","merano","venosta","oltradige"],tn:["fassa","fiemme","primiero","trento","paganella","nonsole","giudicarie","valsugana","garda","vallagarina"],bl:["arabba","cortina","agordino","zoldo","cadore","belluno","comelico"]};
 const PROVS=[["tutte","Tutte le province"],["bz","Alto Adige"],["tn","Trentino"],["bl","Bellunese"]];
 let PROV=(()=>{try{return localStorage.getItem("fonti-prov")||"tutte"}catch(_){return"tutte"}})();
-function provOf(f){const s=new Set();for(const v of f.valle||[])for(const[k,L]of Object.entries(PROVV))if(L.includes(v))s.add(k);if(/\.tn\.it$/.test(f.dominio))s.add("tn");return s}
+function provOf(f){const s=new Set();if(/\.tn\.it$/.test(f.dominio)){s.add("tn");return s}const v=(f.valle||[])[0];for(const[k,L]of Object.entries(PROVV))if(L.includes(v))s.add(k);return s} // provincia con più eventi del sito
 const FONTI=()=>PROV==="tutte"?DATA.fonti:DATA.fonti.filter(f=>provOf(f).has(PROV));
 // stato di ogni sito: verif (da verificare), attesa, conn (connessi), rived (da rivedere), scart (scartati)
 const STATI={verif:["Da verificare","#2f6fdb"],attesa:["In attesa","#d99100"],conn:["Connessi","#1d8a4a"],rived:["Da rivedere","#d23b3b"],scart:["Scartati","#7d838c"]};
