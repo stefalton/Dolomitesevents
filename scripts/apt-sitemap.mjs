@@ -14,8 +14,8 @@ const slug = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLow
 const words = s => new Set(slug(s).split("-").filter(w => w.length >= 3 && !/^(del|della|delle|dei|degli|con|per|alla|alle|nel|nella|the|and|von|und|der|die|das)$/.test(w)));
 function jacc(a, b) { const A = words(a), B = words(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / (A.size + B.size - n); }
 
-async function get(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "it" }, signal: AbortSignal.timeout(30000) });
+async function get(url, ms = 30000) {
+  const r = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "it", "Accept-Encoding": "gzip, deflate, br" }, signal: AbortSignal.timeout(ms) });
   if (!r.ok) throw new Error("HTTP " + r.status);
   return r.text();
 }
@@ -59,7 +59,7 @@ export async function linkFromSitemaps({ events, cache, log, endAt, today }) {
   for (const A of APT) {
     const st = stats[A.site] = { pagine: 0, candidati: 0, collegati: 0, incerti: 0, errore: "" };
     let pages;
-    try { pages = parseSitemap(await get(A.sitemap), A.it); } catch (e) { st.errore = String(e.message || e); log(`APT ${A.site}: sitemap non letta (${st.errore})`); continue; }
+    try { let xml; try { xml = await get(A.sitemap, 150000); } catch { await sleep(5000); xml = await get(A.sitemap, 150000); } pages = parseSitemap(xml, A.it); } catch (e) { st.errore = String(e.message || e); log(`APT ${A.site}: sitemap non letta (${st.errore})`); continue; }
     st.pagine = pages.length;
     const dc = cache[A.site] || (cache[A.site] = {});
     for (const k of Object.keys(dc)) if (!pages.some(p => p.it === k)) delete dc[k];
