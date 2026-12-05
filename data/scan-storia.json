@@ -240,7 +240,7 @@
   ],
   "ultima": {
    "d": "2026-12-05",
-   "pagine": 33,
+   "pagine": 35,
    "trovate": 157,
    "conCodice": 157,
    "perTitolo": 0,
@@ -252,7 +252,7 @@
    {
     "d": "2026-12-05",
     "collegatiOggi": 0,
-    "pagine": 33,
+    "pagine": 35,
     "trovate": 157,
     "conCodice": 157,
     "perTitolo": 0,
@@ -360,7 +360,7 @@
    "pagine": 13,
    "trovate": 13,
    "conCodice": 0,
-   "perTitolo": 1,
+   "perTitolo": 0,
    "incerti": 0,
    "bloccato": false,
    "errori": 0
@@ -372,7 +372,7 @@
     "pagine": 13,
     "trovate": 13,
     "conCodice": 0,
-    "perTitolo": 1,
+    "perTitolo": 0,
     "incerti": 0,
     "bloccato": false,
     "errori": 0
@@ -490,7 +490,7 @@
    "perTitolo": 0,
    "incerti": 0,
    "bloccato": false,
-   "errori": 5
+   "errori": 7
   },
   "storico": [
    {
