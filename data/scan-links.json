@@ -1710,11 +1710,629 @@
    },
    "site": "bruneck.com"
   },
-  "FB2FCEC4F9624BDCB8C3B56B2982A076": {
+  "C7A444B805204B698B2974F4E9C40B5F": {
    "loc": {
-    "it": "https://www.dreizinnen.com/it/eventi/ticket-sci-di-fondo-dolomiti-nordic-ski-2026-2027_82158"
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-C7A444B805204B698B2974F4E9C40B5F-e-carriage-ride-at-the-riding-stable-sulfner.html"
    },
-   "site": "dreizinnen.com"
+   "site": "merano-suedtirol.it"
+  },
+  "1EB2426E7DD34B65800D6BC6A07E962C": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-1EB2426E7DD34B65800D6BC6A07E962C-e-small-and-delightful-horseback-riding-adventures-at-matunschmied-hof.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "27BFE81B23E145F18A05C4578D0596FB": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-27BFE81B23E145F18A05C4578D0596FB-e-simons-llama-trekking.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "ABBA21B3266146E4A5F06EA4B33BE048": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-ABBA21B3266146E4A5F06EA4B33BE048-e-meran-bewegt-early-bird-a-movement-session-for-body-and-soul.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "E7610B89E23945E5BADF9A7BEC0CA3F1": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-E7610B89E23945E5BADF9A7BEC0CA3F1-e-farmer-s-market-mitterlana.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "B0E40C3D7E1A41CA86FCEC58A726742E": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-B0E40C3D7E1A41CA86FCEC58A726742E-e-farmers-market-in-merano.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "4ECA11AAB49D4F0896F4CB3AC8CF83CE": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-4ECA11AAB49D4F0896F4CB3AC8CF83CE-e-flea-market-merano-wandelhalle.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "AEFE902D33004A03BC16DED16CC98377": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-AEFE902D33004A03BC16DED16CC98377-e-weekly-market-at-naturno.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "9433405440A349E9B3EB392A02C82F12": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-9433405440A349E9B3EB392A02C82F12-e-christmas-brunch.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "8F273D23669F40C194F4C352B8C3AA19": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-8F273D23669F40C194F4C352B8C3AA19-e-winter-opening-schwemmalm-50.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "556F82A99DAC4542BE71FE86CBA7A0EC": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-556F82A99DAC4542BE71FE86CBA7A0EC-e-san-nicolo-market-in-cermes.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "368F2C4CA610465F95AF78D34BF4208E": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-368F2C4CA610465F95AF78D34BF4208E-e-exhibition-sculpture-woman-kraenzelhof.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "FA4892A844BD4AF9AC8B98A9FE5B307A": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-FA4892A844BD4AF9AC8B98A9FE5B307A-e-christmas-forest.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "5CCDE1C8EABE4A02AAF8FB4AD8934FD0": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-5CCDE1C8EABE4A02AAF8FB4AD8934FD0-e-marlinger-eiszauber.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "A9DF715FE7C44E15832B0C3FF3B1B6E9": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-A9DF715FE7C44E15832B0C3FF3B1B6E9-e-little-snowman-count-them-all.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "A4E2B46BA88940F6AF01D23A6D94D5A6": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-A4E2B46BA88940F6AF01D23A6D94D5A6-e-ice-skating-in-the-centre-of-scena.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "C15FB3CC60B448F6ABA0BCFBDC436F48": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-C15FB3CC60B448F6ABA0BCFBDC436F48-e-ice-scating-at-festival-ground-in-algund.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "A84BF2415510410EADF4CB213FCD7098": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-A84BF2415510410EADF4CB213FCD7098-e-christmas-market-in-algund.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "C8433B376809478A9D55EB5AF04575E3": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-C8433B376809478A9D55EB5AF04575E3-e-exhibition-merano-urban-space-yesterday-today-tomorrow.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "49A834B3097A4FAC9D79A8DCEAF68BEF": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-49A834B3097A4FAC9D79A8DCEAF68BEF-e-mulled-wine-stand-ff-burgstall.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "BA0C402ECCF04DB59E4A75A1A500A81D": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-BA0C402ECCF04DB59E4A75A1A500A81D-e-art-exhibition-cio-che-resta-visibile.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "5837E38BD68940C6A8AFF614954982BF": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-5837E38BD68940C6A8AFF614954982BF-e-the-merano-christmas-market.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "5100738AC9A64E6A98234DE49E22BF3D": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-5100738AC9A64E6A98234DE49E22BF3D-e-creativ-market-algund.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "74AEED901DA74DA0B3B70099EFE93DDA": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-74AEED901DA74DA0B3B70099EFE93DDA-e-brick4ever-bricks-at-merano.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "F5FC3CC4B83C42E092395EE2B52294BB": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-F5FC3CC4B83C42E092395EE2B52294BB-e-winter-vinosophical-experience-at-kraenzelhof-2026-27.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "FDF765A61DEF43BE86AC6704C8345530": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-FDF765A61DEF43BE86AC6704C8345530-e--mooser-advent-advent-magic-in-moos.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "06DFBF80E53B4A40997717EF93E3DD54": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-06DFBF80E53B4A40997717EF93E3DD54-e-goldy-s-house-keyring.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "7D97DCECACF548A08A426D9DE85694F9": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-7D97DCECACF548A08A426D9DE85694F9-e-tyrolean-advent-in-the-castle.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "F0A76E3EC3AE4542AF32A4EC653BE972": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-F0A76E3EC3AE4542AF32A4EC653BE972-e-advent-at-schenna-castle.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "2A83DC5927FC4C2EA3E0CE6D9AD4B7A6": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-2A83DC5927FC4C2EA3E0CE6D9AD4B7A6-e-pantastic-events-on-saturday-at-the-schwarzer-adler-in-tisens.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "0C5598EAA92B4EA0AE22CCFA013B882F": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-0C5598EAA92B4EA0AE22CCFA013B882F-e-larry-band-live-at-piazza-terme.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "65BC84603DD741CA8C69188BCBC8C959": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-65BC84603DD741CA8C69188BCBC8C959-e-st-nicholas-day.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "C4B4DCCCECEB4B70964C7AA804793C77": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-C4B4DCCCECEB4B70964C7AA804793C77-e-krampus-day-in-algund-a-frightfully-beautiful-spectacle-in-the-village.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "99654F66E003496CAC780063CB35D1CF": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-99654F66E003496CAC780063CB35D1CF-e--m-rtiner-sternstundn-a-magical-christmas-welcome-advent.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "D4E1AC99ABE649869C82FA6F51668F5D": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-D4E1AC99ABE649869C82FA6F51668F5D-e-liechtr-zeit-nativity-scene-exhibition-st-nicholas-celebration.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "753D65F4FCFE412797E0F7E6779FE1C5": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-753D65F4FCFE412797E0F7E6779FE1C5-e-movie-in-italian-language-i-racconti-del-giardino-incantato.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "BC5D17D3B9EF4FE5B0496DB00AB3B852": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-BC5D17D3B9EF4FE5B0496DB00AB3B852-e-haflinger-christmas-stand.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "1AEC0E4026E74023AFE2DA03CCB05416": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-1AEC0E4026E74023AFE2DA03CCB05416-e-live-music-judit-pixner.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "37D9ED4DF58F4124A8523CC05723C329": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-37D9ED4DF58F4124A8523CC05723C329-e-advent-calendar.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "1866D6534D474900881687C2DDB49FEF": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-1866D6534D474900881687C2DDB49FEF-e-lumagica.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "C8436BA3FC6B4A638A108A592CDE3777": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-C8436BA3FC6B4A638A108A592CDE3777-e-christmas-market-merano-krampus-at-the-christmas-market.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "080D0B0087C145CB842E061F9446A26E": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-080D0B0087C145CB842E061F9446A26E-e-lumagica-2026-2027.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "67383EB72A2141C1B7B92DE5C4F5204E": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-67383EB72A2141C1B7B92DE5C4F5204E-e-saint-nicholas-celebration-in-hafling.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "33CCD2A59B25429EA6485C583EBC260F": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-33CCD2A59B25429EA6485C583EBC260F-e-nikolaus-party-in-rabland.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "0074BAD5D31945A794CEF479CEB8D7D4": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-0074BAD5D31945A794CEF479CEB8D7D4-e-krampus-parade-of-the-tschifunertuifl.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "B1BFE4F7409A4CDDB7067CAD8BFF14CC": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-B1BFE4F7409A4CDDB7067CAD8BFF14CC-e-get-to-know-the-wines-of-the-winery-passir.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "9E94CD1D53E24F7E8022A7C62AE9EBF2": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-9E94CD1D53E24F7E8022A7C62AE9EBF2-e-nikolaus-parade-in-partschins.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "686BE01FBA3B4E679133EC6232C6BE61": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-686BE01FBA3B4E679133EC6232C6BE61-e-get-to-know-the-wines-of-the-winery-passir.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "488C06D4D77A4DE9B4240DE1A2254940": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-488C06D4D77A4DE9B4240DE1A2254940-e-movie-in-german-language-luegen-ueber-meine-mutter.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "C1E79A9FA1A04B3FB378B5532BF68D73": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-C1E79A9FA1A04B3FB378B5532BF68D73-e-christmas-atmosphere-in-meltina.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "69019C6AFE674C54817B9D721FBFD36A": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-69019C6AFE674C54817B9D721FBFD36A-e-45th-naturns-st-nicholas-play.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "98206C0A13C54C61B847DE4E6BFDCD36": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-98206C0A13C54C61B847DE4E6BFDCD36-e-fish-and-sea-in-the-restaurant-joselie.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "0749BC0124794FF1844580B9101AA148": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-0749BC0124794FF1844580B9101AA148-e-movie-in-italian-language-se-domani-non-torno.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "EF61417C96E845768C4E14458D039512": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-EF61417C96E845768C4E14458D039512-e-vivi-merano-2026-paolo-vallesi-merano-pop-symphony-orchestra.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "F7E97450C73A4DE78708A737200E5990": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-F7E97450C73A4DE78708A737200E5990-e-nicholas-celebration.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "0E17A668205F4D0597A44820ABEDC6ED": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-0E17A668205F4D0597A44820ABEDC6ED-e-pantastic-events-on-satundays-at-the-schwarzer-adler-in-tisens.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "D16AD43BA2F44653BDB051547833F7D6": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-D16AD43BA2F44653BDB051547833F7D6-e-stand-with-mulled-wine.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "F09A1C164D0145E38429C742FB02996B": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-F09A1C164D0145E38429C742FB02996B-e-goldy-s-house-santa-claus-and-reindeer-made-from-clothes-pegs.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "181542D5A9B84270A36331CDDA023AE6": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-181542D5A9B84270A36331CDDA023AE6-e-goldy-s-house-decorative-snowflakes.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "6F052F5CD4024756A4B5ABAE2C089DC8": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-6F052F5CD4024756A4B5ABAE2C089DC8-e-creative-christmas-studio-with-veronika.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "74E9160C6274469B9B674FFB14591B5B": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-74E9160C6274469B9B674FFB14591B5B-e-live-music-tonal-acoustic-duo.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "A5A525FDEBC3490AA80CC27D2BB007A6": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-A5A525FDEBC3490AA80CC27D2BB007A6-e-symphonic-winds-david-luidold-golden-slide-symphonic-power.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "F71DBD93E36D488F8615A8A3242BB23B": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-F71DBD93E36D488F8615A8A3242BB23B-e-klassische-stadtfuehrung-durch-meran.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "155BA28FD0EF4FFD9BBD66CC815A31C2": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-155BA28FD0EF4FFD9BBD66CC815A31C2-e-adventhoangart-der-musikschule-meran-passeier.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "A48107A309F945F38909483620028C6F": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-A48107A309F945F38909483620028C6F-e-wein-genuss-im-advent-mit-dem-winzer-am-pardellerhof.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "89AA7D64D19C4CA1A84141A1C94BB39A": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-89AA7D64D19C4CA1A84141A1C94BB39A-e-saturday-funday-orchideenwelt.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "ECBC8725967447E9B85C190A65D3AB85": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-ECBC8725967447E9B85C190A65D3AB85-e-klangreise-mit-tibetanischen-klangschalen.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "4FD827BC8B5E45869A74E710CBD184CE": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-4FD827BC8B5E45869A74E710CBD184CE-e-umzug-mit-nikolaus-und-krampusse.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "CF3E3560E8E843E683FFD05AA2CFE13D": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-CF3E3560E8E843E683FFD05AA2CFE13D-e--luegen-ueber-luegen-theater-der-theatergruppe-st-walburg-eo.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "91C8CF282F084F43BC12BD03E3A1F2A7": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-91C8CF282F084F43BC12BD03E3A1F2A7-e-troedelmarkt-in-der-raffeiner-orchideenwelt.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "0649FBFDE9F34BA681FAB142EE241DA9": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-0649FBFDE9F34BA681FAB142EE241DA9-e--s-musistandl-auf-dem-rathausplatz-in-tisens.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "EC67AA30865E4B2A927800A1A3E63375": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/urlaubsplanung/veranstaltungen/rid-EC67AA30865E4B2A927800A1A3E63375-e-hl-messe.html"
+   },
+   "site": "merano-suedtirol.it"
+  },
+  "5CE0CCB24C18935EAC62EDAD4C3D0F44": {
+   "loc": {
+    "en": "https://www.bolzanosurroundings.info/en/mountains-activity/top-highlights/lakes/rid-5CE0CCB24C18935EAC62EDAD4C3D0F44-p-lake-kaltern-caldaro.html"
+   },
+   "site": "suedtirols-sueden.info"
+  },
+  "657D89E1A3FB40C2A68E69EC5ED91621": {
+   "loc": {
+    "en": "https://www.bolzanosurroundings.info/en/mountains-activity/top-highlights/lakes/rid-657D89E1A3FB40C2A68E69EC5ED91621-p-fennberg-lake.html"
+   },
+   "site": "suedtirols-sueden.info"
+  },
+  "5ABC7ADE1A5AC58181940E775635FC9D": {
+   "loc": {
+    "en": "https://www.bolzanosurroundings.info/en/mountains-activity/top-highlights/lakes/rid-5ABC7ADE1A5AC58181940E775635FC9D-p-lake-goeller.html"
+   },
+   "site": "suedtirols-sueden.info"
+  },
+  "587FA37DB14A2BCB728DEC3BC7ED762A": {
+   "loc": {
+    "en": "https://www.bolzanosurroundings.info/en/mountains-activity/top-highlights/lakes/rid-587FA37DB14A2BCB728DEC3BC7ED762A-p-lago-santo.html"
+   },
+   "site": "suedtirols-sueden.info"
+  },
+  "DF337C87DB9A41289C0F0E935B155920": {
+   "loc": {
+    "en": "https://www.bolzanosurroundings.info/en/mountains-activity/top-highlights/trudner-horn-nature-park/rid-DF337C87DB9A41289C0F0E935B155920-p-monte-corno-nature-park-visitor-centre.html"
+   },
+   "site": "suedtirols-sueden.info"
+  },
+  "FB39768F9ED21F8105D107776054413A": {
+   "loc": {
+    "en": "https://www.bolzanosurroundings.info/en/mountains-activity/top-highlights/trudner-horn-nature-park/rid-FB39768F9ED21F8105D107776054413A-p-gfrill-cauria-information-center.html"
+   },
+   "site": "suedtirols-sueden.info"
+  },
+  "92F22692C0F0576F00F257CBECEBF07A": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/day-trips/rid-92F22692C0F0576F00F257CBECEBF07A-p-travel-agency-bus-company-martin-reisen.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "754CAAC152994316A1A3898C63B967BA": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-754CAAC152994316A1A3898C63B967BA-e-tour-and-tasting-of-fine-distillates-hofbrennerei-reichneggerhof.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "ECEC3BB601FA4413851C989696EA3609": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-ECEC3BB601FA4413851C989696EA3609-e-farmer-s-market-in-oberlana.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "A1031D7409F34BE6811001DFDA30119A": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-A1031D7409F34BE6811001DFDA30119A-e-wine-tasting-and-orchid-world.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "494A3CB8B8D34C09A741D50AC6B36E3E": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-494A3CB8B8D34C09A741D50AC6B36E3E-e-wine-panorama-guided-tour-and-tasting-a-marlengo.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "1D7F7ECDCB5D4D15944CF78CC989E162": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-1D7F7ECDCB5D4D15944CF78CC989E162-e-guided-tour-with-tasting-at-felsenriss-distillery.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "361E84FAAF41460F876270157B21DE85": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-361E84FAAF41460F876270157B21DE85-e-friday-market-in-lana.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "4AB4FEDF433847979896EA553976E50E": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-4AB4FEDF433847979896EA553976E50E-e-sterntaler-christmas-market-gastronomy-stands.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "C430ACCCD9484D4AB36A43AE8F965F25": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-C430ACCCD9484D4AB36A43AE8F965F25-e-opening-of-the-sterntaler-christmas-market.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "8163FB1981954F9DA6E326692F3FBB03": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-8163FB1981954F9DA6E326692F3FBB03-e-wine-tour-with-tasting-and-history-at-the-biedermannhof.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "2C17C53A3EB911D9BB030050DA4A2AAA": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-2C17C53A3EB911D9BB030050DA4A2AAA-e-flea-market-in-lana.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "D0B91DD771E54E938C425F277312B4D4": {
+   "loc": {
+    "en": "https://www.merano-suedtirol.it/en/lana-and-environs/nature-culture/events/rid-D0B91DD771E54E938C425F277312B4D4-e-sterntaler-christmas-market-sterntaler-bakery.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "7FEECEBD5F564E629BFD203D65FD269D": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/weinverkostungen-mehr/rid-7FEECEBD5F564E629BFD203D65FD269D-e-woechentliche-vinosophische-fuehrung-am-kraenzelhof.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "0F57A6CEFA1B4B46BCA9D49888577C12": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/weinverkostungen-mehr/rid-0F57A6CEFA1B4B46BCA9D49888577C12-e-wine-city-kellerfuehrung-mit-sekt-wein-und-grappaverkostung-in-meran-deu.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "6FE526C7C0F24511882160ED2614D5D9": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/weinverkostungen-mehr/rid-6FE526C7C0F24511882160ED2614D5D9-e-weinverkostung-beim-haennsl-am-ort.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "93A315250959495EA879FE6197DF2904": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/weinverkostungen-mehr/rid-93A315250959495EA879FE6197DF2904-e-wein-panorama-kellerfuehrung-mit-verkostung-in-der-kellerei-meran-deu.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "C0526C5289A840479CB4C62889DF7D2E": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/rid-C0526C5289A840479CB4C62889DF7D2E-e-theaterauffuehrung-der-gestiefelte-kater.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "5209EB1A7189414AAB97496AECBAB0B6": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/rid-5209EB1A7189414AAB97496AECBAB0B6-e-sterntaler-weihnachtsmarkt-puppentheater-zaubertopf.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "7AA9B5D77B3B4D5F84F46E1C2BD3B4ED": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/rid-7AA9B5D77B3B4D5F84F46E1C2BD3B4ED-e-sterntaler-weihnachtsmarkt-waldwichtel-schminkwerkstatt.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "49AF75A35C144D289DAF37FF120B09BB": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/rid-49AF75A35C144D289DAF37FF120B09BB-e-advent-im-reichhalterstuebele.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "6EB8EDFAEDAC4090AFFBA21981563A63": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/rid-6EB8EDFAEDAC4090AFFBA21981563A63-e-sterntaler-weihnachtsmarkt-wollig-drollige-weihnachtsgeschichte.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "6F4EA88DECA74466A8F398ACD770449A": {
+   "loc": {
+    "de": "https://www.merano-suedtirol.it/de/region-lana/natur-kultur/veranstaltungen/rid-6F4EA88DECA74466A8F398ACD770449A-e-christmette-auf-1-800-m-meereshoehe.html"
+   },
+   "site": "lanaregion.it"
+  },
+  "DBD72494CE661DA673F276522CA3C07E": {
+   "loc": {
+    "it": "https://www.valgardena.it/_assets/dbd72494ce661da673f276522ca3c07e/Images/image-map/fancybox-map-it.jpg"
+   },
+   "site": "christmasvalley.it"
+  },
+  "740886417F894EC3BE1AD704C2C72B76": {
+   "loc": {
+    "it": "https://www.sanvigilio.com/it/eventi/arriva-s-nicol_80390"
+   },
+   "site": "sanvigilio.com"
+  },
+  "D5425E5CF82E491895DC136ED7E8E5BB": {
+   "loc": {
+    "it": "https://www.sanvigilio.com/it/eventi/sfilata-dei-krampus_151184"
+   },
+   "site": "sanvigilio.com"
+  },
+  "6A8B45E5F72F4258BE504F15FDAFF307": {
+   "loc": {
+    "it": "https://www.sanvigilio.com/it/eventi/advent-al-plan-atmosfera-natalizia-a-san-vigilio_14033"
+   },
+   "site": "sanvigilio.com"
   }
  },
  "odh-EC82D387": {
@@ -1740,7 +2358,18 @@
   "bruneck.com": "2026-12-05",
   "kiens.bz": "2026-12-05",
   "ahrntal.com": "2026-12-05",
-  "gitschberg-jochtal.com": "2026-12-05"
+  "gitschberg-jochtal.com": "2026-12-05",
+  "merano-suedtirol.it": "2026-12-05",
+  "suedtirols-sueden.info": "2026-12-05",
+  "lanaregion.it": "2026-12-05",
+  "brixen.org": "2026-12-05",
+  "ritten.com": "2026-12-05",
+  "christmasvalley.it": "2026-12-05",
+  "odlesdolomites.com": "2026-12-05",
+  "kloster-neustift.it": "2026-12-05",
+  "hcpustertal.com": "2026-12-05",
+  "christbahnl.it": "2026-12-05",
+  "sanvigilio.com": "2026-12-05"
  },
  "odh-377152C8": {
   "loc": {

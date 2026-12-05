@@ -7727,6 +7727,22 @@
   "s": 200,
   "d": "2026-12-05"
  },
+ "https://www.bruneck.com/it/eventi/concerto-xmas-glow_240190": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.olang.com/it/eventi/highlight-giorno-davventura-nel-patrimonio-mondiale-unesco_145485": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.antholzertal.com/it/eventi/corso-di-prova-di-sci-di-fondo-con-la-scuola-di-sci-anterselva-stile-classico_171204": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.bruneck.com/it/eventi/mostra-di-presepi_238402": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
  "https://www.kaltern.com/de/events/programm-weihnachtsmarkt-am-6-dezember-2026.html?date=06.12.2026": {
   "s": 200,
   "d": "2026-12-05"
@@ -7735,20 +7751,100 @@
   "s": 200,
   "d": "2026-12-05"
  },
- "https://www.bruneck.com/it/eventi/concerto-xmas-glow_240190": {
+ "https://www.fassa.com/it/eventi/hockey-su-ghiaccio-fassa-falcons-vs-alleghe-hockey": {
   "s": 200,
   "d": "2026-12-05"
  },
- "https://www.antholzertal.com/it/eventi/corso-di-prova-di-sci-di-fondo-con-la-scuola-di-sci-anterselva-stile-classico_171204": {
+ "https://www.fassa.com/de/veranstaltungen/eishockeyspiel-fassa-falcons-vs-alleghe-hockey": {
   "s": 200,
   "d": "2026-12-05"
  },
- "https://www.olang.com/it/eventi/highlight-giorno-davventura-nel-patrimonio-mondiale-unesco_145485": {
+ "https://www.fassa.com/en/events/ice-hockey-fassa-falcons-vs-alleghe-hockey": {
   "s": 200,
   "d": "2026-12-05"
  },
- "https://www.bruneck.com/it/eventi/mostra-di-presepi_238402": {
+ "https://www.fassa.com/it/eventi/hockey-su-ghiaccio-fassa-falcons-vs-sv-kaltern-caldaro-rothoblaas": {
   "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/de/veranstaltungen/eishockeyspiel-fassa-falcons-vs-sv-kaltern-caldaro-rothoblaas": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/en/events/ice-hockey-fassa-falcons-vs-sv-kaltern-caldaro-rothoblaas": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/it/eventi/hockey-su-ghiaccio-fassa-falcons-vs-hc-valpellice-bulldogs": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/de/veranstaltungen/eishockeyspiel-fassa-falcons-vs-hc-valpellice-bulldogs": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/en/events/ice-hockey-fassa-falcons-vs-hc-valpellice-bulldogs": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/it/eventi/queen-the-great-show": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/de/veranstaltungen/queen-the-great-show": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/en/events/queen-the-great-show": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/it/eventi/maitin-il-mercatino-di-natale-a-canazei": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/de/veranstaltungen/maitin-der-weihnachtsmarkt-in-canazei": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/en/events/maitin-the-christmas-market-in-canazei": {
+  "s": 0,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/it/eventi/mercatini-di-natale-a-campitello": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/de/veranstaltungen/weihnachtsmarkt-von-campitello": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/en/events/christmas-market-in-campitello": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/it/eventi/presepi-sulle-fontane": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/de/veranstaltungen/krippen-auf-den-dorfbrunnen": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/en/events/cribs-on-the-fountains": {
+  "s": 200,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/it/eventi/i-mercatini-di-natale-della-fata": {
+  "s": 0,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/de/veranstaltungen/die-weihnachtsmarkte-der-fata": {
+  "s": 0,
+  "d": "2026-12-05"
+ },
+ "https://www.fassa.com/en/events/the-christmas-markets-of-the-fata": {
+  "s": 0,
   "d": "2026-12-05"
  }
 }
