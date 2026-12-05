@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Attorno al Sella – eventi</title>
+<title>Events Dolomites</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -176,7 +176,7 @@ pre.post{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14
   <div class="bar">
     <div class="brand">
       <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#d9483b" stroke-width="3" stroke-dasharray="5 3"/><path d="M9 27 L16 15 L20 21 L24 12 L31 27 Z" fill="currentColor"/></svg>
-      <div><h1 id="t-brand">Attorno al Sella</h1><small id="t-sub">Eventi in Val Badia, Gardena, Fassa e Arabba</small></div>
+      <div><h1 id="t-brand">Events Dolomites</h1><small id="t-sub">Eventi in Val Badia, Gardena, Fassa e Arabba</small></div>
     </div>
     <select id="lang" class="sel" aria-label="Lingua"><option value="it">IT</option><option value="de">DE</option><option value="en">EN</option></select>
     <button id="admBtn" class="btn" hidden>Gestione</button>
@@ -190,7 +190,7 @@ pre.post{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14
 <main>
   <section id="mapView">
     <div class="mapwrap" id="mapwrap">
-      <svg id="map" aria-label="Mappa degli eventi attorno al Sella"></svg>
+      <svg id="map" aria-label="Mappa degli eventi nelle Dolomiti"></svg>
       <div class="zoom"><button id="zIn" aria-label="Zoom avanti">+</button><button id="zOut" aria-label="Zoom indietro">−</button><button id="zReset" aria-label="Mostra tutto" style="font-size:15px">⤢</button></div>
       
       <div id="mapEmpty" hidden style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,360px)"></div>
@@ -579,7 +579,7 @@ function toEvent(d){
 async function fromPoster(file){
   if(!SAMPLE){ADM.msg="La lettura con l'AI non è disponibile in questa vista.";admRender();return}
   $("aiMsg").innerHTML=`<div class="msg">Leggo la locandina…</div>`;
-  const prompt=`Sei un assistente che estrae eventi da locandine per un calendario delle valli attorno al Sella (Val Badia, Val Gardena, Val di Fassa, Arabba). Oggi è ${TODAY}.
+  const prompt=`Sei un assistente che estrae eventi da locandine per un calendario degli eventi nelle Dolomiti (Alto Adige, Trentino, Bellunese). Oggi è ${TODAY}.
 Leggi l'immagine e rispondi SOLO con JSON valido, senza testo prima o dopo, con questa forma:
 {"title_it":"","title_de":"","title_en":"","desc_it":"","desc_de":"","desc_en":"","dates":[{"d":"YYYY-MM-DD","s":"HH:MM","e":"HH:MM"}],"town":"","place":"","cats":[],"uncertain":""}
 Regole: le descrizioni sono riassunti brevi (max 20 parole) scritti con parole tue, mai copiati. Se l'anno manca, scegli la prossima data futura. "town" deve essere uno di: ${TOWNS.map(r=>r[0]).join(", ")}, oppure "" se non è chiaro. "cats" da 1 a 3 valori tra: ${Object.keys(CATS).join(", ")}. Se un dato non c'è lascia "" e spiega in "uncertain". Non inventare nulla.`;
@@ -632,7 +632,7 @@ async function loadStats(){
 function weekend(){const w=(parse(TODAY).getDay()+6)%7;if(w>=4)return[TODAY,addD(TODAY,6-w)];const f=addD(TODAY,4-w);return[f,addD(f,2)]}
 function postText(lang){
   const[a,b]=weekend(),old=S.lang;S.lang=lang;const ev=allEvents().filter(e=>e.st!=="annullato");
-  const head={it:"Cosa succede attorno al Sella questo weekend",de:"Was rund um den Sella an diesem Wochenende los ist",en:"What's on around the Sella this weekend"}[lang];
+  const head={it:"Cosa succede nelle Dolomiti questo weekend",de:"Was in den Dolomiten an diesem Wochenende los ist",en:"What's on in the Dolomites this weekend"}[lang];
   let out=`${head}\n`;
   for(let d=a;d<=b;d=addD(d,1)){const rows=[];for(const e of ev)if(!e.per)for(const x of occ(e,d,d))rows.push([e,x]);if(!rows.length)continue;rows.sort((p,q)=>(p[1].s||"99").localeCompare(q[1].s||"99"));
    out+=`\n${fmtDay(d).toUpperCase()}\n`+rows.map(([e,x])=>`• ${x.s?x.s+" ":""}${tx(e.t)} – ${e.p}`).join("\n")+"\n"}
