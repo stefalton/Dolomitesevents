@@ -1,0 +1,49 @@
+name: Salva valutazioni fonti
+# Il pulsante "Salva nel progetto" della lista fonti apre una segnalazione (issue) con le scelte in JSON.
+# Questo flusso le unisce a docs/fonti-valutazioni.json, risponde e chiude la segnalazione.
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  salva:
+    if: startsWith(github.event.issue.title, 'Valutazioni fonti') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unisci le valutazioni
+        id: m
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          body = os.environ.get("BODY", "")
+          m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", body, re.S) or re.search(r"(\{.*\})", body, re.S)
+          new = json.loads(m.group(1)) if m else {}
+          p = "docs/fonti-valutazioni.json"
+          cur = json.load(open(p))
+          n = 0
+          for k, v in new.items():
+            if not isinstance(v, dict) or not re.fullmatch(r"[a-z0-9.-]+", k) or v.get("v", "") not in ("", "ok", "scan", "dir", "no", "ign", "lts"):
+              continue
+            v = {kk: str(vv)[:600] for kk, vv in v.items() if kk in ("v", "d", "n")}
+            if cur.get(k) != v and (not cur.get(k) or str(v.get("d", "")) >= str(cur[k].get("d", ""))):
+              cur[k] = v; n += 1
+          json.dump(cur, open(p, "w"), ensure_ascii=False, indent=1)
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"n={n}\ntot={len(cur)}\n")
+          PY
+      - name: Salva nel progetto
+        run: |
+          git config user.name "events-bot"; git config user.email "events-bot@users.noreply.github.com"
+          git add docs/fonti-valutazioni.json
+          git diff --cached --quiet || git commit -m "Valutazioni fonti salvate dalla lista (${{ steps.m.outputs.n }} scelte)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done
+      - name: Rispondi e chiudi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "✅ Salvate ${{ steps.m.outputs.n }} scelte nel progetto (totale ${{ steps.m.outputs.tot }}). Contano dal prossimo aggiornamento."
+          gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }}

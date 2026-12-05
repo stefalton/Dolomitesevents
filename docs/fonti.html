@@ -64,6 +64,7 @@ dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:
 .tab.t-verif.on{background:#2f6fdb;border-color:#2f6fdb}.tab.t-attesa.on{background:#d99100;border-color:#d99100}.tab.t-conn.on{background:#1d8a4a;border-color:#1d8a4a}.tab.t-rived.on{background:#d23b3b;border-color:#d23b3b}.tab.t-scart.on{background:#7d838c;border-color:#7d838c}
 .tab .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .row.s-b-verif{border-left:5px solid #2f6fdb}.row.s-b-attesa{border-left:5px solid #d99100}.row.s-b-conn{border-left:5px solid #1d8a4a}.row.s-b-rived{border-left:5px solid #d23b3b}.row.s-b-scart{border-left:5px solid #7d838c}
+button.warn{background:#d23b3b!important;border-color:#d23b3b!important;color:#fff!important}
 .prov .tab{font-weight:600}.prov .tab.on{background:#1d6b3a;border-color:#1d6b3a}
 .bell{background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8}
 .news{background:var(--card);border:1px solid #fbcfe8;border-radius:14px;padding:10px 12px;margin-bottom:12px}
@@ -86,7 +87,8 @@ dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:
       <option value="nuove">Nuove prima</option>
       <option value="dominio">A–Z</option>
     </select>
-    <button id="exp" class="pri">Esporta valutazioni</button>
+    <button id="save" class="pri">💾 Salva nel progetto <span id="unsaved"></span></button>
+    <button id="exp">Esporta valutazioni</button>
     <button id="imp">Importa</button>
   </div>
   <div class="tabs prov" id="prov"></div>
@@ -94,7 +96,7 @@ dialog textarea{width:100%;height:240px;font:12px ui-monospace,monospace;border:
   <div class="bar chips" id="chips"></div>
 </header>
 <main>
-  <div class="help"><b style="color:#2f6fdb">● Da verificare</b>: ancora da controllare da te. <b style="color:#d99100">● In attesa</b>: l'hai controllato tu (Funziona), ora tocca all'AI collegare gli eventi; se non ci riesce, sotto c'è scritto perché. <b style="color:#1d8a4a">● Connessi</b>: controllati da te e dall'AI, gli eventi portano alla pagina giusta. <b style="color:#d23b3b">● Da rivedere</b>: funzionava, ma ora dà problemi. <b style="color:#7d838c">● Scartati</b>: segnati da te come non idonei. Le scelte restano salvate in questo browser: con <b>Esporta valutazioni</b> me le mandi e le salvo nel progetto.</div>
+  <div class="help"><b style="color:#2f6fdb">● Da verificare</b>: ancora da controllare da te. <b style="color:#d99100">● In attesa</b>: l'hai controllato tu (Funziona), ora tocca all'AI collegare gli eventi; se non ci riesce, sotto c'è scritto perché. <b style="color:#1d8a4a">● Connessi</b>: controllati da te e dall'AI, gli eventi portano alla pagina giusta. <b style="color:#d23b3b">● Da rivedere</b>: funzionava, ma ora dà problemi. <b style="color:#7d838c">● Scartati</b>: segnati da te come non idonei. Le scelte valgono subito, ma solo in questo browser. Per non perderle premi <b>💾 Salva nel progetto</b> (diventa rosso con il numero delle scelte non salvate): si apre GitHub, premi <b>Submit new issue</b> e vengono salvate da sole.</div>
   <div id="newsBox"></div>
   <div class="stats" id="stats"></div>
   <div id="list"></div>
@@ -148,7 +150,7 @@ const FILTERS=[["tutte","Tutte"],["nuove","Siti nuovi (7 giorni)"],["davalutare"
 function pass(f){const v=valOf(f.dominio).v||"";switch(FILTER){
  case"nuove":return f.nuovo;case"davalutare":return!v;case"specifici":return f.specifici>0;case"costruiti":return f.costruiti>0;case"generici":return f.specifici===0&&!f.costruiti;
  case"rotti":return f.linkRotti>0||f.homeStato===404;case"altre":return f.altra;case"funz":return v==="ok"||v==="scan"||v==="dir";case"no":return v===FILTER;default:return true}}
-function render(){
+function render(){setTimeout(()=>{try{showUnsaved()}catch(_){}},0);
   const q=$("q").value.trim().toLowerCase(),srt=$("sort").value;
   const news=newsList();
   const FF=FONTI(),counts={novita:news.length,verif:0,attesa:0,conn:0,rived:0,scart:0,tutte:FF.length};for(const f of FF)counts[cat(f)[0]]++;
@@ -180,6 +182,14 @@ $("prov").addEventListener("click",e=>{const c=e.target.closest(".tab");if(!c)re
 $("tabs").addEventListener("click",e=>{const c=e.target.closest(".tab");if(!c)return;TAB=c.dataset.t;FILTER="tutte";render()});
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;FILTER=c.dataset.f;render()});
 $("q").addEventListener("input",render);$("sort").addEventListener("change",render);
+// scelte fatte in questo browser e non ancora salvate nel progetto
+const unsaved=()=>{const o={};for(const[k,v]of Object.entries(LOCAL))if(JSON.stringify(v)!==JSON.stringify(SAVED[k]||{}))o[k]=v;return o};
+function showUnsaved(){const n=Object.keys(unsaved()).length;$("unsaved").textContent=n?`(${n})`:"";$("save").classList.toggle("warn",n>0)}
+$("save").onclick=()=>{const o=unsaved();const n=Object.keys(o).length;if(!n){alert("Tutte le scelte sono già salvate nel progetto.");return}
+ const body="Scelte fatte nella lista fonti ("+n+"). Premi **Submit new issue**: vengono salvate da sole nel progetto.\n\n```json\n"+JSON.stringify(o)+"\n```";
+ const url="https://github.com/stefalton/EventsDolomites/issues/new?title="+encodeURIComponent("Valutazioni fonti "+new Date().toLocaleDateString("it-IT"))+"&body="+encodeURIComponent(body);
+ if(url.length>7500){$("exp").click();return}
+ window.open(url,"_blank")};
 $("exp").onclick=()=>{const all={...SAVED,...LOCAL};$("dlgT").textContent="Esporta valutazioni";$("dlgP").textContent="Copia questo testo e mandamelo in chat: lo salvo nel progetto.";$("dlgX").value=JSON.stringify(all,null,1);$("dlgCopy").hidden=false;$("dlgOk").hidden=true;$("dlg").showModal()};
 $("imp").onclick=()=>{$("dlgT").textContent="Importa valutazioni";$("dlgP").textContent="Incolla qui un testo esportato in precedenza.";$("dlgX").value="";$("dlgCopy").hidden=true;$("dlgOk").hidden=false;$("dlg").showModal()};
 $("dlgCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("dlgX").value);$("dlgCopy").textContent="Copiato ✓"}catch(_){$("dlgX").select()}};
