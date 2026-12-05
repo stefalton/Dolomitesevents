@@ -195,9 +195,9 @@
   ],
   "ultima": {
    "d": "2026-12-05",
-   "pagine": 20,
-   "trovate": 774,
-   "conCodice": 756,
+   "pagine": 35,
+   "trovate": 794,
+   "conCodice": 773,
    "perTitolo": 0,
    "incerti": 0,
    "bloccato": false,
@@ -207,9 +207,9 @@
    {
     "d": "2026-12-05",
     "collegatiOggi": 0,
-    "pagine": 20,
-    "trovate": 774,
-    "conCodice": 756,
+    "pagine": 35,
+    "trovate": 794,
+    "conCodice": 773,
     "perTitolo": 0,
     "incerti": 0,
     "bloccato": false,
@@ -240,7 +240,7 @@
   ],
   "ultima": {
    "d": "2026-12-05",
-   "pagine": 35,
+   "pagine": 33,
    "trovate": 157,
    "conCodice": 157,
    "perTitolo": 0,
@@ -252,7 +252,7 @@
    {
     "d": "2026-12-05",
     "collegatiOggi": 0,
-    "pagine": 35,
+    "pagine": 33,
     "trovate": 157,
     "conCodice": 157,
     "perTitolo": 0,
@@ -277,7 +277,7 @@
   "nuovi": [],
   "ultima": {
    "d": "2026-12-05",
-   "pagine": 25,
+   "pagine": 29,
    "trovate": 19,
    "conCodice": 0,
    "perTitolo": 0,
@@ -289,7 +289,7 @@
    {
     "d": "2026-12-05",
     "collegatiOggi": 0,
-    "pagine": 25,
+    "pagine": 29,
     "trovate": 19,
     "conCodice": 0,
     "perTitolo": 0,
@@ -484,7 +484,7 @@
   ],
   "ultima": {
    "d": "2026-12-05",
-   "pagine": 28,
+   "pagine": 35,
    "trovate": 73,
    "conCodice": 30,
    "perTitolo": 0,
@@ -496,13 +496,13 @@
    {
     "d": "2026-12-05",
     "collegatiOggi": 1,
-    "pagine": 28,
+    "pagine": 35,
     "trovate": 73,
     "conCodice": 30,
     "perTitolo": 0,
     "incerti": 0,
     "bloccato": false,
-    "errori": 5
+    "errori": 7
    },
    {
     "d": "2026-12-04",
@@ -529,7 +529,7 @@
   ],
   "ultima": {
    "d": "2026-12-05",
-   "pagine": 34,
+   "pagine": 35,
    "trovate": 47,
    "conCodice": 36,
    "perTitolo": 0,
@@ -541,7 +541,7 @@
    {
     "d": "2026-12-05",
     "collegatiOggi": 1,
-    "pagine": 34,
+    "pagine": 35,
     "trovate": 47,
     "conCodice": 36,
     "perTitolo": 0,
@@ -581,7 +581,7 @@
   ],
   "ultima": {
    "d": "2026-12-05",
-   "pagine": 33,
+   "pagine": 35,
    "trovate": 27,
    "conCodice": 26,
    "perTitolo": 0,
@@ -593,7 +593,7 @@
    {
     "d": "2026-12-05",
     "collegatiOggi": 2,
-    "pagine": 33,
+    "pagine": 35,
     "trovate": 27,
     "conCodice": 26,
     "perTitolo": 0,
