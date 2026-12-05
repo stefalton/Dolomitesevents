@@ -128,12 +128,12 @@ function cat(f){const v=valOf(f.dominio).v||"";
  if(!v)return["verif","Ancora da controllare da te"];
  if(v==="lts")return["conn","Usa suedtirol.info (scelto da te)"];
  const sc=f.scan,u=sc&&sc.ultima;
- const linked=(sc&&sc.collegati>0)||f.specifici>0||f.costruiti>0;
- const probs=[];if(f.linkRotti)probs.push(`${f.linkRotti} link non funzionano più`);if(f.homeStato===404||f.homeStato===410)probs.push("il sito non si trova più");if(u&&u.bloccato)probs.push("il sito ora blocca la lettura automatica");
+ const linked=(sc&&sc.collegati>0)||f.specifici>0||f.costruiti>0||(f.esempi||[]).some(x=>x.spec||x.app);
+ const probs=[];if(f.linkRotti&&(f.linkRotti>=3||f.linkRotti>=(f.linkOk||0)))probs.push(`${f.linkRotti} link non funzionano più`);if(f.homeStato===404||f.homeStato===410)probs.push("il sito non si trova più");if(u&&u.bloccato)probs.push("il sito ora blocca la lettura automatica");
  if(probs.length&&(linked||f.eraConnesso))return["rived","Funzionava, ora: "+probs.join(", ")];
  if(!linked&&f.eraConnesso)return["rived",`Funzionava (ultima volta ${f.eraConnesso}), ora nessun evento collegato`];
  if(linked)return["conn",""];
- if(!u)return["attesa","In attesa del primo controllo dell'AI (aggiornamento automatico, 5 volte al giorno)"];
+ if(!u)return["attesa",v==="dir"?"Per ora nessun evento con il link diretto alla sua pagina":"In attesa del primo controllo dell'AI (aggiornamento automatico, 5 volte al giorno)"];
  if(u.bloccato)return["attesa","L'AI non riesce: il sito blocca la lettura automatica"];
  if(!u.trovate)return["attesa","L'AI non riesce: non trova pagine di eventi partendo dal link che hai dato"];
  return["attesa",`L'AI non riesce ancora: ha trovato ${u.trovate} pagine di eventi, ma nessuna corrisponde ai nostri eventi`]}
