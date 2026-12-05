@@ -193,7 +193,177 @@
     "2027-01-29",
     "2027-01-30",
     "2027-01-31"
-   ]
+   ],
+   "times": {
+    "2027-01-31": "08:00"
+   },
+   "name": {
+    "it": "Marcialonga di Fiemme e Fassa",
+    "de": "Marcialonga von Fiemme und Fassa",
+    "en": "Marcialonga di Fiemme e Fassa"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/visa-fis-snowboard-alpine-worldcup-carezza": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-17"
+   ],
+   "times": {
+    "2026-12-17": "09:00"
+   },
+   "name": {
+    "it": "VISA FIS Snowboard Alpine Worldcup Carezza",
+    "de": "VISA FIS Snowboard Alpine Worldcup Carezza",
+    "en": "VISA FIS Snowboard Alpine Worldcup Carezza"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/coppa-europa-di-sci-alpino-maschile": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-19"
+   ],
+   "times": {
+    "2026-12-19": "09:30"
+   },
+   "name": {
+    "it": "Coppa Europa di sci alpino maschile",
+    "de": "Europacup Slalom Herren",
+    "en": "Men's European Cup Slalom"
+   },
+   "luogo": "Pozza di Fassa - Pera (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/scufoneda": {
+   "f": "2026-12-05",
+   "d": [
+    "2027-03-10",
+    "2027-03-14"
+   ],
+   "times": {
+    "2027-03-10": "09:00"
+   },
+   "name": {
+    "it": "Scufoneda",
+    "de": "Scufoneda",
+    "en": "Scufoneda"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/skilv-cup-val-di-fassa": {
+   "f": "2026-12-05",
+   "d": [
+    "2027-01-11"
+   ],
+   "times": {
+    "2027-01-11": "09:30"
+   },
+   "name": {
+    "it": "SKILV Cup Val di Fassa",
+    "de": "SKILV Cup Val di Fassa",
+    "en": "SKILV Cup Val di Fassa"
+   },
+   "luogo": "Pozza di Fassa - Pera (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/sellaronda-skimarathon": {
+   "f": "2026-12-05",
+   "d": [
+    "2027-03-19"
+   ],
+   "times": {
+    "2027-03-19": "18:00"
+   },
+   "name": {
+    "it": "SellaRonda Skimarathon",
+    "de": "SellaRonda Skimarathon",
+    "en": "SellaRonda Skimarathon"
+   },
+   "luogo": "Canazei (Alba - Penia)"
+  },
+  "https://www.fassa.com/it/eventi/mercatini-di-natale-a-vigo": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-05",
+    "2026-12-07",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2027-01-04"
+   ],
+   "times": {
+    "2026-12-05": "15:30"
+   },
+   "name": {
+    "it": "Mercatini di Natale a Vigo",
+    "de": "Weihnachtsmarkt in Vigo",
+    "en": "Christmas market in Vigo"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/piccola-sfilata-dei-krampus-da-poza": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-03"
+   ],
+   "times": {},
+   "name": {
+    "it": "Piccola sfilata dei Krampus da Poza",
+    "de": "Kleiner Krampuslauf in Pozza",
+    "en": "Small Krampus parade in Pozza"
+   },
+   "luogo": "Pozza di Fassa - Pera (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/la-via-dei-presepi": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-20"
+   ],
+   "times": {
+    "2026-12-20": "16:00"
+   },
+   "name": {
+    "it": "La via dei presepi",
+    "de": "Auf dem Krippenweg",
+    "en": "The route of the nativity scenes"
+   },
+   "luogo": "Soraga di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/arriva-la-befana": {
+   "f": "2026-12-05",
+   "d": [
+    "2027-01-05"
+   ],
+   "times": {
+    "2027-01-05": "17:30"
+   },
+   "name": {
+    "it": "Arriva la Befana",
+    "de": "Die \"Befana\" kommt",
+    "en": "Befana's coming!"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/grande-festa-di-capodanno-a-moena": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-31"
+   ],
+   "times": {
+    "2026-12-31": "23:00"
+   },
+   "name": {
+    "it": "Grande Festa di Capodanno a Moena",
+    "de": "Silvesterparty in Moena",
+    "en": "New Year’s Eve party in Moena"
+   },
+   "luogo": "Moena"
   }
  }
 }
