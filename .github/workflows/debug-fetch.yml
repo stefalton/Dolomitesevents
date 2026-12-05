@@ -34,6 +34,10 @@ jobs:
           pat = os.environ.get("PAT", "_")
           if pat == "FULL":
               print("....", h[:30000]); raise SystemExit
+          if pat.startswith("RX:"):
+              ms = sorted(set(re.findall(pat[3:], h)))
+              print("....", len(ms), "match"); [print(".... ", x) for x in ms[:400]]
+              print("occorrenze:", len(ms)); raise SystemExit
           n = 0
           for m in re.finditer(re.escape(pat), h):
               print("....", h[max(0, m.start() - 1200): m.end() + 800], "\n")
