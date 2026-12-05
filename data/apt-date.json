@@ -896,6 +896,321 @@
     "it": "Musica con Eros"
    },
    "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/rusty-bucks-in-concerto": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-30"
+   ],
+   "times": {
+    "2026-12-30": "16:30"
+   },
+   "name": {
+    "it": "Rusty Bucks in concerto",
+    "de": "Konzert der Gruppe Rusty Bucks",
+    "en": "Rusty Bucks's concert"
+   },
+   "luogo": "Vigo di Fassa (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/concerto-itinerante-della-lake-funk-street-band": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-07"
+   ],
+   "times": {
+    "2026-12-07": "17:00"
+   },
+   "name": {
+    "it": "Concerto itinerante della Lake Funk Street Band",
+    "de": "Wanderkonzert der Lake Funk Street Band",
+    "en": "Roaming concert with the Lake Funk Street Band"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/l-aquila-regina-dei-cieli": {
+   "f": "2026-12-05",
+   "d": [
+    "2027-01-13"
+   ],
+   "times": {
+    "2027-01-13": "16:30"
+   },
+   "name": {
+    "it": "L'aquila, regina dei cieli"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/hockey-su-ghiaccio-fassa-falcons-vs-hockey-pergine": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-11-22"
+   ],
+   "times": {},
+   "name": {
+    "it": "Hockey su ghiaccio: Fassa Falcons vs. Hockey Pergine",
+    "de": "Eishockeyspiel: Fassa Falcons vs Hockey Pergine",
+    "en": "Ice hockey: Fassa Falcons vs Hockey Pergine"
+   },
+   "luogo": "Canazei (Alba - Penia)"
+  },
+  "https://www.fassa.com/it/eventi/hockey-su-ghiaccio-fassa-falcons-vs-elpo-hcp-junior-selection": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-03"
+   ],
+   "times": {},
+   "name": {
+    "it": "Hockey su ghiaccio: Fassa Falcons vs. elpo HCP Junior Selection",
+    "de": "Eishockeyspiel: Fassa Falcons vs elpo HCP Junior Selection",
+    "en": "Ice hockey: Fassa Falcons vs elpo HCP Junior Selection"
+   },
+   "luogo": "Canazei (Alba - Penia)"
+  },
+  "https://www.fassa.com/it/eventi/dolomiti-in-cammino-nella-geologia-della-meraviglia": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-11-18"
+   ],
+   "times": {},
+   "name": {
+    "it": "Dolomiti: in cammino nella geologia della meraviglia"
+   },
+   "luogo": "Pozza di Fassa - Pera (San Giovanni di Fassa)"
+  },
+  "https://www.fassa.com/it/eventi/fassa-magia-festival": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-11-20",
+    "2026-11-22"
+   ],
+   "times": {},
+   "name": {
+    "it": "Fassa Magia Festival"
+   },
+   "luogo": "Canazei (Alba - Penia)"
+  },
+  "https://www.fassa.com/it/eventi/rassegna-di-santa-cecilia": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-11-21"
+   ],
+   "times": {},
+   "name": {
+    "it": "Rassegna di Santa Cecilia",
+    "de": "Rassegna di Santa Cecilia",
+    "en": "Rassegna di Santa Cecilia"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/swinga-dor": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-12"
+   ],
+   "times": {
+    "2026-12-12": "21:30"
+   },
+   "name": {
+    "it": "Swinga Dor",
+    "de": "Swinga Dor",
+    "en": "Swinga Dor"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/piu-pericoloso": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-26"
+   ],
+   "times": {
+    "2026-12-26": "17:00"
+   },
+   "name": {
+    "it": "Più Pericoloso!",
+    "de": "Più Pericoloso!",
+    "en": "Più Pericoloso!"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/il-volo-dei-kerubini": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-30"
+   ],
+   "times": {
+    "2026-12-30": "17:00"
+   },
+   "name": {
+    "it": "Il volo dei Kerubini",
+    "de": "Der Flug der Cherubim",
+    "en": "The Flight of the Cherubs"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/christmas-time": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-06"
+   ],
+   "times": {
+    "2026-12-06": "17:00"
+   },
+   "name": {
+    "it": "Christmas Time",
+    "de": "Christmas Time",
+    "en": "Christmas Time"
+   },
+   "luogo": "Campitello di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/sulle-ali-della-meraviglia": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-23"
+   ],
+   "times": {
+    "2026-12-23": "17:00"
+   },
+   "name": {
+    "it": "Sulle ali della meraviglia",
+    "de": "Auf den Flügeln des Staunens",
+    "en": "On the Wings of Wonder"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/piu-pericoloso-1": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-05"
+   ],
+   "times": {
+    "2026-12-05": "17:00"
+   },
+   "name": {
+    "it": "Più Pericoloso!",
+    "de": "Più Pericoloso!",
+    "en": "Più Pericoloso!"
+   },
+   "luogo": "Campitello di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/trilly-e-la-magia-del-natale": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-22"
+   ],
+   "times": {
+    "2026-12-22": "17:00"
+   },
+   "name": {
+    "it": "Trilly e la magia del Natale",
+    "de": "Trilly und der Zauber von Weihnachten",
+    "en": "Trilly and the Magic of Christmas"
+   },
+   "luogo": "Campitello di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/christmas-time-1": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-22"
+   ],
+   "times": {
+    "2026-12-22": "17:00"
+   },
+   "name": {
+    "it": "Christmas Time",
+    "de": "Christmas Time",
+    "en": "Christmas Time"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/armonie-di-cornamuse": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-12"
+   ],
+   "times": {
+    "2026-12-12": "17:00"
+   },
+   "name": {
+    "it": "Armonie di cornamuse",
+    "de": "Klänge der Dudelsäcke",
+    "en": "Harmonies of bagpipes"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/emozioni-in-musica": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-20"
+   ],
+   "times": {
+    "2026-12-20": "17:00"
+   },
+   "name": {
+    "it": "Emozioni in musica",
+    "de": "Emotionen in der Musik",
+    "en": "Emotions in music"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/the-cart-of-dreams": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-28"
+   ],
+   "times": {
+    "2026-12-28": "17:00"
+   },
+   "name": {
+    "it": "The Cart of Dreams",
+    "de": "The Cart of Dreams",
+    "en": "The Cart of Dreams"
+   },
+   "luogo": "Moena"
+  },
+  "https://www.fassa.com/it/eventi/sulle-ali-della-meraviglia-1": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-29"
+   ],
+   "times": {
+    "2026-12-29": "17:00"
+   },
+   "name": {
+    "it": "Sulle ali della meraviglia",
+    "de": "Auf den Flügeln des Staunens",
+    "en": "On the Wings of Wonder"
+   },
+   "luogo": "Campitello di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/the-cart-of-dreams-1": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-27"
+   ],
+   "times": {
+    "2026-12-27": "17:00"
+   },
+   "name": {
+    "it": "The Cart of Dreams",
+    "de": "The Cart of Dreams",
+    "en": "The Cart of Dreams"
+   },
+   "luogo": "Campitello di Fassa"
+  },
+  "https://www.fassa.com/it/eventi/concerto-itinerante-della-lake-funk-street-band-1": {
+   "f": "2026-12-05",
+   "d": [
+    "2026-12-30"
+   ],
+   "times": {
+    "2026-12-30": "17:00"
+   },
+   "name": {
+    "it": "Concerto itinerante della Lake Funk Street Band",
+    "de": "Wanderkonzert der Lake Funk Street Band",
+    "en": "Roaming concert with the Lake Funk Street Band"
+   },
+   "luogo": "Campitello di Fassa"
   }
  }
 }

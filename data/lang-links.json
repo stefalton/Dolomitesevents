@@ -2662,5 +2662,21 @@
    "en": "https://www.merano-suedtirol.it/en/vacation-planning/events/rid-8F273D23669F40C194F4C352B8C3AA19-e-winter-opening-schwemmalm-50.html"
   },
   "ok": true
+ },
+ "https://www.sterzing.com/de/events/alle-veranstaltungen/veranstaltungskalender/74BCFFCB3BB04865ABEAE93D11772936-weihnachtslieder-der-kindergartenkinder.html": {
+  "f": "2026-12-05",
+  "alt": {
+   "de": "https://www.sterzing.com/de/events/alle-veranstaltungen/veranstaltungskalender/74BCFFCB3BB04865ABEAE93D11772936-weihnachtslieder-der-kindergartenkinder.html",
+   "en": "https://www.sterzing.com/en/events/all-events/event-calendar/74BCFFCB3BB04865ABEAE93D11772936-christmas-songs-by-the-kindergarten-children.html"
+  },
+  "ok": true
+ },
+ "https://www.sterzing.com/de/events/alle-veranstaltungen/veranstaltungskalender/73E160D413294C6E912D54ED548BA4AC-silvesterfeier-am-stadtplatz.html": {
+  "f": "2026-12-05",
+  "alt": {
+   "de": "https://www.sterzing.com/de/events/alle-veranstaltungen/veranstaltungskalender/73E160D413294C6E912D54ED548BA4AC-silvesterfeier-am-stadtplatz.html",
+   "en": "https://www.sterzing.com/en/events/all-events/event-calendar/73E160D413294C6E912D54ED548BA4AC-new-year-s-eve-party-in-piazza-citta.html"
+  },
+  "ok": true
  }
 }
