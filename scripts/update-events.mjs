@@ -17,6 +17,7 @@ import path from "node:path";
 import { scanSites } from "./scan-sites.mjs";
 import { fetchTrentino } from "./trentino.mjs";
 import { linkFromSitemaps } from "./apt-sitemap.mjs";
+import { completeLanguages } from "./lang-links.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = f => path.join(ROOT, f);
@@ -508,6 +509,12 @@ async function main() {
       if (!st.nuovi.some(x => x.id === e.id)) st.nuovi.unshift({ d: T, id: e.id, t: e.t?.it || "", u: e.src.u, quando: e.dates?.[0]?.d || e.per?.from || "" });
     }
     stats.scanApplicati = applied;
+    // link nella lingua dell'utente: se conosciamo la pagina dell'evento in una sola lingua, cerchiamo le altre
+    try {
+      const langCache = await readJson("data/lang-links.json", {});
+      stats.lingue = await completeLanguages({ events: final, cache: langCache, log, endAt: Date.now() + 5 * 60 * 1000, today: T });
+      await writeFile(P("data/lang-links.json"), JSON.stringify(langCache, null, 1)).catch(() => {});
+    } catch (err) { log("Lingue: errore " + (err?.message || err)); }
     for (const [k, v] of Object.entries(scanStoria)) {
       v.nuovi = (v.nuovi || []).filter(x => x.d >= addDays(T, -14)).slice(0, 60);
       if (siteStats[k]) { v.ultima = siteStats[k]; v.storico = [{ d: T, collegatiOggi: v.nuovi.filter(x => x.d === T).length, ...siteStats[k] }, ...(v.storico || []).filter(x => x.d !== T)].slice(0, 14); }
