@@ -212,6 +212,8 @@ async function main() {
   const T = today(), END = addDays(T, DAYS);
   const prev = await readJson("docs/events.json", []);
   const extra = await readJson("data/extra.json", []);
+  // eventi dei locali letti ogni mattina dall'AI di Claude (K1, Club Max, Super G, La Baita…): data/locali-ai.json
+  for (const e of await readJson("data/locali-ai.json", [])) if (e?.id && !extra.some(x => x.id === e.id)) extra.push(e);
   const manual = await readJson("data/manual.json", []);
   const ovr = await readJson("data/overrides.json", {});
   const cache = await readJson("data/link-cache.json", {});
