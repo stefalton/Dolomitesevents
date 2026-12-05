@@ -2,7 +2,7 @@ name: Aggiorna eventi
 
 on:
   schedule:
-    - cron: "17 3 * * *"   # ogni notte alle 04:17 (ora italiana d'inverno)
+    - cron: "17 3,7,11,15,19 * * *"   # 5 volte al giorno: 04:17, 08:17, 12:17, 16:17, 20:17 (ora italiana d'inverno)
   workflow_dispatch:        # pulsante "Run workflow" per lanciarlo a mano
 
 permissions:

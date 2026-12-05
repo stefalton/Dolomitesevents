@@ -373,6 +373,8 @@ async function main() {
   for (const e of byId.values()) {
     const o = ovr[e.id];
     if (o?.hidden) continue;
+    // annullato scritto dalla fonte nel titolo (es. "ANNULLATO", "abgesagt", "cancelled")
+    if (!o?.st && /\b(annullat[oaie]|abgesagt|entf(ä|ae)llt|cancell?ed)\b/i.test([e.t?.it, e.t?.de, e.t?.en].join(" "))) e.st = "annullato";
     if (o?.st) e.st = o.st;
     final.push(e);
   }
