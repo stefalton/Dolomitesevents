@@ -294,7 +294,14 @@ function filtered(){
   return allEvents().filter(e=>(!S.cat||e.c.includes(S.cat))&&(km(e)==null||km(e)<=S.radius)&&occ(e,a,b).length);
 }
 function hasEventsOn(day){return allEvents().some(e=>occ(e,day,day).length)}
-function km(e){const r=TOWNS.find(x=>x[0]===S.from);if(!r)return null;const R=6371,toR=x=>x*Math.PI/180,dLa=toR(e.lat-r[2]),dLo=toR(e.lon-r[3]);const h=Math.sin(dLa/2)**2+Math.cos(toR(r[2]))*Math.cos(toR(e.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const ME="__me";
+function refPt(){if(S.from===ME&&S.me)return[ME,"",S.me.lat,S.me.lon];return TOWNS.find(x=>x[0]===S.from)}
+const fromName=()=>S.from===ME?({it:"la tua posizione",de:"deinem Standort",en:"your location"}[S.lang]||"la tua posizione"):nm(S.from);
+// posizione dell'utente: chiesta al browser; vale solo se è nella zona delle tre province
+function locateMe(manual){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;
+ if(la<45.5||la>47.2||lo<10.2||lo>12.9){if(manual)alert({it:"Sei fuori dalla zona delle Dolomiti: le distanze restano dal paese scelto.",de:"Du bist außerhalb der Dolomiten: Entfernungen bleiben ab dem gewählten Ort.",en:"You are outside the Dolomites area: distances stay from the chosen town."}[S.lang]);if(S.from===ME){S.from=ls.get("fromTown","Corvara");render()}return}
+ S.me={lat:la,lon:lo};S.from=ME;ls.set("from",ME);render()},()=>{if(S.from===ME&&!S.me){S.from=ls.get("fromTown","Corvara");render()}},{enableHighAccuracy:false,timeout:10000,maximumAge:600000})}
+function km(e){const r=refPt();if(!r)return null;const R=6371,toR=x=>x*Math.PI/180,dLa=toR(e.lat-r[2]),dLo=toR(e.lon-r[3]);const h=Math.sin(dLa/2)**2+Math.cos(toR(r[2]))*Math.cos(toR(e.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const fmtDay=s=>parse(s).toLocaleDateString(LOC[S.lang],{weekday:"long",day:"numeric",month:"long"});
 const fmtShort=s=>parse(s).toLocaleDateString(LOC[S.lang],{weekday:"short",day:"numeric",month:"short"});
 const hrs=x=>x.per?"":(x.s?(x.s+(x.e?"–"+x.e:"")):"");
@@ -313,7 +320,7 @@ function renderChips(){
   let h=tr.map(([k,v])=>`<button class="chip" data-time="${k}" aria-pressed="${S.time===k}">${esc(v)}</button>`).join("");
   const dl=S.time==="date"&&S.date?fmtShort(S.date):t("pick");
   h+=`<button class="chip" id="pickBtn" aria-pressed="${S.time==="date"}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(dl)}</button>`;
-  h+=`<label class="chip fromchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg><span>${esc(t("fromShort"))}</span><select id="from" aria-label="${esc(t("from"))}">${TOWNS.map(r=>[r[0],nm(r[0])]).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${esc(k)}" ${k===S.from?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`;
+  h+=`<label class="chip fromchip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg><span>${esc(t("fromShort"))}</span><select id="from" aria-label="${esc(t("from"))}"><option value="${ME}" ${S.from===ME?"selected":""}>📍 ${esc({it:"La mia posizione",de:"Mein Standort",en:"My location"}[S.lang])}</option>${TOWNS.map(r=>[r[0],nm(r[0])]).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${esc(k)}" ${k===S.from?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`;
   $("timeRow").innerHTML=h;
   const rail=$("rail");rail.classList.toggle("one",!!S.cat);
   rail.innerHTML=Object.entries(CATS).map(([k,c])=>`<button data-cat="${k}" style="--c:${c.c}" aria-pressed="${!S.cat||S.cat===k}" aria-label="${esc(c[S.lang]||c.it)}">${icon(k)}</button>`).join("");
@@ -379,7 +386,7 @@ function renderMap(){
     else{const cats=[...new Set(g.e.flatMap(e=>e.c))];pins+=`<g class="pin" data-g="${i}" role="button" tabindex="0" aria-label="${g.e.length} ${esc(t("events"))}"><circle cx="${g.x}" cy="${g.y}" r="${r*2.2}" fill="transparent"/><circle cx="${g.x}" cy="${g.y}" r="${r*1.55}" fill="#fff"/>${pieSvg(g.x,g.y,r*1.3,cats.slice(0,3),false)}<circle cx="${g.x}" cy="${g.y}" r="${r*.78}" fill="var(--ink)"/><text x="${g.x}" y="${g.y+r*.33}" text-anchor="middle" font-size="${r*.95}" font-weight="700" fill="var(--bg)" font-family="Inter">${g.e.length}</text></g>`}
   });
   buildBase(u);
-  const ref=TOWNS.find(x=>x[0]===S.from);let circ="";if(ref){const c=P(ref[2],ref[3]),rr=S.radius*1000/111.2;circ=`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${rr.toFixed(1)}" fill="var(--acc)" fill-opacity=".05" stroke="var(--acc)" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${(7*u).toFixed(1)}" fill="var(--acc)" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`}
+  const ref=refPt();let circ="";if(ref){const c=P(ref[2],ref[3]),rr=S.radius*1000/111.2;circ=`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${rr.toFixed(1)}" fill="var(--acc)" fill-opacity=".05" stroke="var(--acc)" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${(7*u).toFixed(1)}" fill="var(--acc)" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`}
   svg.innerHTML=baseSvg+circ+pins;
   $("mapEmpty").hidden=!!ev.length;
   const fs={tlab:12,plab:10.5,vlab:17,ski:12.5,lklab:11};svg.querySelectorAll("text.tlab,text.plab,text.vlab,text.ski,text.lklab").forEach(n=>{n.style.fontSize=(fs[n.classList[0]]*u)+"px";n.style.strokeWidth=(3*u)+"px"});
@@ -400,10 +407,10 @@ function renderList(){
   const[a,b]=range(),ev=filtered();
   if(!ev.length){$("listView").innerHTML=emptyHtml();return}
   let h=`<p class="lcount">${ev.length} ${esc(t("n"))}</p>`;const per=ev.filter(e=>e.per);
-  if(per.length)h+=`<div class="day"><h3>${esc(t("ongoing"))}</h3><div class="cards">${per.map(e=>cardHtml(e,{per:true})).join("")}</div></div>`;
+  if(per.length)h+=`<div class="day"><h3>${esc(t("ongoing"))}</h3><div class="cards">${per.sort((x,y)=>(km(x)??0)-(km(y)??0)).map(e=>cardHtml(e,{per:true})).join("")}</div></div>`;
   for(let d=a;d<=b;d=addD(d,1)){
     const rows=[];for(const e of ev)if(!e.per)for(const x of occ(e,d,d))rows.push([e,x]);
-    if(!rows.length)continue;rows.sort((p,q)=>(p[1].s||"99").localeCompare(q[1].s||"99")||(km(p[0])??0)-(km(q[0])??0));
+    if(!rows.length)continue;rows.sort((p,q)=>((km(p[0])??0)-(km(q[0])??0))||(p[1].s||"99").localeCompare(q[1].s||"99"));
     h+=`<div class="day"><h3>${esc(fmtDay(d))}</h3><div class="cards">${rows.map(([e,x])=>cardHtml(e,x)).join("")}</div></div>`;
   }
   $("listView").innerHTML=h;
@@ -419,7 +426,7 @@ function render(){
   $("dMap").setAttribute("aria-pressed",map);$("dList").setAttribute("aria-pressed",!map);$("dMap").textContent=t("map");$("dList").textContent=t("list");
   const rail=$("rail");if(both){if(rail.parentNode!==$("mapwrap"))$("mapwrap").appendChild(rail);rail.classList.add("abs")}else{if(rail.parentNode!==document.body)document.body.insertBefore(rail,$("toast"));rail.classList.remove("abs")}
   const dist=$("dist");if(both){if(dist.parentNode!==$("mapwrap"))$("mapwrap").appendChild(dist);dist.classList.add("abs")}else{if(dist.parentNode!==document.body)document.body.insertBefore(dist,$("toast"));dist.classList.remove("abs")}
-  $("rVal").innerHTML=`${S.radius} km<small>${esc(t("fromShort"))} ${esc(nm(S.from))}</small>`;$("rMinus").disabled=S.radius===RADII[0];$("rPlus").disabled=S.radius===RADII[RADII.length-1];
+  $("rVal").innerHTML=`${S.radius} km<small>${esc(t("fromShort"))} ${esc(fromName())}</small>`;$("rMinus").disabled=S.radius===RADII[0];$("rPlus").disabled=S.radius===RADII[RADII.length-1];
   if(map||both){$("mapEmpty").innerHTML=emptyHtml();renderMap()}
   if(!map||both)renderList();
   setHH();
@@ -456,7 +463,7 @@ function showEvent(id){
   <h2 id="sheetTitle" class="${off?"strike":""}">${esc(tx(e.t))}</h2>
   <div style="display:flex;gap:6px;flex-wrap:wrap">${e.c.map(c=>`<span class="tag"><span class="dot" style="background:${CATS[c]?.c||"#888"}"></span>${esc(CATS[c]?.[S.lang]||c)}</span>`).join("")}</div>
   <div class="kv"><span>${ic.cal}</span><div class="${off?"strike":""}"><b>${whenMain}</b>${others.length?`<div style="color:var(--mut);font-size:14px;margin-top:4px">${esc(t("more"))}: ${others.map(x=>esc(fmtShort(x.d))).join(", ")}</div>`:""}</div>
-  <span>${ic.pin}</span><div>${esc(e.p)} · ${esc(tx(VALS[e.v]))}${d!=null?` · ${d.toFixed(d<10?1:0)} ${t("km")} ${esc(S.lang==="de"?"von":S.lang==="en"?"from":"da")} ${esc(nm(S.from))}`:""}${e.prec==="paese"?`<div style="color:var(--mut);font-size:13px">${esc(t("approx"))}</div>`:""}</div>
+  <span>${ic.pin}</span><div>${esc(e.p)} · ${esc(tx(VALS[e.v]))}${d!=null?` · ${d.toFixed(d<10?1:0)} ${t("km")} ${esc(S.lang==="de"?"von":S.lang==="en"?"from":"da")} ${esc(fromName())}`:""}${e.prec==="paese"?`<div style="color:var(--mut);font-size:13px">${esc(t("approx"))}</div>`:""}</div>
   ${src?`<span>${ic.src}</span><div>${esc(t("src"))}: <a href="${esc(src)}" target="_blank" rel="noopener" data-track="info">${esc(sr.n||new URL(src).hostname.replace(/^www\./,""))}</a></div>`:""}</div>
   <div id="evDet"><p style="margin:0">${esc(tx(e.x))}</p></div>
   ${e.note?`<div class="note">${esc(e.note)}</div>`:""}
@@ -507,7 +514,7 @@ const stepR=d=>{const i=RADII.indexOf(S.radius),n=RADII[Math.min(RADII.length-1,
 $("rMinus").onclick=()=>stepR(-1);$("rPlus").onclick=()=>stepR(1);
 $("dMap").onclick=()=>{S.view="map";ls.set("view","map");render();scrollTo(0,0)};
 $("dList").onclick=()=>{S.view="list";ls.set("view","list");render();scrollTo(0,0)};
-document.addEventListener("change",e=>{if(e.target.id==="from"){S.from=e.target.value;ls.set("from",S.from);render()}});
+document.addEventListener("change",e=>{if(e.target.id==="from"){if(e.target.value===ME){locateMe(true);return}S.from=e.target.value;ls.set("from",S.from);ls.set("fromTown",S.from);render()}});
 DESK.addEventListener("change",render);
 new ResizeObserver(setHH).observe(document.querySelector(".top"));
 $("lang").onchange=e=>{S.lang=e.target.value;ls.set("lang",S.lang);render()};
@@ -659,7 +666,9 @@ document.addEventListener("change",e=>{if(e.target.id==="poster"&&e.target.files
 document.addEventListener("input",e=>{if(e.target.id==="evQ"){const q=e.target.value.toLowerCase();document.querySelectorAll("#evRows tr").forEach(r=>r.hidden=!r.dataset.q.includes(q))}});
 
 /* ---------- boot ---------- */
+if(S.from===ME)S.from=ls.get("fromTown","Corvara");
 render();
+if(ls.get("from","")===ME||!ls.get("fromTown",""))locateMe(false);
 fetch("mapdata.json").then(r=>r.json()).then(md=>{MAPD=md;loadMap(md);render()}).catch(()=>{});
 if("serviceWorker" in navigator&&!window.claude)navigator.serviceWorker.register("sw.js").catch(()=>{});
 fetch("events.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{BASE=Array.isArray(j)?j:[];render();const m=location.hash.match(/^#e=([\w-]+)/);if(m&&allEvents().some(x=>x.id===decodeURIComponent(m[1])))showEvent(decodeURIComponent(m[1]))}).catch(()=>{$("listView").innerHTML=`<div class="empty">Dati non disponibili.</div>`});
