@@ -371,6 +371,7 @@ async function main() {
   for (const e of extra) if (future(e) && !byId.has(e.id)) byId.set(e.id, keepDates(e));
   for (const e of manual) if (future(e)) byId.set(e.id, keepDates(e)); // il manuale vince
   // 6) annullamenti / nascosti
+  const luoghiFix = await readJson("data/luoghi-fix.json", []);
   const final = [];
   for (const e of byId.values()) {
     const o = ovr[e.id];
@@ -378,6 +379,12 @@ async function main() {
     // annullato scritto dalla fonte nel titolo (es. "ANNULLATO", "abgesagt", "cancelled")
     if (!o?.st && /\b(annullat[oaie]|abgesagt|entf(ä|ae)llt|cancell?ed)\b/i.test([e.t?.it, e.t?.de, e.t?.en].join(" "))) e.st = "annullato";
     if (o?.st) e.st = o.st;
+    if (o?.lat && o?.lon) { e.lat = o.lat; e.lon = o.lon; e.prec = "esatta"; if (o.p) e.p = o.p; }
+    // luoghi corretti a mano (data/luoghi-fix.json): es. tutti gli eventi della Intercable Arena di Brunico
+    for (const fx of luoghiFix) {
+      const txt = [e.t?.it, e.t?.de, e.p, e.src?.n, e.src?.u].join(" ").toLowerCase();
+      if (new RegExp(fx.cerca, "i").test(txt) && (!fx.comune || String(e.p || "").toLowerCase().includes(fx.comune) || txt.includes(fx.comune))) { e.lat = fx.lat; e.lon = fx.lon; e.prec = "esatta"; if (fx.p) e.p = fx.p; }
+    }
     final.push(e);
   }
   final.sort((a, b) => km(CORVARA[0], CORVARA[1], a.lat, a.lon) - km(CORVARA[0], CORVARA[1], b.lat, b.lon));
